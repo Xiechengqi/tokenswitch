@@ -3,29 +3,29 @@
   "tagName": "latest",
   "name": "Latest Build (v0.1.0)",
   "publishedAt": "2026-08-20T05:47:15Z",
-  "repo": "xiechengqi/cc-switch-server",
+  "repo": "xiechengqi/tokenswitch-client",
   "assets": [
     {
-      "name": "cc-switch-server-linux-amd64",
-      "downloadUrl": "https://github.com/Xiechengqi/cc-switch-server/releases/download/latest/cc-switch-server-linux-amd64",
+      "name": "tokenswitch-client-linux-amd64",
+      "downloadUrl": "https://github.com/Xiechengqi/tokenswitch-client/releases/download/latest/tokenswitch-client-linux-amd64",
       "size": 49915528,
       "contentType": "application/octet-stream"
     },
     {
-      "name": "cc-switch-server-linux-amd64.sha256",
-      "downloadUrl": "https://github.com/Xiechengqi/cc-switch-server/releases/download/latest/cc-switch-server-linux-amd64.sha256",
+      "name": "tokenswitch-client-linux-amd64.sha256",
+      "downloadUrl": "https://github.com/Xiechengqi/tokenswitch-client/releases/download/latest/tokenswitch-client-linux-amd64.sha256",
       "size": 95,
       "contentType": "application/octet-stream"
     },
     {
-      "name": "cc-switch-server-linux-arm64",
-      "downloadUrl": "https://github.com/Xiechengqi/cc-switch-server/releases/download/latest/cc-switch-server-linux-arm64",
+      "name": "tokenswitch-client-linux-arm64",
+      "downloadUrl": "https://github.com/Xiechengqi/tokenswitch-client/releases/download/latest/tokenswitch-client-linux-arm64",
       "size": 43508640,
       "contentType": "application/octet-stream"
     },
     {
-      "name": "cc-switch-server-linux-arm64.sha256",
-      "downloadUrl": "https://github.com/Xiechengqi/cc-switch-server/releases/download/latest/cc-switch-server-linux-arm64.sha256",
+      "name": "tokenswitch-client-linux-arm64.sha256",
+      "downloadUrl": "https://github.com/Xiechengqi/tokenswitch-client/releases/download/latest/tokenswitch-client-linux-arm64.sha256",
       "size": 95,
       "contentType": "application/octet-stream"
     }

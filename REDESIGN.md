@@ -1,5 +1,7 @@
 # TokenSwitch 官网重构规划（v2 — GitHub Pages 纯静态架构）
 
+> **2026-12 更名说明**：本文是更名前的调研记录，保留当时的项目名。现行名称：客户端 `tokenswitch-client`（原 cc-switch-server），Router `tokenswitch-router`（原 cc-switch-router）；独立的 market 仓库与桌面客户端均已退役。
+
 > 基于对 client（cc-switch）、router（cc-switch-router）、tokenmarket（cc-switch-market）、sharemarket（cc-switch-share-market）四个项目源码的完整调研。
 > v2 变更：邮箱验证码服务已退役，官网不再承担任何后端职责，整体迁移到 **GitHub Pages 纯静态托管**，Rust 服务全部下线。
 
@@ -54,7 +56,7 @@
 |--------|------|
 | `POST /v1/verification/email/{send,verify,redeem}`（Resend 验证码中心服务） | **已退役**。原为各 region router 登录验证码的发送后端；router 侧已不再使用。下线前按 §8 退役清单做最终确认 |
 | `GET /api/map-points`（服务端每 60s 聚合各 region 的 `/v1/public/map-points`） | **下放到浏览器端**：页面直接并发 fetch 各 region router 的公共端点，在客户端聚合（原 `fetcher.rs` 的合并逻辑 ~60 行，平移为 TS）。前提是 router 给公共端点加 CORS（见 §6.3） |
-| rust-embed 静态托管、regions 构建期嵌入（build.rs） | 由 GitHub Pages + Actions 构建流程取代；regions 列表构建期从 `raw.githubusercontent.com/Xiechengqi/cc-switch-router/.../regions` 拉取烘焙进静态产物，运行时同源 raw 地址作热更新兜底（raw.githubusercontent 自带 `Access-Control-Allow-Origin: *`） |
+| rust-embed 静态托管、regions 构建期嵌入（build.rs） | 由 GitHub Pages + Actions 构建流程取代；regions 列表构建期从 `raw.githubusercontent.com/Xiechengqi/tokenswitch-router/.../regions` 拉取烘焙进静态产物，运行时同源 raw 地址作热更新兜底（raw.githubusercontent 自带 `Access-Control-Allow-Origin: *`） |
 
 移除后本仓库不再包含任何 Rust 代码：`src/`、`build.rs`、`Cargo.toml`、`run.sh` 等整体删除（git 历史保留），仓库收敛为纯前端项目 + `.github/workflows/`。
 

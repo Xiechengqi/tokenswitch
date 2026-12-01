@@ -10,7 +10,7 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Explainer } from "@/components/Explainer";
 
-/* Both markets are modules inside cc-switch-router, served from the router's
+/* Both markets are modules inside tokenswitch-router, served from the router's
  * own host — so every region is reachable and there is no "coming soon" gate
  * to keep. The per-region counts come from the same public endpoints the
  * network page uses; a region that does not answer simply shows no count. */

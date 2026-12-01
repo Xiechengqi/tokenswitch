@@ -26,14 +26,14 @@ export function regionLabel(name: string, locale: Locale): string {
 
 /** Client Market — where a Client publishes spare capacity and a consumer buys
  * it. Like Share Market it is a module inside the router
- * (cc-switch-router `src/client_market.rs`) served from the router's own host;
+ * (tokenswitch-router `src/client_market.rs`) served from the router's own host;
  * the former `market.<domain>` subdomain is retired and no longer resolves. */
 export function clientMarketUrl(region: Region): string {
   return `${region.url.replace(/\/$/, "")}/client-market`;
 }
 
 /** Share Market is no longer a standalone service — it is a module inside the
- * router (cc-switch-router `src/share_market.rs`), and its UI is a route on the
+ * router (tokenswitch-router `src/share_market.rs`), and its UI is a route on the
  * router's own dashboard rather than a `share-market.` subdomain. */
 export function shareMarketUrl(region: Region): string {
   return `${region.url.replace(/\/$/, "")}/share-market`;

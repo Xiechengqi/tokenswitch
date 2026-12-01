@@ -13,15 +13,15 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const OUT_DIR = join(ROOT, "src", "data", "baked");
-const LOCAL_REGIONS = join(ROOT, "..", "cc-switch-router", "regions");
+const LOCAL_REGIONS = join(ROOT, "..", "tokenswitch-router", "regions");
 
 const REGIONS_RAW_URLS = [
-  "https://raw.githubusercontent.com/Xiechengqi/cc-switch-router/refs/heads/master/regions",
-  "https://raw.githubusercontent.com/Xiechengqi/cc-switch-router/master/regions",
-  "https://raw.githubusercontent.com/Xiechengqi/cc-switch-router/main/regions",
+  "https://raw.githubusercontent.com/Xiechengqi/tokenswitch-router/refs/heads/master/regions",
+  "https://raw.githubusercontent.com/Xiechengqi/tokenswitch-router/master/regions",
+  "https://raw.githubusercontent.com/Xiechengqi/tokenswitch-router/main/regions",
 ];
 const RELEASES_URL =
-  "https://api.github.com/repos/xiechengqi/cc-switch-server/releases/latest";
+  "https://api.github.com/repos/xiechengqi/tokenswitch-client/releases/latest";
 
 /** Keep in sync with `USAGE_PERIOD` in src/lib/usage.ts — the baked snapshot and
  * the browser refresh have to describe the same window. */
@@ -44,10 +44,10 @@ const FALLBACK_REGIONS = [
 
 const FALLBACK_RELEASE = {
   tagName: "latest",
-  name: "cc-switch-server",
+  name: "tokenswitch-client",
   publishedAt: new Date().toISOString(),
   assets: [],
-  repo: "xiechengqi/cc-switch-server",
+  repo: "xiechengqi/tokenswitch-client",
 };
 
 const FALLBACK_MAP_POINTS = {
@@ -448,7 +448,7 @@ async function bakeRelease(previous) {
       tagName: release.tag_name,
       name: release.name,
       publishedAt: release.published_at,
-      repo: "xiechengqi/cc-switch-server",
+      repo: "xiechengqi/tokenswitch-client",
       assets: (release.assets ?? []).map((a) => ({
         name: a.name,
         downloadUrl: a.browser_download_url,

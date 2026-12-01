@@ -24,7 +24,7 @@ export function Footer({ locale }: { locale: Locale }) {
 
   const components = [
     { label: t.footer.clientRepo, href: CLIENT_REPO },
-    { label: "cc-switch-router", href: ROUTER_REPO },
+    { label: "tokenswitch-router", href: ROUTER_REPO },
     { label: "tokenswitch.org", href: GITHUB_REPO },
   ];
 

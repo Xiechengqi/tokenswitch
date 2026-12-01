@@ -28,7 +28,7 @@ pnpm typecheck
 | `map-points.json` | Router `/v1/public/map-points` |
 | `network-stats.json` | Router `/v1/public/network-stats` + `/v1/share-market/listings` |
 | `usage.json` | Router `/v1/public/usage/global?period=24h`, summed across regions |
-| `release.json` | GitHub releases API (`cc-switch-server`) |
+| `release.json` | GitHub releases API (`tokenswitch-client`) |
 
 Failed fetches keep the previous baked file.
 
@@ -36,14 +36,14 @@ Failed fetches keep the previous baked file.
 
 At runtime, client components poll public endpoints every 60s (paused when tab is hidden):
 
-- Region membership → GitHub raw `cc-switch-router` `regions` file (shared by install card, map, and stats)
+- Region membership → GitHub raw `tokenswitch-router` `regions` file (shared by install card, map, and stats)
 - Map points & region health → router `/v1/public/map-points`, `/v1/healthz`
 - Network stats → router `/v1/public/network-stats`
 - 24h token usage → router `/v1/public/usage/global?period=24h`, summed across every region in the browser
 
 Map `clients[]` are country-centroid aggregates from the router; `clientCount` is the true active installation count.
 
-Requires CORS on the router public routes (`public_cors_layer()` in `cc-switch-router`).
+Requires CORS on the router public routes (`public_cors_layer()` in `tokenswitch-router`).
 `/v1/share-market/listings` sits outside that layer, so listing counts are baked at build time
 only and are not refreshed in the browser.
 
@@ -96,9 +96,9 @@ public/CNAME        # tokenswitch.org
 
 | Component | Repository |
 |-----------|------------|
-| Client (`cc-switch-server`) | [xiechengqi/cc-switch-server](https://github.com/xiechengqi/cc-switch-server) |
-| Router | [xiechengqi/cc-switch-router](https://github.com/xiechengqi/cc-switch-router) |
-| Share Market / Client Market | modules inside `cc-switch-router` (`src/share_market.rs`, `src/client_market.rs`) — no repo of their own |
+| Client (`tokenswitch-client`) | [xiechengqi/tokenswitch-client](https://github.com/xiechengqi/tokenswitch-client) |
+| Router | [xiechengqi/tokenswitch-router](https://github.com/xiechengqi/tokenswitch-router) |
+| Share Market / Client Market | modules inside `tokenswitch-router` (`src/share_market.rs`, `src/client_market.rs`) — no repo of their own |
 | Docs | [tokenswitch-docsify](https://github.com/Xiechengqi/tokenswitch-docsify) → docs.tokenswitch.org |
 
 ## License

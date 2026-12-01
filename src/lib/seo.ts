@@ -143,7 +143,7 @@ export function siteJsonLd(locale: Locale) {
       {
         "@type": "SoftwareApplication",
         "@id": `${SITE_URL}/#client`,
-        name: "cc-switch-server",
+        name: "tokenswitch-client",
         alternateName: `${t.brand} client`,
         applicationCategory: "DeveloperApplication",
         operatingSystem: "Linux (amd64, arm64)",

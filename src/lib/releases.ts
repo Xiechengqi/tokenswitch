@@ -2,7 +2,7 @@ import releaseData from "@/data/baked/release.json";
 import type { BakedRelease } from "./types";
 
 const RELEASES_API =
-  "https://api.github.com/repos/xiechengqi/cc-switch-server/releases/latest";
+  "https://api.github.com/repos/xiechengqi/tokenswitch-client/releases/latest";
 
 export function getBakedRelease(): BakedRelease {
   return releaseData as BakedRelease;
@@ -20,7 +20,7 @@ export async function fetchLatestRelease(): Promise<BakedRelease | null> {
       tagName: release.tag_name,
       name: release.name,
       publishedAt: release.published_at,
-      repo: "xiechengqi/cc-switch-server",
+      repo: "xiechengqi/tokenswitch-client",
       assets: (release.assets ?? []).map(
         (a: {
           name: string;
@@ -82,6 +82,6 @@ export function pickServerAsset(
 export function listBinaryAssets(assets: BakedRelease["assets"]): BakedRelease["assets"] {
   return assets.filter(
     (a) =>
-      /cc-switch-server-linux-(amd64|arm64)/i.test(a.name) && !/\.sha256$/i.test(a.name),
+      /tokenswitch-client-linux-(amd64|arm64)/i.test(a.name) && !/\.sha256$/i.test(a.name),
   );
 }

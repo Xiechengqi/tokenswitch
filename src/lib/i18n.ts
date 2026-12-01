@@ -68,7 +68,7 @@ const dict = {
     ecosystem: {
       title: "Two programs, one network",
       subtitle:
-        "TokenSwitch is the ecosystem brand. Providers run cc-switch-server; every region runs cc-switch-router, which hosts both markets.",
+        "TokenSwitch is the ecosystem brand. Providers run tokenswitch-client; every region runs tokenswitch-router, which hosts both markets.",
       client: {
         title: "Client",
         desc: "Linux provider runtime with Web UI — manage providers, shares, and tunnels.",
@@ -149,11 +149,11 @@ const dict = {
         items: [
           {
             title: "One router per region",
-            desc: "Each region runs a single cc-switch-router process. It terminates the public subdomain, holds the reverse SSH tunnels that provider clients dial out to, verifies the signature on every request, and injects the identity context the client trusts. There is no central control plane above it.",
+            desc: "Each region runs a single tokenswitch-router process. It terminates the public subdomain, holds the reverse SSH tunnels that provider clients dial out to, verifies the signature on every request, and injects the identity context the client trusts. There is no central control plane above it.",
           },
           {
             title: "Providers keep the credentials",
-            desc: "Your Claude, Codex and Gemini credentials never leave the machine running cc-switch-server. The router forwards protocol traffic through the tunnel and stores no upstream API key in plaintext, so a compromised region cannot replay your subscription.",
+            desc: "Your Claude, Codex and Gemini credentials never leave the machine running tokenswitch-client. The router forwards protocol traffic through the tunnel and stores no upstream API key in plaintext, so a compromised region cannot replay your subscription.",
           },
           {
             title: "Usage is public, identities are not",
@@ -170,7 +170,7 @@ const dict = {
       shareMarket: "Share Market",
       tokens24h: "24h tokens",
       selfHost: "Run your own region",
-      selfHostDesc: "Deploy cc-switch-router on your own domain and join the open network.",
+      selfHostDesc: "Deploy tokenswitch-router on your own domain and join the open network.",
       selfHostCta: "Router deploy docs",
       loading: "Loading regions…",
     },
@@ -182,7 +182,7 @@ const dict = {
         items: [
           {
             title: "Linux only, amd64 or arm64",
-            desc: "cc-switch-server is a single Rust binary with an embedded Web UI. It runs on a VPS, a NAS or a spare box at home. Desktop builds are discontinued — there is nothing to install on macOS or Windows.",
+            desc: "tokenswitch-client is a single Rust binary with an embedded Web UI. It runs on a VPS, a NAS or a spare box at home. Desktop builds are discontinued — there is nothing to install on macOS or Windows.",
           },
           {
             title: "What setup asks for",
@@ -195,7 +195,7 @@ const dict = {
         ],
       },
       subtitle:
-        "The TokenSwitch client is cc-switch-server — a Linux provider runtime with an embedded Web UI. Desktop builds are discontinued.",
+        "The TokenSwitch client is tokenswitch-client — a Linux provider runtime with an embedded Web UI. Desktop builds are discontinued.",
       scriptTitle: "Recommended: one-line install",
       scriptDesc: "Use the homepage install card, or copy the same flow here after picking a region.",
       goInstall: "Open install card",
@@ -253,7 +253,7 @@ const dict = {
       steps: {
         title: "Get started in four steps",
         items: [
-          "Install the client (cc-switch-server) on a Linux host.",
+          "Install the client (tokenswitch-client) on a Linux host.",
           "Complete setup and bind your owner email on the router.",
           "Add your payment details, then create a share and list a seat.",
           "Track healthy service time and invoices on the router dashboard.",
@@ -273,7 +273,7 @@ const dict = {
           },
           {
             title: "Client Market rents hardware",
-            desc: "A listing is an idle Linux host. The router installs cc-switch-server on it and registers it for the renter, who then adds their own provider accounts. It is capacity you bring yourself, running on someone else's box.",
+            desc: "A listing is an idle Linux host. The router installs tokenswitch-client on it and registers it for the renter, who then adds their own provider accounts. It is capacity you bring yourself, running on someone else's box.",
           },
           {
             title: "No custody, no commission",
@@ -352,7 +352,7 @@ const dict = {
         },
         {
           q: "What is the client vs TokenSwitch?",
-          a: "TokenSwitch is the network/ecosystem brand. The provider client runtime is cc-switch-server (desktop cc-switch is discontinued).",
+          a: "TokenSwitch is the network/ecosystem brand. The provider client runtime is tokenswitch-client (the desktop client is discontinued).",
         },
         {
           q: "Do I need a public IP?",
@@ -360,7 +360,7 @@ const dict = {
         },
         {
           q: "Can I self-host a router?",
-          a: "Yes. Deploy cc-switch-router on your own domain. See the docs for DNS, TLS and client onboarding.",
+          a: "Yes. Deploy tokenswitch-router on your own domain. See the docs for DNS, TLS and client onboarding.",
         },
         {
           q: "Where is live network data from?",
@@ -376,7 +376,7 @@ const dict = {
       faq: "FAQ",
       telegram: "Telegram",
       x: "X",
-      clientRepo: "cc-switch-server (client)",
+      clientRepo: "tokenswitch-client (client)",
     },
     lang: { en: "EN", zh: "中文", ja: "日本語" },
     notFound: { title: "Page not found", back: "Back home" },
@@ -446,7 +446,7 @@ const dict = {
     ecosystem: {
       title: "两个程序，一张网",
       subtitle:
-        "TokenSwitch 是生态品牌。供应商跑 cc-switch-server；每个区域跑 cc-switch-router，两个市场都内建在它里面。",
+        "TokenSwitch 是生态品牌。供应商跑 tokenswitch-client；每个区域跑 tokenswitch-router，两个市场都内建在它里面。",
       client: {
         title: "Client",
         desc: "Linux Provider 运行时 + Web UI：管理供应商、Share 与隧道。",
@@ -518,11 +518,11 @@ const dict = {
         items: [
           {
             title: "每个 Region 一个 Router",
-            desc: "每个 Region 只跑一个 cc-switch-router 进程：它终结公网子域名、维持 Provider 客户端拨出的 SSH 反向隧道、校验每个请求的签名，并注入客户端信任的身份上下文。它之上没有中心控制面。",
+            desc: "每个 Region 只跑一个 tokenswitch-router 进程：它终结公网子域名、维持 Provider 客户端拨出的 SSH 反向隧道、校验每个请求的签名，并注入客户端信任的身份上下文。它之上没有中心控制面。",
           },
           {
             title: "凭据始终留在 Provider 手里",
-            desc: "你的 Claude、Codex、Gemini 凭据永远不离开跑 cc-switch-server 的那台机器。Router 只通过隧道转发协议流量，不以明文保存任何上游 API key——因此单个 Region 被攻破也无法重放你的订阅。",
+            desc: "你的 Claude、Codex、Gemini 凭据永远不离开跑 tokenswitch-client 的那台机器。Router 只通过隧道转发协议流量，不以明文保存任何上游 API key——因此单个 Region 被攻破也无法重放你的订阅。",
           },
           {
             title: "用量公开，身份不公开",
@@ -539,7 +539,7 @@ const dict = {
       shareMarket: "Share Market",
       tokens24h: "24h Token",
       selfHost: "自建 Region",
-      selfHostDesc: "在你自己的域名部署 cc-switch-router，加入开放网络。",
+      selfHostDesc: "在你自己的域名部署 tokenswitch-router，加入开放网络。",
       selfHostCta: "Router 部署文档",
       loading: "加载区域中…",
     },
@@ -551,7 +551,7 @@ const dict = {
         items: [
           {
             title: "只支持 Linux，amd64 或 arm64",
-            desc: "cc-switch-server 是一个 Rust 单二进制，内嵌 Web UI，可以跑在 VPS、NAS 或家里的闲置机器上。桌面版已停用——macOS 和 Windows 上没有东西需要安装。",
+            desc: "tokenswitch-client 是一个 Rust 单二进制，内嵌 Web UI，可以跑在 VPS、NAS 或家里的闲置机器上。桌面版已停用——macOS 和 Windows 上没有东西需要安装。",
           },
           {
             title: "安装时会问什么",
@@ -564,7 +564,7 @@ const dict = {
         ],
       },
       subtitle:
-        "TokenSwitch 客户端即 cc-switch-server——带内嵌 Web UI 的 Linux Provider 运行时。桌面版已停用。",
+        "TokenSwitch 客户端即 tokenswitch-client——带内嵌 Web UI 的 Linux Provider 运行时。桌面版已停用。",
       scriptTitle: "推荐：一键安装",
       scriptDesc: "请使用首页安装卡；或选好区域后按同样流程复制命令。",
       goInstall: "打开安装卡",
@@ -621,7 +621,7 @@ const dict = {
       steps: {
         title: "四步上手",
         items: [
-          "在 Linux 主机上安装客户端（cc-switch-server）。",
+          "在 Linux 主机上安装客户端（tokenswitch-client）。",
           "完成 setup，并在 Router 绑定 Owner 邮箱。",
           "填好收款资料，创建 Share 并挂出拼车位。",
           "在 Router Dashboard 查看健康服务时长与账单。",
@@ -641,7 +641,7 @@ const dict = {
           },
           {
             title: "Client Market 租的是机器",
-            desc: "一条挂牌就是一台闲置 Linux 主机。Router 会在上面装好 cc-switch-server 并替租客完成注册，租客再添加自己的供应商账号。额度是你自己带的，只是跑在别人的机器上。",
+            desc: "一条挂牌就是一台闲置 Linux 主机。Router 会在上面装好 tokenswitch-client 并替租客完成注册，租客再添加自己的供应商账号。额度是你自己带的，只是跑在别人的机器上。",
           },
           {
             title: "不托管资金，不抽成",
@@ -720,7 +720,7 @@ const dict = {
         },
         {
           q: "客户端和 TokenSwitch 是什么关系？",
-          a: "TokenSwitch 是网络/生态品牌。Provider 客户端运行时是 cc-switch-server（桌面版 cc-switch 已停用）。",
+          a: "TokenSwitch 是网络/生态品牌。Provider 客户端运行时是 tokenswitch-client（桌面版已停用）。",
         },
         {
           q: "需要公网 IP 吗？",
@@ -728,7 +728,7 @@ const dict = {
         },
         {
           q: "可以自建 Router 吗？",
-          a: "可以。在你自己的域名部署 cc-switch-router，参见文档中的 DNS、TLS 与客户端接入说明。",
+          a: "可以。在你自己的域名部署 tokenswitch-router，参见文档中的 DNS、TLS 与客户端接入说明。",
         },
         {
           q: "官网的网络数据从哪来？",
@@ -744,7 +744,7 @@ const dict = {
       faq: "FAQ",
       telegram: "Telegram",
       x: "X",
-      clientRepo: "cc-switch-server（客户端）",
+      clientRepo: "tokenswitch-client（客户端）",
     },
     lang: { en: "EN", zh: "中文", ja: "日本語" },
     notFound: { title: "页面未找到", back: "返回首页" },
@@ -815,7 +815,7 @@ const dict = {
     ecosystem: {
       title: "2 つのプログラム、1 つのネットワーク",
       subtitle:
-        "TokenSwitch はエコシステムブランド。プロバイダーは cc-switch-server を、各リージョンは 2 つのマーケットを内蔵した cc-switch-router を実行します。",
+        "TokenSwitch はエコシステムブランド。プロバイダーは tokenswitch-client を、各リージョンは 2 つのマーケットを内蔵した tokenswitch-router を実行します。",
       client: {
         title: "Client",
         desc: "Linux プロバイダーランタイム + Web UI。プロバイダー、Share、トンネルを管理。",
@@ -896,11 +896,11 @@ const dict = {
         items: [
           {
             title: "リージョンごとに Router は 1 つ",
-            desc: "各リージョンで動くのは cc-switch-router のプロセス 1 つだけです。公開サブドメインを終端し、プロバイダークライアントが張る SSH 逆トンネルを保持し、すべてのリクエストの署名を検証して、クライアントが信頼する ID コンテキストを注入します。その上位に中央コントロールプレーンはありません。",
+            desc: "各リージョンで動くのは tokenswitch-router のプロセス 1 つだけです。公開サブドメインを終端し、プロバイダークライアントが張る SSH 逆トンネルを保持し、すべてのリクエストの署名を検証して、クライアントが信頼する ID コンテキストを注入します。その上位に中央コントロールプレーンはありません。",
           },
           {
             title: "認証情報はプロバイダーの手元に残る",
-            desc: "Claude / Codex / Gemini の認証情報は cc-switch-server が動くマシンから出ません。Router はトンネル越しにプロトコル通信を転送するだけで、上流 API キーを平文で保存しません。したがってリージョンが侵害されてもサブスクを再利用されることはありません。",
+            desc: "Claude / Codex / Gemini の認証情報は tokenswitch-client が動くマシンから出ません。Router はトンネル越しにプロトコル通信を転送するだけで、上流 API キーを平文で保存しません。したがってリージョンが侵害されてもサブスクを再利用されることはありません。",
           },
           {
             title: "利用量は公開、ID は非公開",
@@ -917,7 +917,7 @@ const dict = {
       shareMarket: "Share Market",
       tokens24h: "24hトークン",
       selfHost: "独自リージョンを運用",
-      selfHostDesc: "独自ドメインに cc-switch-router をデプロイし、オープンネットワークに参加。",
+      selfHostDesc: "独自ドメインに tokenswitch-router をデプロイし、オープンネットワークに参加。",
       selfHostCta: "Router デプロイドキュメント",
       loading: "リージョン読み込み中…",
     },
@@ -929,7 +929,7 @@ const dict = {
         items: [
           {
             title: "Linux のみ、amd64 か arm64",
-            desc: "cc-switch-server は Web UI を内蔵した Rust の単一バイナリです。VPS、NAS、自宅の余ったマシンで動きます。デスクトップ版は終了しており、macOS や Windows にインストールするものはありません。",
+            desc: "tokenswitch-client は Web UI を内蔵した Rust の単一バイナリです。VPS、NAS、自宅の余ったマシンで動きます。デスクトップ版は終了しており、macOS や Windows にインストールするものはありません。",
           },
           {
             title: "セットアップで聞かれること",
@@ -942,7 +942,7 @@ const dict = {
         ],
       },
       subtitle:
-        "TokenSwitch クライアントは cc-switch-server——組み込み Web UI 付き Linux プロバイダーランタイムです。デスクトップ版は終了しました。",
+        "TokenSwitch クライアントは tokenswitch-client——組み込み Web UI 付き Linux プロバイダーランタイムです。デスクトップ版は終了しました。",
       scriptTitle: "推奨：ワンラインインストール",
       scriptDesc: "ホームページのインストールカードを使うか、同じ手順でコマンドをコピー。",
       goInstall: "インストールカードを開く",
@@ -999,7 +999,7 @@ const dict = {
       steps: {
         title: "4 ステップで開始",
         items: [
-          "Linux ホストにクライアント（cc-switch-server）をインストール。",
+          "Linux ホストにクライアント（tokenswitch-client）をインストール。",
           "セットアップを完了し、Router でオーナーメールを紐付け。",
           "受取情報を登録し、Share を作成して席を出品。",
           "Router ダッシュボードで健全なサービス時間と請求を確認。",
@@ -1019,7 +1019,7 @@ const dict = {
           },
           {
             title: "Client Market が貸すのはマシン",
-            desc: "リスティングは遊休の Linux ホストです。Router が cc-switch-server を導入し借り手のために登録まで行い、借り手は自分のプロバイダーアカウントを追加します。枠は自分で持ち込み、他人のマシンで動かす形です。",
+            desc: "リスティングは遊休の Linux ホストです。Router が tokenswitch-client を導入し借り手のために登録まで行い、借り手は自分のプロバイダーアカウントを追加します。枠は自分で持ち込み、他人のマシンで動かす形です。",
           },
           {
             title: "資金を預からず、手数料も取らない",
@@ -1098,7 +1098,7 @@ const dict = {
         },
         {
           q: "クライアントと TokenSwitch の関係は？",
-          a: "TokenSwitch はネットワーク/エコシステムブランド。プロバイダークライアントランタイムは cc-switch-server（デスクトップ版 cc-switch は終了）。",
+          a: "TokenSwitch はネットワーク/エコシステムブランド。プロバイダークライアントランタイムは tokenswitch-client（デスクトップ版は終了）。",
         },
         {
           q: "パブリック IP は必要？",
@@ -1106,7 +1106,7 @@ const dict = {
         },
         {
           q: "Router を自前ホストできる？",
-          a: "はい。独自ドメインに cc-switch-router をデプロイします。DNS、TLS、クライアント導入はドキュメントを参照してください。",
+          a: "はい。独自ドメインに tokenswitch-router をデプロイします。DNS、TLS、クライアント導入はドキュメントを参照してください。",
         },
         {
           q: "ライブネットワークデータの出所は？",
@@ -1122,7 +1122,7 @@ const dict = {
       faq: "FAQ",
       telegram: "Telegram",
       x: "X",
-      clientRepo: "cc-switch-server（クライアント）",
+      clientRepo: "tokenswitch-client（クライアント）",
     },
     lang: { en: "EN", zh: "中文", ja: "日本語" },
     notFound: { title: "ページが見つかりません", back: "ホームに戻る" },
