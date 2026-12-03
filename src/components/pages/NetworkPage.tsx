@@ -1,11 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import type { Locale } from "@/lib/types";
 import { getDict } from "@/lib/i18n";
 import { useMapPoints } from "@/hooks/useMapPoints";
 import { useNetworkUsage } from "@/hooks/useNetworkUsage";
+import { officialName } from "@/lib/federation-directory.mjs";
+import { getBakedRegions, regionLabel } from "@/lib/regions";
 import { useRegions } from "@/hooks/useRegions";
 import { RegionCard } from "@/components/RegionCard";
 import { UsagePanel } from "@/components/UsagePanel";
@@ -14,9 +16,17 @@ import { Button } from "@/components/ui/Button";
 import { Explainer } from "@/components/Explainer";
 import { WorldMapLazy } from "@/components/WorldMapLazy";
 
+const baked = getBakedRegions();
+const snapshot = baked.regions.flatMap(({ url }) => {
+  const name = officialName(url);
+  return name ? [{ name, domain: new URL(url).hostname }] : [];
+});
+
 export function NetworkPage({ locale }: { locale: Locale }) {
   const t = getDict(locale);
-  const regions = useRegions();
+  const directory = useRegions(true);
+  const regions = useMemo(() => directory.filter(r => officialName(r.url)), [directory]);
+  const community = directory.filter(r => !officialName(r.url));
   const usage = useNetworkUsage();
   const didInitialUrlScroll = useRef(false);
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
@@ -115,6 +125,20 @@ export function NetworkPage({ locale }: { locale: Locale }) {
         <div className="mx-auto max-w-[var(--container)] px-4 sm:px-6">
           <h1 className="font-heading text-4xl font-bold">{t.network.h1}</h1>
           <p className="mt-3 max-w-2xl text-muted-foreground">{t.network.subtitle}</p>
+          {snapshot.length > 0 && (
+            <noscript>
+              <section className="mt-6">
+                <h2 className="font-heading text-xl font-bold">
+                  {t.stats.regions} · {t.stats.snapshot} · <time dateTime={baked.bakedAt}>{baked.bakedAt.slice(0, 10)}</time>
+                </h2>
+                <ul>
+                  {snapshot.map(r => (
+                    <li key={r.domain}>{regionLabel(r.name, locale)} · {r.domain}</li>
+                  ))}
+                </ul>
+              </section>
+            </noscript>
+          )}
 
           <div className="mt-10">
             <UsagePanel locale={locale} usage={usage} />
@@ -139,6 +163,16 @@ export function NetworkPage({ locale }: { locale: Locale }) {
               );
             })}
           </div>
+
+          {community.length > 0 && <section className="mt-10">
+            <h2 className="font-heading text-2xl font-bold">{t.network.community}</h2>
+            <ul className="mt-4 grid gap-2 md:grid-cols-2">{community.map(r => <li key={r.peerId}>
+              <a className="flex flex-wrap items-baseline gap-2 rounded-xl border-2 border-border px-4 py-3 hover:border-accent"
+                href={r.url} target="_blank" rel="noopener noreferrer">
+                <strong>{r.name}</strong><span className="text-sm text-muted-foreground">{r.domain}</span>
+              </a>
+            </li>)}</ul>
+          </section>}
 
           <Explainer title={t.network.explainer.title} items={t.network.explainer.items} />
 

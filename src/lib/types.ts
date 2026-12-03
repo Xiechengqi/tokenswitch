@@ -4,6 +4,8 @@ export const LOCALES: Locale[] = ["en", "zh", "ja"];
 export const DEFAULT_LOCALE: Locale = "en";
 
 export interface Region {
+  peerId?: string;
+  validUntil?: number;
   name: string;
   domain: string;
   url: string;

@@ -2,6 +2,8 @@
 
 > **2026-12 更名说明**：本文是更名前的调研记录，保留当时的项目名。现行名称：客户端 `tokenswitch-client`（原 cc-switch-server），Router `tokenswitch-router`（原 cc-switch-router）；独立的 market 仓库与桌面客户端均已退役。
 
+> 文中从 GitHub 原文件读取区域的流程属于历史方案。现行官网在构建时和浏览器中读取新加坡、美国两个种子的动态目录。[现行数据来源](README.md#data-baking)
+
 > 基于对 client（cc-switch）、router（cc-switch-router）、tokenmarket（cc-switch-market）、sharemarket（cc-switch-share-market）四个项目源码的完整调研。
 > v2 变更：邮箱验证码服务已退役，官网不再承担任何后端职责，整体迁移到 **GitHub Pages 纯静态托管**，Rust 服务全部下线。
 

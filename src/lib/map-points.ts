@@ -13,7 +13,7 @@ export function getBakedMapPoints(): AggregatedMapData {
 /**
  * Aggregate public map points from every known region router.
  * Pass `regions` from `useRegions()` so UI membership and fetches stay in sync;
- * otherwise resolves live GitHub `regions` with baked fallback.
+ * otherwise resolves fresh observations from the trusted discovery directories.
  */
 export async function fetchLiveMapPoints(
   regions?: Region[],

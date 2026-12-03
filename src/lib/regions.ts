@@ -1,10 +1,10 @@
 import regionsData from "@/data/baked/regions.json";
 import type { Locale, Region } from "./types";
-import { REGIONS_RAW_URL } from "./constants";
-import { safeFetch } from "./safe-fetch";
+import { loadDirectory, freshRegions, officialName } from "./federation-directory.mjs";
 
 export interface BakedRegions {
   bakedAt: string;
+  source?: string;
   regions: Region[];
 }
 
@@ -14,6 +14,7 @@ export function getBakedRegions(): BakedRegions {
 
 export function regionLabel(name: string, locale: Locale): string {
   const labels: Record<string, { en: string; zh: string; ja: string }> = {
+    free: { en: "Free", zh: "免费", ja: "無料" },
     japan: { en: "Japan", zh: "日本", ja: "日本" },
     singapore: { en: "Singapore", zh: "新加坡", ja: "シンガポール" },
     hongkong: { en: "Hong Kong", zh: "香港", ja: "香港" },
@@ -51,41 +52,10 @@ export function routerDashboardUrl(region: Region): string {
   return region.url;
 }
 
-export function parseRegionsText(text: string): Region[] {
-  return text
-    .split("\n")
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .map((line) => {
-      const [name, domain] = line.split(":");
-      if (!name?.trim() || !domain?.trim()) return null;
-      const d = domain.trim();
-      return {
-        name: name.trim(),
-        domain: d,
-        url: d.startsWith("http") ? d : `https://${d}`,
-      };
-    })
-    .filter((r): r is Region => r != null);
-}
-
-/** Browser refresh of region membership from the router repo raw file. */
-export async function fetchLiveRegions(): Promise<Region[] | null> {
-  const res = await safeFetch(REGIONS_RAW_URL, { mode: "cors", cache: "no-store" });
-  if (!res?.ok) return null;
-  try {
-    const text = await res.text();
-    const regions = parseRegionsText(text);
-    return regions.length > 0 ? regions : null;
-  } catch {
-    return null;
-  }
-}
-
-/** Prefer an explicit list, else live GitHub `regions`, else baked snapshot. */
+/** Only official origins supply the site's aggregate metrics. An explicit empty
+ * membership is authoritative and must not reintroduce a baked or static list. */
 export async function resolveRegions(preferred?: Region[]): Promise<Region[]> {
-  if (preferred?.length) return preferred;
-  const live = await fetchLiveRegions();
-  if (live?.length) return live;
-  return getBakedRegions().regions;
+  if (preferred) return preferred.filter(r => officialName(r.url));
+  const rows = (await loadDirectory(getBakedRegions().source !== "federation"))?.regions ?? getBakedRegions().regions;
+  return freshRegions(rows).filter(r => officialName(r.url));
 }

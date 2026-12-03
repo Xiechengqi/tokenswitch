@@ -30,6 +30,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { geoNaturalEarth1, geoPath } from "d3-geo";
 import * as topojson from "topojson-client";
+import { officialName } from "../src/lib/federation-directory.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const W = 1536;
@@ -143,9 +144,10 @@ function buildMap(palette) {
 /** English display names, lifted from regionLabel()'s table in src/lib/regions.ts. */
 function regionNames() {
   const src = read("src/lib/regions.ts");
-  return readJson("src/data/baked/regions.json").regions.map((r) => {
-    const label = src.match(new RegExp(`${r.name}:\\s*\\{\\s*en:\\s*"([^"]+)"`))?.[1];
-    return label ?? r.name.charAt(0).toUpperCase() + r.name.slice(1);
+  const names = readJson("src/data/baked/regions.json").regions.map(r => officialName(r.url)).filter(Boolean);
+  return names.map((name) => {
+    const label = src.match(new RegExp(`${name}:\\s*\\{\\s*en:\\s*"([^"]+)"`))?.[1];
+    return label ?? name.charAt(0).toUpperCase() + name.slice(1);
   });
 }
 

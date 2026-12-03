@@ -9,38 +9,17 @@ import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadDirectory, freshRegions, officialName } from "../src/lib/federation-directory.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const OUT_DIR = join(ROOT, "src", "data", "baked");
-const LOCAL_REGIONS = join(ROOT, "..", "tokenswitch-router", "regions");
-
-const REGIONS_RAW_URLS = [
-  "https://raw.githubusercontent.com/Xiechengqi/tokenswitch-router/refs/heads/master/regions",
-  "https://raw.githubusercontent.com/Xiechengqi/tokenswitch-router/master/regions",
-  "https://raw.githubusercontent.com/Xiechengqi/tokenswitch-router/main/regions",
-];
 const RELEASES_URL =
   "https://api.github.com/repos/xiechengqi/tokenswitch-client/releases/latest";
 
 /** Keep in sync with `USAGE_PERIOD` in src/lib/usage.ts — the baked snapshot and
  * the browser refresh have to describe the same window. */
 const USAGE_PERIOD = "24h";
-
-const FALLBACK_REGIONS = [
-  { name: "japan", domain: "jptokenswitch.cc", url: "https://jptokenswitch.cc" },
-  {
-    name: "singapore",
-    domain: "sgptokenswitch.cc",
-    url: "https://sgptokenswitch.cc",
-  },
-  {
-    name: "hongkong",
-    domain: "hktokenswitch.cc",
-    url: "https://hktokenswitch.cc",
-  },
-  { name: "usa", domain: "ustokenswitch.cc", url: "https://ustokenswitch.cc" },
-];
 
 const FALLBACK_RELEASE = {
   tagName: "latest",
@@ -53,7 +32,7 @@ const FALLBACK_RELEASE = {
 const FALLBACK_MAP_POINTS = {
   bakedAt: new Date().toISOString(),
   source: "fallback",
-  regions: FALLBACK_REGIONS.map((r) => ({ region: r.name, url: r.url })),
+  regions: [],
   servers: [],
   clientCount: 0,
   clients: [],
@@ -112,65 +91,18 @@ async function fetchJson(url, init) {
   return res.json();
 }
 
-function parseRegionsText(text) {
-  return text
-    .split("\n")
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .map((line) => {
-      const [name, domain] = line.split(":");
-      if (!name?.trim() || !domain?.trim()) return null;
-      const d = domain.trim();
-      return {
-        name: name.trim(),
-        domain: d,
-        url: d.startsWith("http") ? d : `https://${d}`,
-      };
-    })
-    .filter(Boolean);
-}
-
 async function bakeRegions(previous) {
-  const outPath = join(OUT_DIR, "regions.json");
-  try {
-    let text = null;
-    try {
-      text = await readFile(LOCAL_REGIONS, "utf8");
-      console.log("bake: regions (local file)");
-    } catch {
-      for (const url of REGIONS_RAW_URLS) {
-        try {
-          const res = await fetch(url, {
-            headers: { Accept: "text/plain", "User-Agent": "tokenswitch-bake" },
-          });
-          if (!res.ok) continue;
-          text = await res.text();
-          console.log(`bake: regions (${url})`);
-          break;
-        } catch {
-          /* try next */
-        }
-      }
-    }
-    if (!text) throw new Error("no regions source available");
-    const regions = parseRegionsText(text);
-    if (regions.length === 0) throw new Error("empty regions");
-    const data = { bakedAt: new Date().toISOString(), regions };
-    await writeJson(outPath, data);
-    console.log(`bake: regions (${regions.length})`);
-    return data;
-  } catch (err) {
-    console.warn(`bake: regions failed — ${err.message}`);
-    if (previous) return previous;
-    const data = { bakedAt: new Date().toISOString(), regions: FALLBACK_REGIONS };
-    await writeJson(outPath, data);
-    return data;
-  }
+  const live = await loadDirectory(previous?.source !== "federation");
+  const regions = live?.regions ?? freshRegions(previous?.regions ?? []);
+  const bakedAt = !live && previous?.bakedAt ? previous.bakedAt : new Date().toISOString();
+  const data = { bakedAt, source: live?.source ?? previous?.source ?? "unavailable", regions };
+  await writeJson(join(OUT_DIR, "regions.json"), data);
+  return data;
 }
 
 async function bakeMapPoints(regionsData, previous) {
   const outPath = join(OUT_DIR, "map-points.json");
-  const regions = regionsData?.regions ?? FALLBACK_REGIONS;
+  const regions = regionsData.regions.filter(r => officialName(r.url));
 
   const results = await Promise.allSettled(
     regions.map(async (region) => {
@@ -220,7 +152,7 @@ async function bakeMapPoints(regionsData, previous) {
   if (okCount === 0) {
     console.warn("bake: map-points — all region fetches failed, using fallback");
     const fallback = previous ?? FALLBACK_MAP_POINTS;
-    await writeJson(outPath, { ...fallback, bakedAt: new Date().toISOString() });
+    await writeJson(outPath, fallback);
     return fallback;
   }
 
@@ -233,7 +165,7 @@ async function bakeMapPoints(regionsData, previous) {
 
 async function bakeNetworkStats(regionsData, previous) {
   const outPath = join(OUT_DIR, "network-stats.json");
-  const regions = regionsData?.regions ?? FALLBACK_REGIONS;
+  const regions = regionsData.regions.filter(r => officialName(r.url));
 
   let sharesOnline = 0;
   let shareListings = 0;
@@ -283,7 +215,7 @@ async function bakeNetworkStats(regionsData, previous) {
   if (routerOk === 0 && shareListings === 0) {
     console.warn("bake: network-stats — all fetches failed, using fallback");
     const fallback = previous ?? FALLBACK_NETWORK_STATS;
-    await writeJson(outPath, { ...fallback, bakedAt: new Date().toISOString() });
+    await writeJson(outPath, fallback);
     return fallback;
   }
 
@@ -316,7 +248,7 @@ function usageCount(value) {
  * network total without saying so. */
 async function bakeUsage(regionsData, previous) {
   const outPath = join(OUT_DIR, "usage.json");
-  const regions = regionsData?.regions ?? FALLBACK_REGIONS;
+  const regions = regionsData.regions.filter(r => officialName(r.url));
 
   const results = await Promise.allSettled(
     regions.map(async (region) => {
@@ -404,7 +336,7 @@ async function bakeUsage(regionsData, previous) {
   if (regionsReporting === 0) {
     console.warn("bake: usage — no region reported, using fallback");
     const fallback = previous ?? FALLBACK_USAGE;
-    await writeJson(outPath, { ...fallback, bakedAt: new Date().toISOString() });
+    await writeJson(outPath, fallback);
     return fallback;
   }
 

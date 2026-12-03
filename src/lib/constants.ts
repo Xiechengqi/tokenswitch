@@ -22,8 +22,4 @@ export const ROUTER_REPO = "https://github.com/Xiechengqi/tokenswitch-router";
  * them from the site. */
 export const DOCS_URL = "https://docs.tokenswitch.org";
 
-/** Region membership source of truth (router repo). */
-export const REGIONS_RAW_URL =
-  "https://raw.githubusercontent.com/Xiechengqi/tokenswitch-router/refs/heads/master/regions";
-
 export const SERVER_WEB_PORT = 15721;

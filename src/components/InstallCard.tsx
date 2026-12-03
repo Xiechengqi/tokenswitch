@@ -7,7 +7,7 @@ import { getDict, localePath } from "@/lib/i18n";
 import { regionLabel } from "@/lib/regions";
 import { buildInstallCommand, installCommandComplete } from "@/lib/install";
 import { probeRegionHealth } from "@/lib/map-points";
-import { useRegions } from "@/hooks/useRegions";
+import { isCurrentInstallOrigin, useRegions } from "@/hooks/useRegions";
 import { cn } from "@/lib/cn";
 import { Button } from "./ui/Button";
 
@@ -29,7 +29,7 @@ export function InstallCard({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     if (!regions.length) return;
-    setSelected((prev) => (regions.some((r) => r.name === prev) ? prev : regions[0].name));
+    setSelected(prev => prev || regions[0].url);
   }, [regions]);
 
   useEffect(() => {
@@ -49,18 +49,18 @@ export function InstallCard({ locale }: { locale: Locale }) {
   }, [regions]);
 
   const region = useMemo(
-    () => regions.find((r) => r.name === selected) ?? regions[0],
+    () => regions.find(r => r.url === selected),
     [regions, selected],
   );
 
-  const regionHealth = region ? health[region.name] : null;
+  const regionHealth = region ? health[region.name] : selected ? { healthy: false, latencyMs: null } : null;
   const unhealthy = regionHealth?.healthy === false;
   const incomplete = !installCommandComplete(email, password);
-  const canCopy = !!region && !unhealthy && !incomplete;
   const command = region ? buildInstallCommand(region, email, password) : "";
+  const canCopy = Boolean(command) && !unhealthy && !incomplete;
 
   const handleCopy = async () => {
-    if (!canCopy) return;
+    if (!canCopy || !region || !isCurrentInstallOrigin(region.url)) return;
     try {
       await navigator.clipboard.writeText(command);
       setCopyState("copied");
@@ -118,15 +118,16 @@ export function InstallCard({ locale }: { locale: Locale }) {
         <label className="block space-y-1.5">
           <span className="text-xs font-medium text-muted-foreground">{t.install.region}</span>
           <select
-            value={region?.name ?? ""}
+            value={selected}
             onChange={(e) => setSelected(e.target.value)}
             className={field}
           >
+            {selected && !region && <option value={selected} disabled>{new URL(selected).hostname} ({t.network.down})</option>}
             {regions.map((r) => {
               const h = health[r.name];
               const status = h == null ? "" : h.healthy ? "" : ` (${t.network.down})`;
               return (
-                <option key={r.name} value={r.name}>
+                <option key={r.url} value={r.url}>
                   {regionLabel(r.name, locale)}
                   {status}
                 </option>

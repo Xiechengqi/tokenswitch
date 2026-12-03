@@ -42,7 +42,7 @@ const dict = {
       moreWays: "More install options",
     },
     stats: {
-      regions: "Regions",
+      regions: "Official regions",
       servers: "Servers",
       connections: "Connections",
       shares: "Shares",
@@ -53,7 +53,7 @@ const dict = {
     usage: {
       title: "24h token usage",
       subtitle:
-        "Tokens routed across every region in the last 24 hours, summed from each router's public usage feed.",
+        "Tokens routed across official regions in the last 24 hours, summed from each router's public usage feed.",
       total: "Total tokens",
       input: "Input",
       output: "Output",
@@ -143,6 +143,7 @@ const dict = {
     network: {
       title: "Network",
       h1: "The TokenSwitch network",
+      community: "Independent community routers",
       subtitle: "Real-time edge nodes where provider tunnels connect and shares go live.",
       explainer: {
         title: "What a TokenSwitch region actually is",
@@ -364,7 +365,7 @@ const dict = {
         },
         {
           q: "Where is live network data from?",
-          a: "The site loads a baked snapshot at build time and refreshes from public router endpoints and the regions file when available.",
+          a: "The site loads a baked snapshot at build time and refreshes from public router endpoints and the Singapore and US discovery directories when available.",
         },
       ],
     },
@@ -421,7 +422,7 @@ const dict = {
       moreWays: "更多安装方式",
     },
     stats: {
-      regions: "区域",
+      regions: "官方区域",
       servers: "节点",
       connections: "连接",
       shares: "在线 Share",
@@ -431,7 +432,7 @@ const dict = {
     },
     usage: {
       title: "24 小时 Token 用量",
-      subtitle: "过去 24 小时全部区域路由的 Token 总量，来自各 Router 的公开用量出口。",
+      subtitle: "过去 24 小时官方区域路由的 Token 总量，来自各 Router 的公开用量出口。",
       total: "总 Token",
       input: "输入",
       output: "输出",
@@ -512,6 +513,7 @@ const dict = {
     network: {
       title: "网络",
       h1: "TokenSwitch 网络",
+      community: "独立运营的社区 Router",
       subtitle: "Provider 隧道接入的全球边缘节点，Share 在此上线。",
       explainer: {
         title: "一个 TokenSwitch Region 到底是什么",
@@ -732,7 +734,7 @@ const dict = {
         },
         {
           q: "官网的网络数据从哪来？",
-          a: "构建时烘焙快照保底；浏览器在可用时从 Router 公共端点与 regions 文件刷新。",
+          a: "构建时烘焙快照保底；浏览器在可用时从 Router 公共端点及新加坡、美国节点目录刷新。",
         },
       ],
     },
@@ -789,7 +791,7 @@ const dict = {
       moreWays: "その他のインストール方法",
     },
     stats: {
-      regions: "リージョン",
+      regions: "公式リージョン",
       servers: "サーバー",
       connections: "接続",
       shares: "Share",
@@ -800,7 +802,7 @@ const dict = {
     usage: {
       title: "24時間のトークン使用量",
       subtitle:
-        "過去24時間に全リージョンでルーティングされたトークンの合計。各 Router の公開使用量フィードを集計しています。",
+        "過去24時間に公式リージョンでルーティングされたトークンの合計。各 Router の公開使用量フィードを集計しています。",
       total: "合計トークン",
       input: "入力",
       output: "出力",
@@ -890,6 +892,7 @@ const dict = {
     network: {
       title: "ネットワーク",
       h1: "TokenSwitch ネットワーク",
+      community: "コミュニティ運営の Router",
       subtitle: "プロバイダートンネルが接続し Share が稼働するリアルタイムエッジノード。",
       explainer: {
         title: "TokenSwitch のリージョンとは",
@@ -1110,7 +1113,7 @@ const dict = {
         },
         {
           q: "ライブネットワークデータの出所は？",
-          a: "ビルド時にスナップショットをベイクし、利用可能なら Router 公開エンドポイントと regions ファイルから更新。",
+          a: "ビルド時にスナップショットをベイクし、利用可能なら Router の公開 API とシンガポール・米国のノード一覧から更新。",
         },
       ],
     },

@@ -29,8 +29,9 @@ export function useNetworkUsage(): AggregatedUsage {
       if (document.visibilityState === "hidden") return;
       try {
         const live = await fetchLiveUsage(regions);
-        if (cancelled || !live) return;
-        apply(live);
+        if (cancelled) return;
+        if (live) apply(live);
+        else setUsage(previous => previous.isSnapshot === false ? { ...previous, isSnapshot: true } : previous);
       } catch {
         /* keep last usage */
       }

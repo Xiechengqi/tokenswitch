@@ -24,22 +24,23 @@ pnpm typecheck
 
 | File | Source |
 |------|--------|
-| `regions.json` | Router repo `regions` file (local checkout or GitHub raw) |
+| `regions.json` | Fresh directory snapshots from the Singapore and US Router seeds |
 | `map-points.json` | Router `/v1/public/map-points` |
 | `network-stats.json` | Router `/v1/public/network-stats` + `/v1/share-market/listings` |
 | `usage.json` | Router `/v1/public/usage/global?period=24h`, summed across regions |
 | `release.json` | GitHub releases API (`tokenswitch-client`) |
 
-Failed fetches keep the previous baked file.
+Metrics can fall back to a dated snapshot. Directory links expire at the observing Router's deadline, including when both seeds are unreachable.
 
 ## Live refresh (browser)
 
-At runtime, client components poll public endpoints every 60s (paused when tab is hidden):
+The browser refreshes membership every 45 seconds and on focus. Metrics refresh once a minute. Polling pauses while the tab is hidden.
 
-- Region membership → GitHub raw `tokenswitch-router` `regions` file (shared by install card, map, and stats)
+- Region membership → `/v1/federation/directory` on `https://sgptokenswitch.cc` and `https://ustokenswitch.cc`. The site merges fresh identities and origins. Independent operators appear on the Network page with their domain.
+- Official install sources and statistics → the site-owned origin allowlist in `src/lib/federation-directory.mjs`. The install card, map, and usage totals use currently listed official origins. During rollout, the site can list the two default seeds after individual legacy health checks. Other origins require a verified identity in a seed directory. When a browser cannot read an older seed's cross-origin 404, it checks its old health payload. Upgraded Routers report `federationVersion` even if they opt out.
 - Map points & region health → router `/v1/public/map-points`, `/v1/healthz`
 - Network stats → router `/v1/public/network-stats`
-- 24h token usage → router `/v1/public/usage/global?period=24h`, summed across every region in the browser
+- 24h token usage → router `/v1/public/usage/global?period=24h`, summed across available official regions in the browser
 
 Map `clients[]` are country-centroid aggregates from the router; `clientCount` is the true active installation count.
 
