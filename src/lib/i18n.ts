@@ -68,7 +68,7 @@ const dict = {
     ecosystem: {
       title: "Two programs, one network",
       subtitle:
-        "TokenSwitch is the ecosystem brand. Providers run tokenswitch-client; every region runs tokenswitch-router, which hosts both markets.",
+        "TokenSwitch is the ecosystem brand. Providers run tokenswitch-client; every region runs tokenswitch-router, which hosts the markets and the platform balance.",
       client: {
         title: "Client",
         desc: "Linux provider runtime with Web UI — manage providers, shares, and tunnels.",
@@ -76,18 +76,18 @@ const dict = {
       },
       router: {
         title: "Router",
-        desc: "Global edge routing, SSH tunnels, share access control — and both markets.",
+        desc: "Global edge routing, SSH tunnels, share access control, the markets and the platform balance.",
         cta: "Network",
       },
       shareMarket: {
         title: "Share Market",
-        desc: "Rent a carpool seat on someone's subscription. Paid seats start with 12 free hours.",
+        desc: "Rent a carpool seat on someone's subscription. Paid seats usually start with a free trial.",
         cta: "Browse listings",
       },
       clientMarket: {
         title: "Client Market",
-        desc: "Rent out an idle Linux host, or rent one with the client already installed.",
-        cta: "Browse hosts",
+        desc: "Lease out your online Client and its exit IP, or rent one by the month.",
+        cta: "Browse Clients",
       },
     },
     howItWorks: {
@@ -105,7 +105,7 @@ const dict = {
         },
         {
           bold: "Earn.",
-          text: "List a carpool seat on Share Market, or a spare host on Client Market.",
+          text: "List a carpool seat on Share Market, or lease your online Client on Client Market.",
         },
       ],
       labels: {
@@ -127,10 +127,10 @@ const dict = {
     earn: {
       title: "How a provider gets paid",
       subtitle:
-        "The platform never touches the money. You set a daily price, the router meters healthy service time, and the buyer pays you directly.",
-      flow: ["Daily price", "Healthy hours", "Invoice", "Paid to you"],
+        "You set a monthly price and the buyer pays it from their platform balance. The router counts only the service it saw delivered, and pays you for that.",
+      flow: ["Monthly price", "Delivered service", "7-day hold", "Your balance"],
       breakdown:
-        "No custody, no commission, no withdrawal queue — 100% of the invoice is yours. The first 12 healthy hours of every paid seat are free to the buyer, and time the router could not confirm is never billed.",
+        "Seven days after delivery, your earnings minus the region's service fee land in your platform balance automatically. Spend it on rentals, send it to another user by email, or issue voucher cards to sell. There is no external withdrawal. Service the router could not confirm goes back to the buyer.",
       cta: "Start earning",
     },
     map: {
@@ -187,7 +187,7 @@ const dict = {
           },
           {
             title: "What setup asks for",
-            desc: "An owner email, a Web UI password and a region. The email binds your node to the router for invoices and share access. The password is only for your own Web UI login and is never sent to this website.",
+            desc: "An owner email, a Web UI password and a region. The email binds your node to your router account for share access and market earnings. The password is only for your own Web UI login and is never sent to this website.",
           },
           {
             title: "Once it is running",
@@ -212,7 +212,7 @@ const dict = {
         { title: "Share with friends", desc: "Free or private shares via email whitelist." },
         {
           title: "Monetize",
-          desc: "List a carpool seat on Share Market, or a spare host on Client Market.",
+          desc: "List a carpool seat on Share Market, or lease your online Client on Client Market.",
           href: "earn",
         },
       ],
@@ -220,7 +220,7 @@ const dict = {
     earnPage: {
       title: "Earn from your subscriptions",
       h1: "Earn from your subscriptions with TokenSwitch",
-      subtitle: "Two things you can rent out: spare subscription capacity, or a spare Linux host.",
+      subtitle: "Two things you can rent out: spare subscription capacity, or a Client you keep online.",
       compareTitle: "Choose your model",
       shareMarket: "Share Market",
       clientMarket: "Client Market",
@@ -228,27 +228,27 @@ const dict = {
         sell: {
           label: "What you rent out",
           share: "A carpool seat on a share you own",
-          client: "An idle Linux host the router installs onto",
+          client: "Your online Client, with its exit IP and region",
         },
         billing: {
           label: "Billing",
-          share: "Your daily seat price × healthy service hours",
-          client: "Your daily host price, on the same account",
+          share: "Monthly seat price, prepaid from the buyer's balance",
+          client: "Free, or a monthly price prepaid from the buyer's balance",
         },
         payout: {
           label: "Payout",
-          share: "Buyer pays you directly; you confirm receipt",
-          client: "Same credit account, same direct payment",
+          share: "Delivered service credits your balance after 7 days",
+          client: "Same: credited to your balance after 7 days",
         },
         fee: {
           label: "Platform fee",
-          share: "None — no custody, no commission",
-          client: "None — no custody, no commission",
+          share: "The region's service fee (10% by default)",
+          client: "The region's service fee (10% by default)",
         },
         fit: {
           label: "Best for",
           share: "You have Claude / Codex / Gemini capacity to spare",
-          client: "You have a Linux box sitting idle",
+          client: "You keep a Client online with a good exit IP",
         },
       },
       steps: {
@@ -256,38 +256,38 @@ const dict = {
         items: [
           "Install the client (tokenswitch-client) on a Linux host.",
           "Complete setup and bind your owner email on the router.",
-          "Add your payment details, then create a share and list a seat.",
-          "Track healthy service time and invoices on the router dashboard.",
+          "Create a share and list seats on Share Market, or list your Client on Client Market.",
+          "Track delivered service and earnings in Provider settings on the router.",
         ],
       },
     },
     marketsPage: {
       title: "Markets",
       h1: "TokenSwitch markets",
-      subtitle: "Two markets, both hosted by the router in every region.",
+      subtitle: "Two rental markets, both hosted by the router in every region and paid from one platform balance.",
       explainer: {
-        title: "How the two markets differ",
+        title: "How the markets differ",
         items: [
           {
             title: "Share Market rents capacity",
-            desc: "A share is one subscription account with up to 20 carpool seats on it. Each seat carries its own daily price, token ceiling and concurrency limit, and the first 12 healthy service hours are free — so a buyer can verify a seat before paying for it.",
+            desc: "A share is one subscription account with up to 20 carpool seats on it. Each seat carries its own monthly price, usage cap and concurrency limit. Most paid seats start with a free trial (12 hours by default), so a buyer can check a seat before paying for it.",
           },
           {
-            title: "Client Market rents hardware",
-            desc: "A listing is an idle Linux host. The router installs tokenswitch-client on it and registers it for the renter, who then adds their own provider accounts. It is capacity you bring yourself, running on someone else's box.",
+            title: "Client Market rents a running Client",
+            desc: "A listing is a seller's Client that is online right now, shown with its measured exit IP, region and uptime. The renter gets an isolated workspace on it and adds their own provider accounts; the seller cannot use that Client during the lease.",
           },
           {
-            title: "No custody, no commission",
-            desc: "Buyers pay owners directly and confirm receipt. TokenSwitch never holds funds, never resells API keys and takes no platform fee — the markets only match, price and meter.",
+            title: "One balance, and a voucher market",
+            desc: "Both markets charge a USD balance kept on the router. Top it up through the payment channels the region enables, such as DujiaoPay or Binance Pay, or buy voucher cards from other users on the voucher market. Balance can be spent, sent by email or issued as vouchers, but never withdrawn.",
           },
         ],
       },
       shareTitle: "Share Market",
       shareDesc:
-        "Rent a carpool seat on someone's Claude, Codex or Gemini subscription. Each seat has its own daily price, token limit and concurrency limit — and the first 12 healthy hours are free.",
+        "Rent a carpool seat on someone's Claude, Codex or Gemini subscription. Each seat has its own monthly price, usage cap and concurrency limit, and most paid seats start with a free trial.",
       clientTitle: "Client Market",
       clientDesc:
-        "Rent a Linux host with the client already installed, or list one of your own. The router installs and registers it for you.",
+        "Rent a seller's online Client and its exit IP by the month, or list your own. Each renter gets an isolated workspace.",
       pickRegion: "Pick a region",
       open: "Open",
       stats: {
@@ -303,23 +303,23 @@ const dict = {
         items: [
           "Upstream API keys stay on your client node — never sent to a market or to this website.",
           "Shares sync metadata only — the router stores the subdomain and the grant list, not secrets.",
-          "No custody and no commission: the buyer pays you directly and you confirm receipt.",
+          "Earnings come only from service the buyer paid for and the router saw delivered, and reach your balance automatically.",
         ],
       },
       consumer: {
         title: "Consumer",
         items: [
           "You call the router with your own user API token, scoped to share:invoke.",
-          "You are billed for healthy service time only — unavailable and unverifiable time is never charged.",
-          "Share Market: access is granted only after the owner confirms your payment.",
+          "Paid rentals are prepaid by month from your balance; service the router could not confirm goes back to your balance.",
+          "A paid rental needs its first period in your balance before it starts; the trial itself is never charged.",
         ],
       },
       platform: {
         title: "Platform boundary",
         items: [
-          "Neither market holds funds, verifies transfers, or guarantees refunds.",
-          "The router is the trust boundary for routing and access — not a payment processor.",
-          "An invoice freezes the supplier's payment details and the FX rate at issue time.",
+          "Balances live in a USD double-entry ledger on each router; a mismatch freezes the affected funds instead of rewriting them.",
+          "The balance is closed: no cash withdrawal or external refund. It pays for rentals, moves between users by email, or becomes voucher cards.",
+          "Router owners can block disallowed requests before they reach a share; listings show each account's 30-day violation count.",
         ],
       },
     },
@@ -329,7 +329,7 @@ const dict = {
       items: [
         {
           q: "How is this different from official Claude / Codex APIs?",
-          a: "Consumers buy routed access to a provider's share. Providers keep their subscriptions and keys on their own node; the network handles routing, metering and invoicing.",
+          a: "Consumers buy routed access to a provider's share. Providers keep their subscriptions and keys on their own node; the network handles routing, metering and billing.",
         },
         {
           q: "Can I get banned for sharing?",
@@ -341,15 +341,15 @@ const dict = {
         },
         {
           q: "How does the money actually reach me?",
-          a: "The platform never holds it. Each buyer–supplier pair has a USD credit account; when an invoice is issued the buyer pays you offline and declares it, and you confirm receipt. No commission, no withdrawal queue.",
+          a: "Buyers pay from their platform balance on the router. Seven days after the service is delivered, your earnings minus the region's service fee are credited to your own balance automatically. There is no external withdrawal: spend the balance, send it to another user by email, or issue voucher cards and sell them on the voucher market.",
         },
         {
           q: "How does Share Market carpool work?",
-          a: "A listing can offer up to 20 seats, each with its own daily price, token limit and concurrency limit. There is no formation window — a paid seat starts with 12 free hours of healthy service, and access is granted once the owner confirms payment.",
+          a: "A listing can offer up to 20 seats, each with its own monthly price, usage cap and concurrency limit. There is no formation window. A paid seat usually starts with a free trial (12 hours by default); after that the month is charged to your balance.",
         },
         {
-          q: "Does Share Market hold my money?",
-          a: "No. Buyers pay owners directly. The platform only grants router access after the owner confirms payment, and suspends service if an invoice goes unpaid.",
+          q: "How do I top up my balance?",
+          a: "If the region has top-ups open, pay through one of its channels, such as DujiaoPay or Binance Pay. You can also buy a voucher card from another user on the voucher market and redeem it. Voucher buyers pay the seller offline; the router only hands over the card.",
         },
         {
           q: "What is the client vs TokenSwitch?",
@@ -447,7 +447,7 @@ const dict = {
     ecosystem: {
       title: "两个程序，一张网",
       subtitle:
-        "TokenSwitch 是生态品牌。供应商跑 tokenswitch-client；每个区域跑 tokenswitch-router，两个市场都内建在它里面。",
+        "TokenSwitch 是生态品牌。供应商跑 tokenswitch-client；每个区域跑 tokenswitch-router，市场和平台余额都内建在它里面。",
       client: {
         title: "Client",
         desc: "Linux Provider 运行时 + Web UI：管理供应商、Share 与隧道。",
@@ -455,18 +455,18 @@ const dict = {
       },
       router: {
         title: "Router",
-        desc: "全球边缘路由、SSH 隧道、Share 访问控制——两个市场也在这里。",
+        desc: "全球边缘路由、SSH 隧道、Share 访问控制，市场和平台余额也在这里。",
         cta: "网络",
       },
       shareMarket: {
         title: "Share Market",
-        desc: "租别人订阅上的一个拼车位。付费位前 12 小时免费。",
+        desc: "租别人订阅上的一个拼车位。付费位通常先送免费试用。",
         cta: "浏览挂牌",
       },
       clientMarket: {
         title: "Client Market",
-        desc: "把闲置 Linux 主机租出去，或租一台装好客户端的机器。",
-        cta: "浏览主机",
+        desc: "把在线的 Client 连同出口 IP 租出去，或按月租一台。",
+        cta: "浏览 Client",
       },
     },
     howItWorks: {
@@ -476,7 +476,7 @@ const dict = {
       steps: [
         { bold: "分享。", text: "安装客户端，注册到 Router，并打开出站 SSH 隧道。" },
         { bold: "路由。", text: "公网请求命中 Router 子域，经隧道回传到你的节点。" },
-        { bold: "变现。", text: "在 Share Market 挂一个拼车位，或在 Client Market 出租闲置主机。" },
+        { bold: "变现。", text: "在 Share Market 挂一个拼车位，或在 Client Market 出租在线的 Client。" },
       ],
       labels: {
         tunnel: "SSH 隧道",
@@ -497,10 +497,10 @@ const dict = {
     earn: {
       title: "供应商怎么收到钱",
       subtitle:
-        "平台不经手资金。你定每日价格，Router 只按观测到的健康服务时长计费，买家直接付给你。",
-      flow: ["每日价格", "健康服务时长", "出账", "买家直付"],
+        "你定月租，买家用平台余额支付。Router 只按它确认已交付的服务给你计收入。",
+      flow: ["月租价格", "已交付服务", "沉淀 7 天", "进入余额"],
       breakdown:
-        "不托管、不抽成、不排队提现——账单金额 100% 归你。每个付费位前 12 小时健康时长对买家免费；Router 无法确认的时间一律不计费。",
+        "交付满 7 天后，扣除本区域平台服务费的收入自动计入你的平台余额。余额可以租用服务、按邮箱转给其他用户，或制成卡密出售，但不支持外部提现。Router 无法确认的服务时间退回买家。",
       cta: "开始变现",
     },
     map: {
@@ -557,7 +557,7 @@ const dict = {
           },
           {
             title: "安装时会问什么",
-            desc: "Owner 邮箱、Web UI 密码和区域。邮箱用于把你的节点绑定到 Router，处理账单和 Share 访问；密码只用于你自己的 Web UI 登录，永远不会发送到本网站。",
+            desc: "Owner 邮箱、Web UI 密码和区域。邮箱把你的节点绑定到 Router 账号，用于 Share 访问和市场收入；密码只用于你自己的 Web UI 登录，永远不会发送到本网站。",
           },
           {
             title: "跑起来之后",
@@ -581,7 +581,7 @@ const dict = {
         { title: "分享给朋友", desc: "Free 或私有 Share，邮箱白名单控制。" },
         {
           title: "变现",
-          desc: "在 Share Market 挂拼车位，或在 Client Market 出租闲置主机。",
+          desc: "在 Share Market 挂拼车位，或在 Client Market 出租在线的 Client。",
           href: "earn",
         },
       ],
@@ -589,7 +589,7 @@ const dict = {
     earnPage: {
       title: "把订阅变成收入",
       h1: "用 TokenSwitch 把订阅变成收入",
-      subtitle: "两样东西可以租出去：闲置的订阅额度，或闲置的 Linux 主机。",
+      subtitle: "两样东西可以租出去：闲置的订阅额度，或一台保持在线的 Client。",
       compareTitle: "选择变现模式",
       shareMarket: "Share Market",
       clientMarket: "Client Market",
@@ -597,27 +597,27 @@ const dict = {
         sell: {
           label: "租什么",
           share: "你自己 Share 上的一个拼车位",
-          client: "一台闲置 Linux 主机，由 Router 自动装好客户端",
+          client: "你在线的 Client，连同出口 IP 和地区",
         },
         billing: {
           label: "计费",
-          share: "位子每日价格 × 健康服务时长",
-          client: "主机每日价格，走同一本账",
+          share: "车位月租，买家用余额预付",
+          client: "免费，或按月租金由买家用余额预付",
         },
         payout: {
           label: "收款",
-          share: "买家直接付给你，你确认到账",
-          client: "同一本赊账账户，同样线下直付",
+          share: "已交付服务满 7 天后计入你的余额",
+          client: "同样满 7 天后计入你的余额",
         },
         fee: {
-          label: "抽成",
-          share: "没有——不托管、不抽成",
-          client: "没有——不托管、不抽成",
+          label: "平台服务费",
+          share: "本区域设定的服务费（默认 10%）",
+          client: "本区域设定的服务费（默认 10%）",
         },
         fit: {
           label: "适合",
           share: "手上 Claude / Codex / Gemini 额度用不满",
-          client: "手上有台 Linux 机器闲着",
+          client: "有台 Client 常年在线，出口 IP 不错",
         },
       },
       steps: {
@@ -625,38 +625,38 @@ const dict = {
         items: [
           "在 Linux 主机上安装客户端（tokenswitch-client）。",
           "完成 setup，并在 Router 绑定 Owner 邮箱。",
-          "填好收款资料，创建 Share 并挂出拼车位。",
-          "在 Router Dashboard 查看健康服务时长与账单。",
+          "创建 Share 并在 Share Market 挂出拼车位，或把 Client 挂到 Client Market。",
+          "在 Router 的 Provider 设置里查看已交付服务和收入。",
         ],
       },
     },
     marketsPage: {
       title: "市场",
       h1: "TokenSwitch 市场",
-      subtitle: "两个市场，都由各区域的 Router 自己承载。",
+      subtitle: "两个租用市场，都由各区域的 Router 自己承载，共用一份平台余额。",
       explainer: {
-        title: "两个市场的区别",
+        title: "市场之间的区别",
         items: [
           {
             title: "Share Market 租的是额度",
-            desc: "一个 Share 就是一个订阅账号，上面最多开 20 个拼车位。每个位子有各自的日价、Token 上限和并发上限，前 12 小时健康服务时间免费——买家可以先验证再付钱。",
+            desc: "一个 Share 就是一个订阅账号，上面最多开 20 个拼车位。每个位子有各自的月租、用量上限和并发上限；多数付费位先送免费试用（默认 12 小时），买家可以先验证再付钱。",
           },
           {
-            title: "Client Market 租的是机器",
-            desc: "一条挂牌就是一台闲置 Linux 主机。Router 会在上面装好 tokenswitch-client 并替租客完成注册，租客再添加自己的供应商账号。额度是你自己带的，只是跑在别人的机器上。",
+            title: "Client Market 租的是在线 Client",
+            desc: "一条挂牌就是卖家当前在线的一台 Client，标出实测出口 IP、地区和在线时长。租客在上面拿到独立工作区，添加自己的供应商账号；租期内卖家不能使用这台 Client。",
           },
           {
-            title: "不托管资金，不抽成",
-            desc: "买家直接付给 Owner 并确认收款。TokenSwitch 不托管资金、不转卖 API key、不收平台费——市场只负责撮合、定价和计量。",
+            title: "一份余额，外加卡密市场",
+            desc: "两个市场都从 Router 上的美元余额扣款。可通过本区域开放的支付渠道充值（如 DujiaoPay、Binance Pay），也可以在卡密市场向其他用户买卡密。余额可以消费、按邮箱转账或制成卡密，但不能提现。",
           },
         ],
       },
       shareTitle: "Share Market",
       shareDesc:
-        "在别人的 Claude、Codex、Gemini 订阅上租一个拼车位。每个位子有各自的日价、Token 上限和并发上限，前 12 小时健康服务时间免费。",
+        "在别人的 Claude、Codex、Gemini 订阅上租一个拼车位。每个位子有各自的月租、用量上限和并发上限，多数付费位先送免费试用。",
       clientTitle: "Client Market",
       clientDesc:
-        "租一台已经装好客户端的 Linux 主机，或把自己的闲置主机挂上去。安装与注册由 Router 自动完成。",
+        "按月租用卖家在线的 Client 和它的出口 IP，或把自己的挂上去。每位租客都有独立工作区。",
       pickRegion: "选择区域",
       open: "打开",
       stats: {
@@ -672,23 +672,23 @@ const dict = {
         items: [
           "上游 API Key 只留在你的客户端节点——不会发给市场或本网站。",
           "Share 仅同步元数据——Router 只存子域和授权名单，不存密钥。",
-          "不托管、不抽成：买家直接付给你，你自己确认到账。",
+          "收入只来自买家已付款、且 Router 确认已交付的服务，并自动计入你的余额。",
         ],
       },
       consumer: {
         title: "Consumer",
         items: [
           "用你自己的 Router 用户 API Token 调用，权限范围限定为 share:invoke。",
-          "只按健康服务时间计费——不可用和无法确认的时间不计费。",
-          "Share Market：Owner 确认收款后才授予访问权。",
+          "付费租用按月从余额预付；Router 无法确认的服务时间退回你的余额。",
+          "付费租用开始前，余额需覆盖首期费用；试用本身不扣费。",
         ],
       },
       platform: {
         title: "平台边界",
         items: [
-          "两个市场都不托管资金、不验证转账、不担保退款。",
-          "Router 是路由与访问控制的信任边界——不是支付处理方。",
-          "开票时会冻结供应商的收款资料和汇率，事后改动不影响已开账单。",
+          "余额记在每个 Router 的美元复式账本里；对账发现异常时冻结相关资金，而不是改账。",
+          "余额是封闭的：不能提现，也不能对外退款。它可以租用服务、按邮箱转给其他用户，或制成卡密。",
+          "Router Owner 可以在请求到达 Share 之前拦截违规请求；市场挂牌会显示账号近 30 天的违规次数。",
         ],
       },
     },
@@ -698,7 +698,7 @@ const dict = {
       items: [
         {
           q: "和直接用官方 API 有什么区别？",
-          a: "消费者购买的是到 Provider Share 的路由访问。Provider 在自己的节点持有订阅与密钥；网络负责路由、计量和开票。",
+          a: "消费者购买的是到 Provider Share 的路由访问。Provider 在自己的节点持有订阅与密钥；网络负责路由、计量和计费。",
         },
         {
           q: "分享会被封号吗？",
@@ -710,15 +710,15 @@ const dict = {
         },
         {
           q: "钱到底怎么到我手上？",
-          a: "平台不经手。每一对「买家 × 供应商」有一本美元赊账账户；开票后买家线下付款并申报，你确认到账即可。没有抽成，也没有提现排队。",
+          a: "买家用 Router 上的平台余额付款。服务交付满 7 天后，扣除本区域平台服务费的收入自动计入你自己的余额。不支持外部提现：余额可以消费、按邮箱转给其他用户，或制成卡密在卡密市场出售。",
         },
         {
           q: "Share Market 拼车规则？",
-          a: "一个挂牌最多 20 个席位，每个席位有各自的日价、Token 上限和并发上限。没有成团窗口——付费席位自带 12 小时免费健康服务时间，Owner 确认收款后授予访问权。",
+          a: "一个挂牌最多 20 个席位，每个席位有各自的月租、用量上限和并发上限。没有成团窗口。付费席位通常先送免费试用（默认 12 小时），试用结束后当月费用从你的余额扣除。",
         },
         {
-          q: "Share Market 会托管我的钱吗？",
-          a: "不会。买家直接付给 Owner。平台只在 Owner 确认收款后授予 Router 访问权；账单逾期未付则暂停服务。",
+          q: "怎么给余额充值？",
+          a: "如果本区域开放了充值，可以通过它的渠道付款，如 DujiaoPay 或 Binance Pay。也可以在卡密市场向其他用户买卡密再兑换。卡密由买家线下付款给卖家，Router 只负责交付卡密。",
         },
         {
           q: "客户端和 TokenSwitch 是什么关系？",
@@ -817,7 +817,7 @@ const dict = {
     ecosystem: {
       title: "2 つのプログラム、1 つのネットワーク",
       subtitle:
-        "TokenSwitch はエコシステムブランド。プロバイダーは tokenswitch-client を、各リージョンは 2 つのマーケットを内蔵した tokenswitch-router を実行します。",
+        "TokenSwitch はエコシステムブランド。プロバイダーは tokenswitch-client を、各リージョンはマーケットとプラットフォーム残高を内蔵した tokenswitch-router を実行します。",
       client: {
         title: "Client",
         desc: "Linux プロバイダーランタイム + Web UI。プロバイダー、Share、トンネルを管理。",
@@ -825,18 +825,18 @@ const dict = {
       },
       router: {
         title: "Router",
-        desc: "グローバルエッジルーティング、SSH トンネル、Share アクセス制御——2 つのマーケットもここに。",
+        desc: "グローバルエッジルーティング、SSH トンネル、Share アクセス制御。マーケットとプラットフォーム残高もここに。",
         cta: "ネットワーク",
       },
       shareMarket: {
         title: "Share Market",
-        desc: "他人のサブスクの相乗り席を借りる。有料席は最初の 12 時間が無料。",
+        desc: "他人のサブスクの相乗り席を借りる。有料席にはたいてい無料トライアルがあります。",
         cta: "リスティングを見る",
       },
       clientMarket: {
         title: "Client Market",
-        desc: "遊休 Linux ホストを貸す、またはクライアント導入済みのホストを借りる。",
-        cta: "ホストを見る",
+        desc: "オンラインの Client を出口 IP ごと貸し出す、または月単位で借りる。",
+        cta: "Client を見る",
       },
     },
     howItWorks: {
@@ -854,7 +854,7 @@ const dict = {
         },
         {
           bold: "収益。",
-          text: "Share Market に相乗り席を、または Client Market に遊休ホストを出品する。",
+          text: "Share Market に相乗り席を、または Client Market にオンラインの Client を出品する。",
         },
       ],
       labels: {
@@ -876,10 +876,10 @@ const dict = {
     earn: {
       title: "プロバイダーへの支払い",
       subtitle:
-        "プラットフォームは資金に一切触れません。日額を設定し、Router が健全なサービス時間のみを計測し、購入者が直接支払います。",
-      flow: ["日額", "健全な稼働時間", "請求", "直接受け取り"],
+        "月額を設定すると、購入者がプラットフォーム残高から支払います。Router が提供を確認したサービス分だけが、あなたの収益になります。",
+      flow: ["月額", "提供済みサービス", "7 日間の保留", "残高に入金"],
       breakdown:
-        "保管なし、手数料なし、出金待ちなし——請求額は 100% あなたのものです。有料席は最初の 12 健全時間が購入者に無料で、Router が確認できなかった時間は課金されません。",
+        "提供から 7 日後、リージョンのサービス手数料を差し引いた収益が自動的にプラットフォーム残高に入ります。残高はレンタルの支払い、メールでの他ユーザーへの送金、カード化しての販売に使えますが、外部への出金はできません。Router が確認できなかったサービス時間は購入者に返金されます。",
       cta: "収益化を始める",
     },
     map: {
@@ -936,7 +936,7 @@ const dict = {
           },
           {
             title: "セットアップで聞かれること",
-            desc: "オーナーのメール、Web UI のパスワード、リージョンです。メールは請求と Share アクセスのためにノードを Router に紐づけます。パスワードはご自身の Web UI ログイン専用で、本サイトに送信されることはありません。",
+            desc: "オーナーのメール、Web UI のパスワード、リージョンです。メールはノードを Router アカウントに紐づけ、Share アクセスとマーケット収益に使われます。パスワードはご自身の Web UI ログイン専用で、本サイトに送信されることはありません。",
           },
           {
             title: "起動した後は",
@@ -960,7 +960,7 @@ const dict = {
         { title: "友人と共有", desc: "Free またはプライベート Share、メールホワイトリスト。" },
         {
           title: "収益化",
-          desc: "Share Market に相乗り席を、または Client Market に遊休ホストを出品。",
+          desc: "Share Market に相乗り席を、または Client Market にオンラインの Client を出品。",
           href: "earn",
         },
       ],
@@ -968,7 +968,7 @@ const dict = {
     earnPage: {
       title: "サブスクを収益に",
       h1: "TokenSwitch でサブスクを収益に",
-      subtitle: "貸せるものは 2 つ：遊休のサブスク枠か、遊休の Linux ホスト。",
+      subtitle: "貸せるものは 2 つ：遊休のサブスク枠か、オンラインに保っている Client。",
       compareTitle: "モデルを選ぶ",
       shareMarket: "Share Market",
       clientMarket: "Client Market",
@@ -976,27 +976,27 @@ const dict = {
         sell: {
           label: "貸すもの",
           share: "自分の Share の相乗り席",
-          client: "Router が自動導入する遊休 Linux ホスト",
+          client: "オンラインの Client（出口 IP とリージョン付き）",
         },
         billing: {
           label: "課金",
-          share: "席の日額 × 健全なサービス時間",
-          client: "ホストの日額、同じ口座で合算",
+          share: "席の月額、購入者の残高から前払い",
+          client: "無料、または月額を購入者の残高から前払い",
         },
         payout: {
           label: "支払い",
-          share: "購入者が直接支払い、あなたが入金確認",
-          client: "同じ与信口座、同じ直接支払い",
+          share: "提供済みサービス分が 7 日後に残高へ入金",
+          client: "同じく 7 日後に残高へ入金",
         },
         fee: {
           label: "手数料",
-          share: "なし——保管も手数料もなし",
-          client: "なし——保管も手数料もなし",
+          share: "リージョンのサービス手数料（既定 10%）",
+          client: "リージョンのサービス手数料（既定 10%）",
         },
         fit: {
           label: "向いている人",
           share: "Claude / Codex / Gemini の枠が余っている",
-          client: "Linux マシンが遊んでいる",
+          client: "出口 IP の良い Client を常時オンラインにしている",
         },
       },
       steps: {
@@ -1004,38 +1004,38 @@ const dict = {
         items: [
           "Linux ホストにクライアント（tokenswitch-client）をインストール。",
           "セットアップを完了し、Router でオーナーメールを紐付け。",
-          "受取情報を登録し、Share を作成して席を出品。",
-          "Router ダッシュボードで健全なサービス時間と請求を確認。",
+          "Share を作成して Share Market に席を出品、または Client を Client Market に出品。",
+          "Router のプロバイダー設定で提供済みサービスと収益を確認。",
         ],
       },
     },
     marketsPage: {
       title: "マーケット",
       h1: "TokenSwitch マーケット",
-      subtitle: "2 つのマーケット、どちらも各リージョンの Router が自ら提供。",
+      subtitle: "2 つのレンタルマーケット。どちらも各リージョンの Router が提供し、1 つのプラットフォーム残高で支払います。",
       explainer: {
-        title: "2 つのマーケットの違い",
+        title: "マーケットの違い",
         items: [
           {
             title: "Share Market が貸すのは枠",
-            desc: "Share とは 1 つのサブスクアカウントで、その上に最大 20 の相乗り席を開けます。席ごとに日額・トークン上限・同時実行上限があり、最初の 12 時間の健全なサービス時間は無料。買い手は支払う前に席を検証できます。",
+            desc: "Share とは 1 つのサブスクアカウントで、その上に最大 20 の相乗り席を開けます。席ごとに月額・利用上限・同時実行上限があり、有料席の多くは無料トライアル（既定 12 時間）付き。買い手は支払う前に席を試せます。",
           },
           {
-            title: "Client Market が貸すのはマシン",
-            desc: "リスティングは遊休の Linux ホストです。Router が tokenswitch-client を導入し借り手のために登録まで行い、借り手は自分のプロバイダーアカウントを追加します。枠は自分で持ち込み、他人のマシンで動かす形です。",
+            title: "Client Market が貸すのは稼働中の Client",
+            desc: "リスティングは売り手の今オンラインの Client で、実測の出口 IP、リージョン、稼働時間が表示されます。借り手は独立したワークスペースで自分のプロバイダーアカウントを追加し、レンタル中は売り手もその Client を使えません。",
           },
           {
-            title: "資金を預からず、手数料も取らない",
-            desc: "買い手はオーナーに直接支払い、受領を確認します。TokenSwitch は資金を預からず、API キーを転売せず、プラットフォーム手数料も取りません。マーケットはマッチング・価格・計測だけを担います。",
+            title: "残高は 1 つ、そしてバウチャーマーケット",
+            desc: "どちらのマーケットも Router 上の USD 残高から支払います。リージョンが開放している決済チャネル（DujiaoPay、Binance Pay など）でチャージするか、バウチャーマーケットで他のユーザーからカードを購入します。残高は支払い、メール送金、カード化に使えますが、出金はできません。",
           },
         ],
       },
       shareTitle: "Share Market",
       shareDesc:
-        "他人の Claude / Codex / Gemini サブスクの相乗り席を借りる。席ごとに日額・トークン上限・同時実行上限があり、最初の 12 時間の健全なサービス時間は無料。",
+        "他人の Claude / Codex / Gemini サブスクの相乗り席を借りる。席ごとに月額・利用上限・同時実行上限があり、有料席の多くは無料トライアル付き。",
       clientTitle: "Client Market",
       clientDesc:
-        "クライアント導入済みの Linux ホストを借りる、または自分の遊休ホストを出品する。導入と登録は Router が自動で行います。",
+        "売り手のオンライン Client を出口 IP ごと月単位で借りる、または自分の Client を出品する。借り手ごとに独立したワークスペースが用意されます。",
       pickRegion: "リージョンを選択",
       open: "開く",
       stats: {
@@ -1051,23 +1051,23 @@ const dict = {
         items: [
           "上流 API キーはクライアントノードに留まり、マーケットや本サイトには送られません。",
           "Share はメタデータのみ同期——Router はサブドメインと許可リストのみ保存し、秘密情報は持ちません。",
-          "非保管・手数料なし：購入者があなたに直接支払い、入金確認もあなたが行います。",
+          "収益になるのは、購入者が支払い済みで Router が提供を確認したサービスだけで、自動的に残高へ入金されます。",
         ],
       },
       consumer: {
         title: "利用者",
         items: [
           "自分の Router ユーザー API トークン（スコープは share:invoke）で呼び出します。",
-          "課金対象は健全なサービス時間のみ——利用不可・確認不能な時間は課金されません。",
-          "Share Market：オーナーが支払い確認後にアクセス付与。",
+          "有料レンタルは月単位で残高から前払い。Router が確認できなかったサービス時間は残高に戻ります。",
+          "有料レンタルの開始には初回分の残高が必要です。トライアル自体は課金されません。",
         ],
       },
       platform: {
         title: "プラットフォーム境界",
         items: [
-          "どちらのマーケットも資金を預からず、送金を検証せず、返金を保証しません。",
-          "Router はルーティングとアクセス制御の信頼境界——決済処理者ではありません。",
-          "請求書の発行時点で、供給者の受取情報と為替レートが固定されます。",
+          "残高は各 Router の USD 複式元帳で管理され、不整合が見つかれば帳簿を書き換えず関連資金を凍結します。",
+          "残高は閉じた仕組みです。出金も外部返金もできず、レンタルの支払い、メールでの送金、カード化に使えます。",
+          "Router オーナーは違反リクエストを Share に届く前に遮断でき、リスティングには各アカウントの直近 30 日の違反回数が表示されます。",
         ],
       },
     },
@@ -1077,7 +1077,7 @@ const dict = {
       items: [
         {
           q: "公式 Claude / Codex API との違いは？",
-          a: "利用者はプロバイダー Share へのルーティングアクセスを購入します。プロバイダーはノード上にサブスクとキーを保持し、ネットワークがルーティング・計測・請求を担当します。",
+          a: "利用者はプロバイダー Share へのルーティングアクセスを購入します。プロバイダーはノード上にサブスクとキーを保持し、ネットワークがルーティング・計測・課金を担当します。",
         },
         {
           q: "共有で BAN される？",
@@ -1089,15 +1089,15 @@ const dict = {
         },
         {
           q: "お金はどうやって受け取る？",
-          a: "プラットフォームは一切預かりません。購入者と供給者のペアごとに USD の与信口座があり、請求書が発行されたら購入者がオフラインで支払って申告し、あなたが入金を確認します。手数料も出金待ちもありません。",
+          a: "購入者は Router 上のプラットフォーム残高から支払います。サービス提供から 7 日後、リージョンのサービス手数料を差し引いた収益が自動であなたの残高に入ります。外部への出金はできません。残高は支払い、メールでの送金、またはバウチャーカードにしてバウチャーマーケットで販売できます。",
         },
         {
           q: "Share Market の相乗りは？",
-          a: "1 つのリスティングで最大 20 席、席ごとに日額・トークン上限・同時実行上限を設定できます。成約ウィンドウはなく、有料席には 12 時間の無料の健全なサービス時間が付き、オーナーの支払い確認後にアクセスが付与されます。",
+          a: "1 つのリスティングで最大 20 席、席ごとに月額・利用上限・同時実行上限を設定できます。成約ウィンドウはありません。有料席はたいてい無料トライアル（既定 12 時間）から始まり、その後の月額は残高から引き落とされます。",
         },
         {
-          q: "Share Market はお金を預かる？",
-          a: "いいえ。購入者はオーナーに直接支払います。プラットフォームはオーナーの確認後に Router のアクセスを付与するだけで、請求が未払いならサービスを一時停止します。",
+          q: "残高のチャージ方法は？",
+          a: "リージョンがチャージを開放していれば、DujiaoPay や Binance Pay などのチャネルで支払えます。バウチャーマーケットで他のユーザーからカードを買って引き換えることもできます。カード代金は買い手が売り手にオフラインで支払い、Router はカードの受け渡しだけを行います。",
         },
         {
           q: "クライアントと TokenSwitch の関係は？",

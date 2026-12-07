@@ -25,9 +25,9 @@ export function regionLabel(name: string, locale: Locale): string {
   return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
-/** Client Market — where a Client publishes spare capacity and a consumer buys
- * it. Like Share Market it is a module inside the router
- * (tokenswitch-router `src/client_market.rs`) served from the router's own host;
+/** Client Market — where a seller leases out an online Client and a renter
+ * takes it by the month. Like Share Market it is a module inside the router
+ * (tokenswitch-router `src/online_client_market.rs`) served from the router's own host;
  * the former `market.<domain>` subdomain is retired and no longer resolves. */
 export function clientMarketUrl(region: Region): string {
   return `${region.url.replace(/\/$/, "")}/client-market`;

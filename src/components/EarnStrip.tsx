@@ -14,9 +14,9 @@ export function EarnStrip({ locale }: { locale: Locale }) {
           <h2 className="font-heading text-2xl font-bold sm:text-3xl">{t.earn.title}</h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">{t.earn.subtitle}</p>
 
-          {/* The path a payment actually takes. The platform is not a step in
-           * this chain — it holds no funds and takes no cut, so the last link
-           * is the provider, not a settlement queue. */}
+          {/* The path an earning takes: the buyer's balance pays for the
+           * month, delivered service becomes earnings, and after the 7-day
+           * hold they are credited to the provider's own platform balance. */}
           <div className="mt-8 rounded-2xl bg-card p-4 sm:p-5">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
               {t.earn.flow.map((step, i) => (

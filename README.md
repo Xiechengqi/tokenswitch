@@ -99,7 +99,7 @@ public/CNAME        # tokenswitch.org
 |-----------|------------|
 | Client (`tokenswitch-client`) | [xiechengqi/tokenswitch-client](https://github.com/xiechengqi/tokenswitch-client) |
 | Router | [xiechengqi/tokenswitch-router](https://github.com/xiechengqi/tokenswitch-router) |
-| Share Market / Client Market | modules inside `tokenswitch-router` (`src/share_market.rs`, `src/client_market.rs`) — no repo of their own |
+| Share Market / Client Market / voucher market | modules inside `tokenswitch-router` (`src/share_market.rs`, `src/online_client_market.rs`, `src/market_vouchers.rs`) — no repo of their own |
 | Docs | [tokenswitch-docsify](https://github.com/Xiechengqi/tokenswitch-docsify) → docs.tokenswitch.org |
 
 ## License

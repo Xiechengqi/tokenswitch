@@ -17,7 +17,7 @@ export const X_URL = "https://x.com/TokenSwitch";
 export const CLIENT_REPO = "https://github.com/Xiechengqi/tokenswitch-client";
 export const ROUTER_REPO = "https://github.com/Xiechengqi/tokenswitch-router";
 /* Neither market has a repo of its own — both live in tokenswitch-router
- * (`src/client_market.rs`, `src/share_market.rs`). The former
+ * (`src/online_client_market.rs`, `src/share_market.rs`). The former
  * standalone market repos are retired; do not link
  * them from the site. */
 export const DOCS_URL = "https://docs.tokenswitch.org";
