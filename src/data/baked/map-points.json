@@ -1,5 +1,5 @@
 {
-  "bakedAt": "2026-08-20T10:49:24.768Z",
+  "bakedAt": "2026-12-07T09:21:46.693Z",
   "source": "live",
   "regions": [
     {
@@ -11,65 +11,43 @@
       "url": "https://sgptokenswitch.cc"
     },
     {
-      "region": "hongkong",
-      "url": "https://hktokenswitch.cc"
-    },
-    {
       "region": "usa",
       "url": "https://ustokenswitch.cc"
     }
   ],
   "servers": [
     {
-      "lat": 35.6164,
-      "lon": 139.7425,
+      "lat": 35.6893,
+      "lon": 139.6899,
       "region": "japan",
       "url": "https://jptokenswitch.cc"
     },
     {
-      "lat": 37.3387,
-      "lon": -121.885,
+      "lat": 3.1412,
+      "lon": 101.6865,
       "region": "singapore",
       "url": "https://sgptokenswitch.cc"
     },
     {
-      "lat": 22.3193,
-      "lon": 114.169,
-      "region": "hongkong",
-      "url": "https://hktokenswitch.cc"
-    },
-    {
-      "lat": 34.0515,
-      "lon": -118.2707,
+      "lat": 34.0544,
+      "lon": -118.244,
       "region": "usa",
       "url": "https://ustokenswitch.cc"
     }
   ],
-  "clientCount": 6,
+  "clientCount": 2,
   "clients": [
     {
-      "lat": 1.35,
-      "lon": 103.82,
+      "lat": 39.83,
+      "lon": -98.58,
       "region": "singapore",
       "count": 1
     },
     {
       "lat": 39.83,
       "lon": -98.58,
-      "region": "hongkong",
-      "count": 2
-    },
-    {
-      "lat": 1.35,
-      "lon": 103.82,
-      "region": "hongkong",
-      "count": 1
-    },
-    {
-      "lat": 39.83,
-      "lon": -98.58,
       "region": "usa",
-      "count": 2
+      "count": 1
     }
   ]
 }

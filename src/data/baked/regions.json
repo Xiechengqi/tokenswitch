@@ -1,25 +1,34 @@
 {
-  "bakedAt": "2026-08-20T10:49:24.189Z",
+  "bakedAt": "2026-12-07T09:21:44.893Z",
+  "source": "federation",
   "regions": [
     {
       "name": "japan",
       "domain": "jptokenswitch.cc",
-      "url": "https://jptokenswitch.cc"
+      "url": "https://jptokenswitch.cc",
+      "peerId": "7bcdf2e5b28382dcc6db97184d794b860beb7ee7fed9ce57def30b93fcde9505",
+      "validUntil": 1796635540
     },
     {
       "name": "singapore",
       "domain": "sgptokenswitch.cc",
-      "url": "https://sgptokenswitch.cc"
-    },
-    {
-      "name": "hongkong",
-      "domain": "hktokenswitch.cc",
-      "url": "https://hktokenswitch.cc"
+      "url": "https://sgptokenswitch.cc",
+      "peerId": "b6d3a0bd27367573c94e4d11d98ee2f59f93c7c44ed9c50747218ccfad9fc097",
+      "validUntil": 1796635601
     },
     {
       "name": "usa",
       "domain": "ustokenswitch.cc",
-      "url": "https://ustokenswitch.cc"
+      "url": "https://ustokenswitch.cc",
+      "peerId": "legacy:https://ustokenswitch.cc",
+      "validUntil": 1796635558
+    },
+    {
+      "name": "gotty.net",
+      "domain": "gotty.net",
+      "url": "https://gotty.net",
+      "peerId": "c215f97fd3e712073accf1bfeda4d2d33b37790aa29a0376a91f837eb124b5a4",
+      "validUntil": 1796635582
     }
   ]
 }

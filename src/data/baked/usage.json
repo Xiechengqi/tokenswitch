@@ -1,31 +1,52 @@
 {
-  "bakedAt": "2026-08-20T10:49:25.669Z",
+  "bakedAt": "2026-12-07T09:21:47.808Z",
   "source": "live",
   "period": "24h",
-  "totalTokens": 4272,
-  "inputTokens": 962,
-  "outputTokens": 2158,
-  "cacheTokens": 1152,
+  "totalTokens": 557733106,
+  "inputTokens": 8577521,
+  "outputTokens": 1760170,
+  "cacheTokens": 547395415,
   "models": [
     {
-      "model": "grok-4.6",
-      "inputTokens": 797,
-      "outputTokens": 2090,
-      "cacheTokens": 896,
-      "totalTokens": 3783
+      "model": "gpt-6.2-sol",
+      "inputTokens": 5989257,
+      "outputTokens": 1002397,
+      "cacheTokens": 334064768,
+      "totalTokens": 341056422
     },
     {
-      "model": "grok-4.5",
-      "inputTokens": 165,
-      "outputTokens": 68,
-      "cacheTokens": 256,
-      "totalTokens": 489
+      "model": "claude-opus-5-5",
+      "inputTokens": 611852,
+      "outputTokens": 622217,
+      "cacheTokens": 172820311,
+      "totalTokens": 174054380
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "inputTokens": 1976076,
+      "outputTokens": 135316,
+      "cacheTokens": 40510336,
+      "totalTokens": 42621728
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "inputTokens": 336,
+      "outputTokens": 240,
+      "cacheTokens": 0,
+      "totalTokens": 576
+    },
+    {
+      "model": "unknown",
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "cacheTokens": 0,
+      "totalTokens": 0
     }
   ],
   "byRegion": [
     {
       "region": "japan",
-      "reporting": false,
+      "reporting": true,
       "totalTokens": 0,
       "inputTokens": 0,
       "outputTokens": 0,
@@ -35,52 +56,68 @@
     {
       "region": "singapore",
       "reporting": true,
-      "totalTokens": 4272,
-      "inputTokens": 962,
-      "outputTokens": 2158,
-      "cacheTokens": 1152,
+      "totalTokens": 174054380,
+      "inputTokens": 611852,
+      "outputTokens": 622217,
+      "cacheTokens": 172820311,
       "models": [
         {
-          "model": "grok-4.6",
-          "inputTokens": 797,
-          "outputTokens": 2090,
-          "cacheTokens": 896,
-          "totalTokens": 3783
+          "model": "claude-opus-5-5",
+          "inputTokens": 611852,
+          "outputTokens": 622217,
+          "cacheTokens": 172820311,
+          "totalTokens": 174054380
         },
         {
-          "model": "grok-4.5",
-          "inputTokens": 165,
-          "outputTokens": 68,
-          "cacheTokens": 256,
-          "totalTokens": 489
+          "model": "unknown",
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheTokens": 0,
+          "totalTokens": 0
         }
       ]
     },
     {
-      "region": "hongkong",
-      "reporting": false,
-      "totalTokens": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "cacheTokens": 0,
-      "models": []
-    },
-    {
       "region": "usa",
-      "reporting": false,
-      "totalTokens": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "cacheTokens": 0,
-      "models": []
+      "reporting": true,
+      "totalTokens": 383678726,
+      "inputTokens": 7965669,
+      "outputTokens": 1137953,
+      "cacheTokens": 374575104,
+      "models": [
+        {
+          "model": "gpt-6.2-sol",
+          "inputTokens": 5989257,
+          "outputTokens": 1002397,
+          "cacheTokens": 334064768,
+          "totalTokens": 341056422
+        },
+        {
+          "model": "gpt-6.1-sol",
+          "inputTokens": 1976076,
+          "outputTokens": 135316,
+          "cacheTokens": 40510336,
+          "totalTokens": 42621728
+        },
+        {
+          "model": "gpt-5.6-luna",
+          "inputTokens": 336,
+          "outputTokens": 240,
+          "cacheTokens": 0,
+          "totalTokens": 576
+        },
+        {
+          "model": "unknown",
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheTokens": 0,
+          "totalTokens": 0
+        }
+      ]
     }
   ],
-  "regionsReporting": 1,
-  "regionsTotal": 4,
-  "missingRegions": [
-    "japan",
-    "hongkong",
-    "usa"
-  ],
-  "partial": true
+  "regionsReporting": 3,
+  "regionsTotal": 3,
+  "missingRegions": [],
+  "partial": false
 }

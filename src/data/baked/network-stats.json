@@ -1,8 +1,8 @@
 {
-  "bakedAt": "2026-08-20T10:49:25.438Z",
+  "bakedAt": "2026-12-07T09:21:47.352Z",
   "source": "live",
-  "sharesOnline": 8,
-  "shareListings": null,
+  "sharesOnline": 5,
+  "shareListings": 1,
   "byRegion": [
     {
       "region": "japan",
@@ -11,17 +11,12 @@
     },
     {
       "region": "singapore",
-      "sharesOnline": 1,
-      "shareListings": 0
-    },
-    {
-      "region": "hongkong",
-      "sharesOnline": 3,
-      "shareListings": null
+      "sharesOnline": 4,
+      "shareListings": 1
     },
     {
       "region": "usa",
-      "sharesOnline": 4,
+      "sharesOnline": 1,
       "shareListings": 0
     }
   ]
