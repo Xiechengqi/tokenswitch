@@ -332,6 +332,10 @@ const dict = {
           a: "Consumers buy routed access to a provider's share. Providers keep their subscriptions and keys on their own node; the network handles routing, metering and billing.",
         },
         {
+          q: "Which providers are supported?",
+          a: "Claude, Codex and Gemini are the three first-class app surfaces. Within those surfaces, tokenswitch-client also ships additional provider presets such as OpenRouter, Kimi, DeepSeek, NVIDIA, Ollama and others; exact support depends on the protocol and credential type. Check the client coverage documentation before promising a specific provider.",
+        },
+        {
           q: "Can I get banned for sharing?",
           a: "You are responsible for complying with upstream provider terms. TokenSwitch routes traffic but does not bypass provider policies.",
         },
@@ -699,6 +703,10 @@ const dict = {
         {
           q: "和直接用官方 API 有什么区别？",
           a: "消费者购买的是到 Provider Share 的路由访问。Provider 在自己的节点持有订阅与密钥；网络负责路由、计量和计费。",
+        },
+        {
+          q: "支持哪些 Provider？",
+          a: "Claude、Codex、Gemini 是三个一类 App Surface。在这些 Surface 内，tokenswitch-client 还提供 OpenRouter、Kimi、DeepSeek、NVIDIA、Ollama 等更多 Provider 预设；具体支持取决于协议和凭据类型。承诺某个 Provider 前请查看 Client 覆盖文档。",
         },
         {
           q: "分享会被封号吗？",
@@ -1078,6 +1086,10 @@ const dict = {
         {
           q: "公式 Claude / Codex API との違いは？",
           a: "利用者はプロバイダー Share へのルーティングアクセスを購入します。プロバイダーはノード上にサブスクとキーを保持し、ネットワークがルーティング・計測・課金を担当します。",
+        },
+        {
+          q: "対応プロバイダーは？",
+          a: "Claude、Codex、Gemini が 3 つの第一級アプリ Surface です。その中で tokenswitch-client は OpenRouter、Kimi、DeepSeek、NVIDIA、Ollama などの追加プリセットも提供します。正確な対応はプロトコルと認証タイプ依存なので、案内前に Client のカバレッジ文書を確認してください。",
         },
         {
           q: "共有で BAN される？",

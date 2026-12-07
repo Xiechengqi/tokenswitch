@@ -14,8 +14,9 @@ Static marketing site for the [TokenSwitch](https://tokenswitch.org) network —
 pnpm install
 pnpm dev          # http://localhost:3000
 pnpm bake         # refresh src/data/baked/*.json only
-pnpm build        # bake + static export → out/
+pnpm build        # fact check + bake + static export → out/
 pnpm typecheck
+pnpm check:facts   # high-risk product-fact guard
 ```
 
 ## Data baking
@@ -70,15 +71,7 @@ CNAME   @       <user>.github.io          开启（橙云）
 - SSL/TLS: **Full (strict)** (or per GitHub Pages docs)
 - Optional: cache `_next/static/*` with long TTL; HTML short TTL
 
-### Post-cutover checklist
-
-- [ ] Verify `https://tokenswitch.org/en/`, `/zh/`, `/ja/` and all subpages
-- [ ] Verify `/sitemap.xml`, `/robots.txt`, OG image
-- [ ] Verify live stats strip after router CORS deploy (japan + singapore)
-- [ ] Confirm old VPS verification service has zero traffic for ≥ 1 week
-- [ ] Stop old VPS Rust process + systemd
-- [ ] Revoke Resend API key used only for legacy verification
-- [ ] Optional: clear `verification_service_base_url` in router config
+一次性迁移后的检查清单已移到 [`docs/operations/post-cutover-checklist.md`](docs/operations/post-cutover-checklist.md)。
 
 ## Project layout
 
@@ -89,6 +82,7 @@ src/
   data/baked/       # Build-time JSON snapshots
   hooks/            # Client data polling
   lib/              # i18n, regions, map-points, network-stats, seo
+docs/operations/    # One-time operational checklists
 scripts/bake-data.mjs
 public/CNAME        # tokenswitch.org
 ```

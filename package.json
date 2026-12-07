@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/bake-data.mjs && next build",
+    "build": "node scripts/check-product-facts.mjs && node scripts/bake-data.mjs && next build",
     "bake": "node scripts/bake-data.mjs",
     "og": "node scripts/make-og.mjs",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:facts": "node scripts/check-product-facts.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
