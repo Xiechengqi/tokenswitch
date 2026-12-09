@@ -1,0 +1,261 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "TokenSwitch Router Public API",
+    "version": "1.0.0",
+    "description": "Anonymous, read-only public surface that every regional tokenswitch-router exposes. No authentication is required for these endpoints; cross-origin reads are allowed (Access-Control-Allow-Origin: *). Each region is operated independently — pick the region host closest to you. Write operations, market orders and account management are not part of this public surface.",
+    "contact": {
+      "url": "https://tokenswitch.org/en/contact/"
+    },
+    "license": {
+      "name": "Open source",
+      "url": "https://github.com/Xiechengqi/tokenswitch-router"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://jptokenswitch.cc",
+      "description": "Japan region"
+    },
+    {
+      "url": "https://sgptokenswitch.cc",
+      "description": "Singapore region"
+    },
+    {
+      "url": "https://ustokenswitch.cc",
+      "description": "United States region"
+    }
+  ],
+  "paths": {
+    "/v1/public/usage/global": {
+      "get": {
+        "operationId": "getGlobalUsage",
+        "summary": "Aggregated token usage for the region",
+        "description": "Returns metered token usage across the region for a rolling window. Figures are pure aggregates — no emails, share identities or amounts are exposed. The official site polls this endpoint to render the live network map.",
+        "parameters": [
+          {
+            "name": "period",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "24h",
+                "7d",
+                "30d"
+              ],
+              "default": "24h"
+            },
+            "description": "Aggregation window. Defaults to 24h when omitted."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usage aggregate for the requested window.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsageReport"
+                },
+                "example": {
+                  "period": "24h",
+                  "bucketGranularity": "hour",
+                  "days": 2,
+                  "inputTokens": 0,
+                  "outputTokens": 0,
+                  "cacheReadTokens": 0,
+                  "cacheCreationTokens": 0,
+                  "totalTokens": 0,
+                  "models": [],
+                  "daily": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid period value.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "usage period must be 24h, 7d, or 30d"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/share-market/listings": {
+      "get": {
+        "operationId": "listShareMarketListings",
+        "summary": "Public Share Market catalog",
+        "description": "Lists the seats currently offered on the region's Share Market. Anonymous reads are allowed; renting a seat requires a router account and is outside this public surface.",
+        "responses": {
+          "200": {
+            "description": "Catalog of seat listings.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListingCatalog"
+                },
+                "example": {
+                  "listings": [],
+                  "trialHours": 12,
+                  "recommendationMode": "shadow"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "UsageReport": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string",
+            "enum": [
+              "24h",
+              "7d",
+              "30d"
+            ]
+          },
+          "bucketGranularity": {
+            "type": "string",
+            "example": "hour"
+          },
+          "days": {
+            "type": "integer"
+          },
+          "inputTokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "outputTokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "cacheReadTokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "cacheCreationTokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalTokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModelUsage"
+            }
+          },
+          "daily": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UsageBucket"
+            }
+          }
+        }
+      },
+      "ModelUsage": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "inputTokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "outputTokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "cacheReadTokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "cacheCreationTokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalTokens": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "UsageBucket": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "inputTokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "outputTokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "cacheReadTokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "cacheCreationTokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalTokens": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ListingCatalog": {
+        "type": "object",
+        "properties": {
+          "listings": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Seat listings offered on this region. Empty when nothing is currently listed."
+          },
+          "trialHours": {
+            "type": "integer",
+            "example": 12,
+            "description": "Default free-trial window (healthy service hours) before billing starts on paid seats."
+          },
+          "recommendationMode": {
+            "type": "string",
+            "example": "shadow"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      }
+    }
+  }
+}
