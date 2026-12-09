@@ -36,3 +36,7 @@ frontend/dist
 
 /.agents
 /.hallmark
+
+# Generated image sources are heavy (96MB) and regenerable from image-prompts/
+output/
+tmp/

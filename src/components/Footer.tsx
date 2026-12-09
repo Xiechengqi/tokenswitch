@@ -29,10 +29,10 @@ export function Footer({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <footer className="bg-card">
+    <footer className="border-t border-border/70 bg-background">
       <div className="mx-auto max-w-[var(--container)] px-4 py-12 sm:px-6 sm:py-14">
         <div>
-          <p className="flex items-center gap-2.5 font-heading text-2xl font-extrabold">
+          <p className="flex items-center gap-2.5 font-heading text-2xl font-medium">
             <BrandMark className="h-8 w-8" />
             {t.brand}
           </p>

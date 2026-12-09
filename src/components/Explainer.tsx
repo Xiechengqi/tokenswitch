@@ -12,11 +12,11 @@ export function Explainer({
 }) {
   return (
     <section className="mt-16">
-      <h2 className="font-heading text-2xl font-bold">{title}</h2>
+      <h2 className="font-heading text-2xl font-medium">{title}</h2>
       <div className="mt-6 grid gap-4 md:grid-cols-3">
         {items.map((item) => (
           <Card key={item.title}>
-            <h3 className="font-heading text-lg font-bold">{item.title}</h3>
+            <h3 className="font-heading text-lg font-medium">{item.title}</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
           </Card>
         ))}

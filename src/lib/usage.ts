@@ -1,6 +1,6 @@
 import bakedUsage from "@/data/baked/usage.json";
 import type { AggregatedUsage, Region, RegionUsage, UsageModelRow } from "./types";
-import { resolveRegions } from "./regions";
+import { resolveDirectoryRegions } from "./regions";
 import { safeFetch } from "./safe-fetch";
 
 /** The only window the site shows. The router also serves `7d` and `30d`. */
@@ -200,7 +200,7 @@ export function splitModelRows(
 
 export async function fetchLiveUsage(regions?: Region[]): Promise<AggregatedUsage | null> {
   try {
-    const list = await resolveRegions(regions);
+    const list = await resolveDirectoryRegions(regions);
     if (!list.length) return null;
     const rows = await Promise.all(list.map((region) => fetchRegionUsage(region)));
     return aggregateUsage(list, rows);

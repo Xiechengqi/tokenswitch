@@ -37,11 +37,11 @@ Metrics can fall back to a dated snapshot. Directory links expire at the observi
 
 The browser refreshes membership every 45 seconds and on focus. Metrics refresh once a minute. Polling pauses while the tab is hidden.
 
-- Region membership → `/v1/federation/directory` on `https://sgptokenswitch.cc` and `https://ustokenswitch.cc`. The site merges fresh identities and origins. Independent operators appear on the Network page with their domain.
-- Official install sources and statistics → the site-owned origin allowlist in `src/lib/federation-directory.mjs`. The install card, map, and usage totals use currently listed official origins. During rollout, the site can list the two default seeds after individual legacy health checks. Other origins require a verified identity in a seed directory. When a browser cannot read an older seed's cross-origin 404, it checks its old health payload. Upgraded Routers report `federationVersion` even if they opt out.
-- Map points & region health → router `/v1/public/map-points`, `/v1/healthz`
-- Network stats → router `/v1/public/network-stats`
-- 24h token usage → router `/v1/public/usage/global?period=24h`, summed across available official regions in the browser
+- Region membership → `/v1/federation/directory` on `https://sgptokenswitch.cc` and `https://ustokenswitch.cc`. The site merges fresh identities and origins. Community-maintained operators appear on the Network page with detailed region cards.
+- Official install sources and share statistics → the site-owned origin allowlist in `src/lib/federation-directory.mjs`. The install card and network share totals use currently listed official origins. During rollout, the site can list the two default seeds after individual legacy health checks. Other origins require a verified identity in a seed directory. When a browser cannot read an older seed's cross-origin 404, it checks its old health payload. Upgraded Routers report `federationVersion` even if they opt out.
+- Map points & region health → router `/v1/public/map-points`, `/v1/healthz`, including listed community-maintained routers
+- Network stats → router `/v1/public/network-stats` for official regions
+- 24h token usage → router `/v1/public/usage/global?period=24h`, summed across every available listed region in the browser, including community-maintained routers
 
 Map `clients[]` are country-centroid aggregates from the router; `clientCount` is the true active installation count.
 

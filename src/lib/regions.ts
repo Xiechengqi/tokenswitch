@@ -22,7 +22,7 @@ export function regionLabel(name: string, locale: Locale): string {
   };
   const hit = labels[name.toLowerCase()];
   if (hit) return hit[locale];
-  return name.charAt(0).toUpperCase() + name.slice(1);
+  return name;
 }
 
 /** Client Market — where a seller leases out an online Client and a renter
@@ -52,10 +52,13 @@ export function routerDashboardUrl(region: Region): string {
   return region.url;
 }
 
-/** Only official origins supply the site's aggregate metrics. An explicit empty
- * membership is authoritative and must not reintroduce a baked or static list. */
-export async function resolveRegions(preferred?: Region[]): Promise<Region[]> {
-  if (preferred) return preferred.filter(r => officialName(r.url));
+export async function resolveDirectoryRegions(preferred?: Region[]): Promise<Region[]> {
+  if (preferred) return preferred;
   const rows = (await loadDirectory(getBakedRegions().source !== "federation"))?.regions ?? getBakedRegions().regions;
-  return freshRegions(rows).filter(r => officialName(r.url));
+  return freshRegions(rows);
+}
+
+/** Official-origin membership for installation and market aggregates. */
+export async function resolveRegions(preferred?: Region[]): Promise<Region[]> {
+  return (await resolveDirectoryRegions(preferred)).filter(r => officialName(r.url));
 }

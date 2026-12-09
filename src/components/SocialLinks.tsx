@@ -2,8 +2,6 @@ import { Github } from "lucide-react";
 import { GITHUB_REPO, TELEGRAM_URL, X_URL } from "@/lib/constants";
 import { cn } from "@/lib/cn";
 
-const iconBtn =
-  "inline-flex rounded-full bg-muted/50 p-2 text-foreground transition-colors hover:bg-muted";
 
 function TelegramIcon({ className }: { className?: string }) {
   return (
@@ -25,11 +23,17 @@ export function SocialIconLinks({
   labels,
   className,
   showGithub = true,
+  inverted = false,
 }: {
   labels: { telegram: string; x: string; github: string };
   className?: string;
   showGithub?: boolean;
+  inverted?: boolean;
 }) {
+  const iconBtn = inverted
+    ? "inline-flex rounded-full border border-white/10 bg-white/[0.05] p-2 text-[#c5c9d2] transition-colors hover:bg-white/10 hover:text-white"
+    : "inline-flex rounded-full bg-muted/50 p-2 text-foreground transition-colors hover:bg-muted";
+
   return (
     <div className={cn("flex items-center gap-2", className)}>
       <a

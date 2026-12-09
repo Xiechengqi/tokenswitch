@@ -17,10 +17,10 @@ import { Explainer } from "@/components/Explainer";
 import { WorldMapLazy } from "@/components/WorldMapLazy";
 
 const baked = getBakedRegions();
-const snapshot = baked.regions.flatMap(({ url }) => {
-  const name = officialName(url);
-  return name ? [{ name, domain: new URL(url).hostname }] : [];
-});
+const snapshot = baked.regions.map(({ name, url }) => ({
+  name,
+  domain: new URL(url).hostname,
+}));
 
 export function NetworkPage({ locale }: { locale: Locale }) {
   const t = getDict(locale);
@@ -46,8 +46,8 @@ export function NetworkPage({ locale }: { locale: Locale }) {
    * the entire page. */
   useEffect(() => {
     const fromUrl = new URLSearchParams(window.location.search).get("region");
-    if (!fromUrl || !regions.length) return;
-    if (!regions.some((r) => r.name === fromUrl)) return;
+    if (!fromUrl || !directory.length) return;
+    if (!directory.some((r) => r.name === fromUrl)) return;
     setSelectedRegion(fromUrl);
     if (!didInitialUrlScroll.current) {
       didInitialUrlScroll.current = true;
@@ -58,7 +58,7 @@ export function NetworkPage({ locale }: { locale: Locale }) {
         });
       });
     }
-  }, [regions]);
+  }, [directory]);
 
   const selectRegion = useCallback(
     (region: string, opts?: { scrollToCard?: boolean; syncUrl?: boolean }) => {
@@ -123,12 +123,12 @@ export function NetworkPage({ locale }: { locale: Locale }) {
 
       <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-[var(--container)] px-4 sm:px-6">
-          <h1 className="font-heading text-4xl font-bold">{t.network.h1}</h1>
+          <h1 className="font-heading text-4xl font-medium">{t.network.h1}</h1>
           <p className="mt-3 max-w-2xl text-muted-foreground">{t.network.subtitle}</p>
           {snapshot.length > 0 && (
             <noscript>
               <section className="mt-6">
-                <h2 className="font-heading text-xl font-bold">
+                <h2 className="font-heading text-xl font-medium">
                   {t.stats.regions} · {t.stats.snapshot} · <time dateTime={baked.bakedAt}>{baked.bakedAt.slice(0, 10)}</time>
                 </h2>
                 <ul>
@@ -164,20 +164,35 @@ export function NetworkPage({ locale }: { locale: Locale }) {
             })}
           </div>
 
-          {community.length > 0 && <section className="mt-10">
-            <h2 className="font-heading text-2xl font-bold">{t.network.community}</h2>
-            <ul className="mt-4 grid gap-2 md:grid-cols-2">{community.map(r => <li key={r.peerId}>
-              <a className="flex flex-wrap items-baseline gap-2 rounded-xl border-2 border-border px-4 py-3 hover:border-accent"
-                href={r.url} target="_blank" rel="noopener noreferrer">
-                <strong>{r.name}</strong><span className="text-sm text-muted-foreground">{r.domain}</span>
-              </a>
-            </li>)}</ul>
-          </section>}
+          {community.length > 0 && (
+            <section className="mt-12">
+              <h2 className="font-heading text-2xl font-medium">{t.network.community}</h2>
+              <div className="mt-4 grid gap-4 md:grid-cols-2">
+                {community.map((region) => {
+                  const server = serverByRegion[region.name];
+                  return (
+                    <RegionCard
+                      key={region.peerId ?? region.url}
+                      id={`region-${region.name}`}
+                      locale={locale}
+                      region={region}
+                      lat={server?.lat}
+                      lon={server?.lon}
+                      clientsOnline={data.clientCountByRegion.get(region.name)}
+                      tokens24h={usageByRegion.get(region.name) ?? null}
+                      selected={selectedRegion === region.name}
+                      onSelect={() => selectRegion(region.name, { scrollToCard: false })}
+                    />
+                  );
+                })}
+              </div>
+            </section>
+          )}
 
           <Explainer title={t.network.explainer.title} items={t.network.explainer.items} />
 
           <div className="mt-16 rounded-3xl bg-muted/30 p-8 text-center">
-            <h2 className="font-heading text-2xl font-bold">{t.network.selfHost}</h2>
+            <h2 className="font-heading text-2xl font-medium">{t.network.selfHost}</h2>
             <p className="mx-auto mt-3 max-w-xl text-muted-foreground">{t.network.selfHostDesc}</p>
             <div className="mt-6">
               <Button href={`${DOCS_URL}/self-host/router-deploy`} external variant="secondary">

@@ -3,23 +3,22 @@ import { cn } from "@/lib/cn";
 
 type Variant = "primary" | "secondary" | "ghost";
 
-/* Playful Geometric: depth comes from a 2px ink border and a colour fill —
- * never from elevation. The tactile signal is a tiny scale that resets on
- * press, so the button feels like it takes the weight of the click. */
+/* Claude-style product controls: compact 8px radius, near-black primary,
+ * quiet bordered secondary, no coloured button fill. Motion stays limited to
+ * colour — the control should feel calm rather than springy. */
 const base =
-  "group inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium " +
-  "transition-[transform,background-color,border-color,color] duration-[var(--dur-fast)] ease-out " +
-  "hover:scale-[1.02] active:scale-[0.99] " +
-  "disabled:pointer-events-none disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-muted-foreground disabled:hover:scale-100 " +
+  "group inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium " +
+  "transition-[background-color,border-color,color] duration-[var(--dur-fast)] ease-out " +
+  "disabled:pointer-events-none disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-muted-foreground " +
   "aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:border-border aria-disabled:bg-muted aria-disabled:text-muted-foreground";
 
 const variants: Record<Variant, string> = {
   primary:
-    "border-2 border-border-strong bg-accent text-accent-foreground",
+    "border border-transparent bg-foreground text-background hover:bg-[#353531]",
   secondary:
-    "border-2 border-border-strong bg-card text-foreground",
+    "border border-border bg-transparent text-foreground hover:border-foreground/25 hover:bg-muted/60",
   ghost:
-    "border-2 border-transparent text-foreground hover:border-border hover:bg-muted active:bg-muted",
+    "border border-transparent text-muted-foreground hover:bg-muted/70 hover:text-foreground",
 };
 
 export function Button({

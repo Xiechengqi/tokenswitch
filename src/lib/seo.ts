@@ -13,12 +13,10 @@ import {
 
 export const SITE_URL = "https://tokenswitch.org";
 export const LOGO_IMAGE = `${SITE_URL}/tokenswitch-logo.png`;
-export const LOGO_IMAGE_SIZE = 204;
+export const LOGO_IMAGE_SIZE = 163;
 export const OG_IMAGE = `${SITE_URL}/og.png`;
-/* The real pixels of `public/og.png`. Declaring 1200x630 when the file is 3:2
- * makes every consumer that trusts the declaration crop or refetch. */
-export const OG_IMAGE_WIDTH = 1536;
-export const OG_IMAGE_HEIGHT = 1024;
+export const OG_IMAGE_WIDTH = 1200;
+export const OG_IMAGE_HEIGHT = 630;
 
 const OG_LOCALE: Record<Locale, string> = {
   en: "en_US",
@@ -60,8 +58,11 @@ export function buildAlternates(locale: Locale, path: string) {
 
 /** Declared once per root layout; page metadata merges on top of it. */
 export const SITE_ICONS: Metadata["icons"] = {
-  icon: [{ url: "/tokenswitch-logo.png", type: "image/png", sizes: "204x204" }],
-  apple: [{ url: "/tokenswitch-logo.png", type: "image/png", sizes: "204x204" }],
+  icon: [
+    { url: "/tokenswitch-logo.svg", type: "image/svg+xml", sizes: "any" },
+    { url: "/tokenswitch-logo.png", type: "image/png", sizes: "163x163" },
+  ],
+  apple: [{ url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
 };
 
 export function buildPageMetadata(
@@ -165,7 +166,7 @@ export function siteJsonLd(locale: Locale) {
         "@id": `${home}#webpage`,
         url: home,
         name: `${t.brand} — ${t.tagline}`,
-        description: t.hero.subtitle,
+        description: t.hero.metaDescription,
         inLanguage: HTML_LANG[locale],
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#organization` },

@@ -104,3 +104,29 @@ test("oversize directory bodies cannot trigger legacy discovery", async (t) => {
   assert.equal(await loadDirectory(true), null);
   assert.equal(requests.length, 2);
 });
+
+test("community routers cannot collide with official or duplicate region names", async (t) => {
+  const officialEntry = {
+    ...entry,
+    name: "japan",
+    origin: "https://jptokenswitch.cc",
+    peerId: "c".repeat(64),
+  };
+  t.mock.method(globalThis, "fetch", async () =>
+    directory([
+      officialEntry,
+      { ...entry, name: "Japan", origin, peerId: "d".repeat(64) },
+    ]),
+  );
+  assert.deepEqual((await loadDirectory(true)).regions.map((r) => r.url), ["https://jptokenswitch.cc"]);
+});
+
+test("duplicate community display names are hidden rather than merged", async (t) => {
+  t.mock.method(globalThis, "fetch", async () =>
+    directory([
+      { ...entry, name: "community", origin, peerId: "d".repeat(64) },
+      { ...entry, name: "Community", origin: "https://other.example.org", peerId: "e".repeat(64) },
+    ]),
+  );
+  assert.deepEqual((await loadDirectory(true)).regions, []);
+});

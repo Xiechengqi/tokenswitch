@@ -78,7 +78,7 @@ export function RegionCard({
           : undefined
       }
       className={cn(
-        "rounded-2xl border-2 border-border bg-card p-6 transition-[border-color] duration-[var(--dur-base)] ease-out",
+        "rounded-2xl border border-border bg-card p-6 transition-[border-color] duration-[var(--dur-base)] ease-out",
         selected && "border-accent bg-accent/5",
         onSelect && "cursor-pointer hover:border-accent",
       )}
@@ -101,7 +101,7 @@ export function RegionCard({
               {health?.latencyMs != null ? ` · ${health.latencyMs}ms` : ""}
             </span>
           </div>
-          <h3 className="mt-3 font-heading text-2xl font-bold">{regionLabel(region.name, locale)}</h3>
+          <h3 className="mt-3 font-heading text-2xl font-medium">{regionLabel(region.name, locale)}</h3>
           {coords && <p className="mt-1 font-mono text-xs text-muted-foreground">{coords}</p>}
           <p className="mt-1 text-sm text-muted-foreground">{region.domain}</p>
           {clientsOnline != null && (
@@ -127,7 +127,7 @@ export function RegionCard({
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border-2 border-border px-3 py-1.5 text-xs font-medium transition-colors duration-[var(--dur-fast)] ease-out hover:border-accent hover:bg-accent/5"
+            className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-border px-3 py-1.5 text-xs font-medium transition-colors duration-[var(--dur-fast)] ease-out hover:border-accent hover:bg-accent/5"
           >
             {link.label}
             <ArrowUpRight className="h-3 w-3" />

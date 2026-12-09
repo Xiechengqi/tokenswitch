@@ -1,0 +1,39 @@
+{
+  "skills": {
+    "find-skills": {
+      "commit": "fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b",
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "flowing": {
+      "commit": "1908db2069d05e4915fc8ed702f215b253bee17d",
+      "computedHash": "d90e1275addc1722a78a23e951936154434087fd3bc0a237ddb51eab00ae0b71",
+      "skillPath": "flowing/SKILL.md",
+      "source": "oaustegard/claude-skills",
+      "sourceType": "github"
+    },
+    "hallmark": {
+      "computedHash": "21dd43ff72ea3aaef39289d464fe942a9673a9138264c814b21339b67756c261",
+      "skillPath": "skills/hallmark/SKILL.md",
+      "source": "nutlope/hallmark",
+      "sourceType": "github"
+    },
+    "image-to-svg": {
+      "commit": "1908db2069d05e4915fc8ed702f215b253bee17d",
+      "computedHash": "6393890e6a5cb1f7fc3c51a89e579f99118a2c2ce52c7f4b9785a2b725fc46f2",
+      "skillPath": "image-to-svg/SKILL.md",
+      "source": "oaustegard/claude-skills",
+      "sourceType": "github"
+    },
+    "imagegen": {
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "computedHash": "350968bf5dda3bf1261fe5c6af570ca79cf25252cbb3ddd0d5dfe91cd516885d",
+      "skillPath": "skills/.system/imagegen/SKILL.md",
+      "source": "openai/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

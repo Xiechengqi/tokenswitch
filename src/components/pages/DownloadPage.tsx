@@ -38,11 +38,11 @@ export function DownloadPage({ locale }: { locale: Locale }) {
   return (
     <section className="py-12 sm:py-16">
       <div className="mx-auto max-w-[var(--container)] px-4 sm:px-6">
-        <h1 className="font-heading text-4xl font-bold">{t.download.h1}</h1>
+        <h1 className="font-heading text-4xl font-medium">{t.download.h1}</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">{t.download.subtitle}</p>
 
         <Card className="mt-8 border-accent/40 bg-accent/5">
-          <h2 className="font-heading text-2xl font-bold">{t.download.scriptTitle}</h2>
+          <h2 className="font-heading text-2xl font-medium">{t.download.scriptTitle}</h2>
           <p className="mt-3 text-sm text-muted-foreground">{t.download.scriptDesc}</p>
           <div className="mt-5">
             <Button href={localePath(locale) + "#install"}>
@@ -53,7 +53,7 @@ export function DownloadPage({ locale }: { locale: Locale }) {
         </Card>
 
         <Card className="mt-6">
-          <h2 className="font-heading text-xl font-bold">{t.download.binaryTitle}</h2>
+          <h2 className="font-heading text-xl font-medium">{t.download.binaryTitle}</h2>
           <p className="mt-2 text-sm text-muted-foreground">{t.download.binaryDesc}</p>
           <p className="mt-4 text-sm">
             {t.download.version}: <b className="font-mono">{release.tagName}</b>
@@ -113,11 +113,11 @@ export function DownloadPage({ locale }: { locale: Locale }) {
         <Explainer title={t.download.explainer.title} items={t.download.explainer.items} />
 
         <div className="mt-12">
-          <h2 className="font-heading text-2xl font-bold">{t.download.afterDownload}</h2>
+          <h2 className="font-heading text-2xl font-medium">{t.download.afterDownload}</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {t.download.paths.map((path) => (
               <Card key={path.title}>
-                <h3 className="font-heading text-lg font-bold">{path.title}</h3>
+                <h3 className="font-heading text-lg font-medium">{path.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{path.desc}</p>
                 {"href" in path && path.href && (
                   <Link

@@ -102,7 +102,7 @@ async function bakeRegions(previous) {
 
 async function bakeMapPoints(regionsData, previous) {
   const outPath = join(OUT_DIR, "map-points.json");
-  const regions = regionsData.regions.filter(r => officialName(r.url));
+  const regions = regionsData.regions;
 
   const results = await Promise.allSettled(
     regions.map(async (region) => {
@@ -248,7 +248,7 @@ function usageCount(value) {
  * network total without saying so. */
 async function bakeUsage(regionsData, previous) {
   const outPath = join(OUT_DIR, "usage.json");
-  const regions = regionsData.regions.filter(r => officialName(r.url));
+  const regions = regionsData.regions;
 
   const results = await Promise.allSettled(
     regions.map(async (region) => {

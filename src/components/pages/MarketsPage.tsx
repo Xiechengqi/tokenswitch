@@ -24,7 +24,7 @@ export function MarketsPage({ locale }: { locale: Locale }) {
   return (
     <section className="py-12 sm:py-16">
       <div className="mx-auto max-w-[var(--container)] px-4 sm:px-6">
-        <h1 className="font-heading text-4xl font-bold">{t.marketsPage.h1}</h1>
+        <h1 className="font-heading text-4xl font-medium">{t.marketsPage.h1}</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">{t.marketsPage.subtitle}</p>
 
         {showStats && (
@@ -32,7 +32,7 @@ export function MarketsPage({ locale }: { locale: Locale }) {
             {stats.sharesOnline != null && (
               <Card>
                 <p className="text-sm text-muted-foreground">{t.marketsPage.stats.onlineShares}</p>
-                <p className="mt-2 font-heading text-3xl font-bold tabular-nums">
+                <p className="mt-2 font-heading text-3xl font-medium tabular-nums">
                   {stats.sharesOnline}
                 </p>
               </Card>
@@ -40,7 +40,7 @@ export function MarketsPage({ locale }: { locale: Locale }) {
             {stats.shareListings != null && (
               <Card>
                 <p className="text-sm text-muted-foreground">{t.marketsPage.stats.listings}</p>
-                <p className="mt-2 font-heading text-3xl font-bold tabular-nums">
+                <p className="mt-2 font-heading text-3xl font-medium tabular-nums">
                   {stats.shareListings}
                 </p>
               </Card>
@@ -104,7 +104,7 @@ function MarketCard({
 }) {
   return (
     <Card className={tone}>
-      <h2 className="font-heading text-2xl font-bold">{title}</h2>
+      <h2 className="font-heading text-2xl font-medium">{title}</h2>
       <p className="mt-3 text-sm text-muted-foreground">{desc}</p>
       <p className="mt-6 text-sm font-semibold">{pickRegion}</p>
       <div className="mt-3 flex flex-wrap gap-2">

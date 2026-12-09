@@ -5,24 +5,48 @@ export type Dict = (typeof dict)[Locale];
 const dict = {
   en: {
     brand: "TokenSwitch",
-    tagline: "The network for shared AI subscriptions",
+    tagline: "The network for sharing idle AI tokens",
     nav: {
       network: "Network",
       markets: "Markets",
       earn: "Earn",
       docs: "Docs",
-      getStarted: "Start earning",
+      getStarted: "Start sharing",
       github: "GitHub",
       telegram: "Telegram",
       x: "X",
     },
     hero: {
-      title: "TokenSwitch — share your AI. Power the network.",
-      subtitle:
-        "Run the TokenSwitch client on a Linux server, open a share, and monetize idle Claude, Codex & Gemini access — or buy routed usage on the markets.",
-      linuxNote: "Providers need a Linux host (amd64 or arm64).",
-      ctaJoin: "Join the network",
-      ctaMarkets: "I'm a user — browse markets",
+      title: "Share your idle AI tokens",
+      metaDescription:
+        "Share unused Claude, Codex and Gemini token capacity through TokenSwitch. Your client and keys stay on your Linux node; routers handle access, metering and settlement.",
+      linuxNote: "The client needs a Linux host (amd64 or arm64).",
+      ctaJoin: "Share idle tokens",
+      ctaMarkets: "Browse markets",
+    },
+    atlas: {
+      heroEyebrow: "Idle AI token network",
+      eyebrow: "Live network atlas",
+      consumer: "Consumer",
+      market: "Market",
+      router: "Router",
+      provider: "Provider client",
+      tunnel: "SSH reverse tunnel",
+      regions: "Regions",
+      listings: "Market listings",
+      installTitle: "Install the client",
+      installHint: "Pick a region and copy one command.",
+      installToggle: "Customize install command",
+      proofKeys: "Keys stay on provider nodes",
+      proofMetered: "Routers meter and settle usage",
+      proofLive: "Regions expose live status",
+    },
+    visuals: {
+      installAlt: "Illustration of a Linux client node connecting to a regional router through a secure tunnel",
+      routeAlt: "Illustration of requests passing through a router to a provider client while a reverse tunnel returns",
+      ecosystemAlt: "Illustration of the client and router connected to Share Market and Client Market",
+      settlementAlt: "Illustration of buyer prepayment, delivery confirmation, a seven-day hold and balance credit",
+      securityAlt: "Illustration of provider keys remaining inside a protected local node",
     },
     install: {
       badge: "install",
@@ -42,7 +66,7 @@ const dict = {
       moreWays: "More install options",
     },
     stats: {
-      regions: "Official regions",
+      regions: "Regions",
       servers: "Servers",
       connections: "Connections",
       shares: "Shares",
@@ -53,7 +77,7 @@ const dict = {
     usage: {
       title: "24h token usage",
       subtitle:
-        "Tokens routed across official regions in the last 24 hours, summed from each router's public usage feed.",
+        "Tokens routed across the network in the last 24 hours, summed from every listed router's public usage feed.",
       total: "Total tokens",
       input: "Input",
       output: "Output",
@@ -66,46 +90,48 @@ const dict = {
         `${reporting} of ${total} regions reporting — the total below is a floor. Not reporting:`,
     },
     ecosystem: {
-      title: "Two programs, one network",
+      title: "Two programs, two markets",
       subtitle:
-        "TokenSwitch is the ecosystem brand. Providers run tokenswitch-client; every region runs tokenswitch-router, which hosts the markets and the platform balance.",
+        "Client holds credentials and tunnels. Router meters traffic and hosts both markets.",
+      programsLabel: "Core programs",
+      marketsLabel: "Built into every router",
       client: {
         title: "Client",
-        desc: "Linux provider runtime with Web UI — manage providers, shares, and tunnels.",
+        desc: "tokenswitch-client — local Linux runtime and Web UI.",
         cta: "Install",
       },
       router: {
         title: "Router",
-        desc: "Global edge routing, SSH tunnels, share access control, the markets and the platform balance.",
+        desc: "tokenswitch-router — access, metering, settlement and balance.",
         cta: "Network",
       },
       shareMarket: {
         title: "Share Market",
-        desc: "Rent a carpool seat on someone's subscription. Paid seats usually start with a free trial.",
+        desc: "Idle token capacity, rented by seat.",
         cta: "Browse listings",
       },
       clientMarket: {
         title: "Client Market",
-        desc: "Lease out your online Client and its exit IP, or rent one by the month.",
+        desc: "Online Clients, leased monthly with exit IP.",
         cta: "Browse Clients",
       },
     },
     howItWorks: {
       title: "How the network works",
       subtitle:
-        "Providers run the client on a server they control. Routers route traffic and host the markets — upstream keys stay on your provider node.",
+        "Requests enter through a router; the keys stay on the provider node that answers them.",
       steps: [
         {
           bold: "Share.",
-          text: "Install the client, register to a router, and open an outbound SSH tunnel.",
+          text: "Open unused token capacity from your client.",
         },
         {
           bold: "Route.",
-          text: "Public requests hit a subdomain on the router and proxy back through the tunnel.",
+          text: "The router accepts and meters public traffic.",
         },
         {
           bold: "Earn.",
-          text: "List a carpool seat on Share Market, or lease your online Client on Client Market.",
+          text: "Confirmed usage becomes platform balance.",
         },
       ],
       labels: {
@@ -125,13 +151,13 @@ const dict = {
       },
     },
     earn: {
-      title: "How a provider gets paid",
+      title: "How provider earnings are settled",
       subtitle:
-        "You set a monthly price and the buyer pays it from their platform balance. The router counts only the service it saw delivered, and pays you for that.",
-      flow: ["Monthly price", "Delivered service", "7-day hold", "Your balance"],
+        "Buyers prepay from router balance. Only confirmed delivery becomes earnings.",
+      flow: ["Buyer prepays", "Confirmed delivery", "7-day hold", "Credited to balance"],
       breakdown:
-        "Seven days after delivery, your earnings minus the region's service fee land in your platform balance automatically. Spend it on rentals, send it to another user by email, or issue voucher cards to sell. There is no external withdrawal. Service the router could not confirm goes back to the buyer.",
-      cta: "Start earning",
+        "After the 7-day hold, earnings minus the region fee enter your balance. Spend it, send it by email, or issue vouchers; external withdrawal is not supported.",
+      cta: "Start sharing",
     },
     map: {
       title: "Live network",
@@ -143,7 +169,7 @@ const dict = {
     network: {
       title: "Network",
       h1: "The TokenSwitch network",
-      community: "Independent community routers",
+      community: "Community-maintained",
       subtitle: "Real-time edge nodes where provider tunnels connect and shares go live.",
       explainer: {
         title: "What a TokenSwitch region actually is",
@@ -212,22 +238,22 @@ const dict = {
         { title: "Share with friends", desc: "Free or private shares via email whitelist." },
         {
           title: "Monetize",
-          desc: "List a carpool seat on Share Market, or lease your online Client on Client Market.",
+          desc: "List idle token capacity on Share Market, or lease your online Client on Client Market.",
           href: "earn",
         },
       ],
     },
     earnPage: {
-      title: "Earn from your subscriptions",
-      h1: "Earn from your subscriptions with TokenSwitch",
-      subtitle: "Two things you can rent out: spare subscription capacity, or a Client you keep online.",
+      title: "Turn idle AI tokens into income",
+      h1: "Turn idle AI tokens into income with TokenSwitch",
+      subtitle: "Two things you can rent out: AI token capacity you are not using, or a Client you keep online.",
       compareTitle: "Choose your model",
       shareMarket: "Share Market",
       clientMarket: "Client Market",
       rows: {
         sell: {
           label: "What you rent out",
-          share: "A carpool seat on a share you own",
+          share: "Access to token capacity allocated from your share",
           client: "Your online Client, with its exit IP and region",
         },
         billing: {
@@ -247,7 +273,7 @@ const dict = {
         },
         fit: {
           label: "Best for",
-          share: "You have Claude / Codex / Gemini capacity to spare",
+          share: "You have Claude / Codex / Gemini token capacity to spare",
           client: "You keep a Client online with a good exit IP",
         },
       },
@@ -256,7 +282,7 @@ const dict = {
         items: [
           "Install the client (tokenswitch-client) on a Linux host.",
           "Complete setup and bind your owner email on the router.",
-          "Create a share and list seats on Share Market, or list your Client on Client Market.",
+          "Create a share and list idle token capacity on Share Market, or list your Client on Client Market.",
           "Track delivered service and earnings in Provider settings on the router.",
         ],
       },
@@ -270,7 +296,7 @@ const dict = {
         items: [
           {
             title: "Share Market rents capacity",
-            desc: "A share is one subscription account with up to 20 carpool seats on it. Each seat carries its own monthly price, usage cap and concurrency limit. Most paid seats start with a free trial (12 hours by default), so a buyer can check a seat before paying for it.",
+            desc: "A share packages unused AI token capacity into up to 20 seats. Each seat carries its own monthly price, usage cap and concurrency limit. Most paid seats start with a free trial (12 hours by default), so a buyer can check the capacity before paying for it.",
           },
           {
             title: "Client Market rents a running Client",
@@ -284,7 +310,7 @@ const dict = {
       },
       shareTitle: "Share Market",
       shareDesc:
-        "Rent a carpool seat on someone's Claude, Codex or Gemini subscription. Each seat has its own monthly price, usage cap and concurrency limit, and most paid seats start with a free trial.",
+        "Rent idle Claude, Codex or Gemini token capacity shared by someone else. Each seat has its own monthly price, usage cap and concurrency limit, and most paid seats start with a free trial.",
       clientTitle: "Client Market",
       clientDesc:
         "Rent a seller's online Client and its exit IP by the month, or list your own. Each renter gets an isolated workspace.",
@@ -298,6 +324,12 @@ const dict = {
     securityPage: {
       title: "Trust center",
       subtitle: "How TokenSwitch protects providers, consumers, and platform boundaries.",
+      homeSummaries: {
+        provider: "Keys stay on the provider node.",
+        consumer: "Unconfirmed service returns to the buyer.",
+        platform: "Closed balance ledger; no external withdrawal.",
+      },
+      detailsLabel: "View the full trust boundary",
       provider: {
         title: "Provider",
         items: [
@@ -329,7 +361,7 @@ const dict = {
       items: [
         {
           q: "How is this different from official Claude / Codex APIs?",
-          a: "Consumers buy routed access to a provider's share. Providers keep their subscriptions and keys on their own node; the network handles routing, metering and billing.",
+          a: "Consumers buy routed access to idle token capacity shared by a provider. Providers keep their accounts and keys on their own node; the network handles routing, metering and billing.",
         },
         {
           q: "Which providers are supported?",
@@ -348,7 +380,7 @@ const dict = {
           a: "Buyers pay from their platform balance on the router. Seven days after the service is delivered, your earnings minus the region's service fee are credited to your own balance automatically. There is no external withdrawal: spend the balance, send it to another user by email, or issue voucher cards and sell them on the voucher market.",
         },
         {
-          q: "How does Share Market carpool work?",
+          q: "How does Share Market work?",
           a: "A listing can offer up to 20 seats, each with its own monthly price, usage cap and concurrency limit. There is no formation window. A paid seat usually starts with a free trial (12 hours by default); after that the month is charged to your balance.",
         },
         {
@@ -385,28 +417,68 @@ const dict = {
     },
     lang: { en: "EN", zh: "中文", ja: "日本語" },
     notFound: { title: "Page not found", back: "Back home" },
-    a11y: { skipToContent: "Skip to content", menu: "Open menu", closeMenu: "Close menu" },
+    a11y: {
+      skipToContent: "Skip to content",
+      menu: "Open menu",
+      closeMenu: "Close menu",
+      backToTop: "Back to top",
+      language: "Language",
+    },
+    slideNav: {
+      label: "Slide navigation",
+      overview: "Overview",
+      network: "Live network",
+      install: "Install",
+      how: "How it works",
+      ecosystem: "Ecosystem",
+      settlement: "Settlement",
+      trust: "Trust",
+    },
   },
   zh: {
     brand: "TokenSwitch",
-    tagline: "共享 AI 订阅的全球网络",
+    tagline: "闲置 AI Token 的共享网络",
     nav: {
       network: "网络",
       markets: "市场",
       earn: "变现",
       docs: "文档",
-      getStarted: "开始变现",
+      getStarted: "开始分享",
       github: "GitHub",
       telegram: "Telegram",
       x: "X",
     },
     hero: {
-      title: "TokenSwitch —— 分享你的 AI，驱动全球网络",
-      subtitle:
-        "在 Linux 服务器上运行 TokenSwitch 客户端、开启 Share，把闲置的 Claude / Codex / Gemini 变现——或在市场购买路由用量。",
-      linuxNote: "Provider 需要一台 Linux 主机（amd64 或 arm64）。",
-      ctaJoin: "接入网络，开始变现",
-      ctaMarkets: "我是使用者，去市场",
+      title: "共享你的闲置 AI Token",
+      metaDescription:
+        "共享 Claude、Codex、Gemini 中闲置的 Token 额度。客户端和密钥留在你的 Linux 节点，Router 负责接入、计量与结算。",
+      linuxNote: "客户端需要一台 Linux 主机（amd64 或 arm64）。",
+      ctaJoin: "分享闲置 Token",
+      ctaMarkets: "浏览市场",
+    },
+    atlas: {
+      heroEyebrow: "闲置 AI Token 网络",
+      eyebrow: "实时网络图谱",
+      consumer: "消费者",
+      market: "市场",
+      router: "Router",
+      provider: "Provider Client",
+      tunnel: "SSH 反向隧道",
+      regions: "区域",
+      listings: "市场挂牌",
+      installTitle: "安装客户端",
+      installHint: "选择区域，复制一条命令。",
+      installToggle: "自定义安装命令",
+      proofKeys: "密钥留在 Provider 节点",
+      proofMetered: "Router 负责计量与结算",
+      proofLive: "区域公开实时状态",
+    },
+    visuals: {
+      installAlt: "Linux 客户端节点通过安全隧道接入区域 Router 的插画",
+      routeAlt: "请求经过 Router 抵达 Provider 客户端、反向隧道回传的插画",
+      ecosystemAlt: "Client、Router 与 Share Market、Client Market 相互连接的插画",
+      settlementAlt: "买家预付、确认交付、7 天结算期和余额入账的插画",
+      securityAlt: "Provider 密钥留在受保护本地节点内的插画",
     },
     install: {
       badge: "install",
@@ -426,7 +498,7 @@ const dict = {
       moreWays: "更多安装方式",
     },
     stats: {
-      regions: "官方区域",
+      regions: "区域",
       servers: "节点",
       connections: "连接",
       shares: "在线 Share",
@@ -436,7 +508,7 @@ const dict = {
     },
     usage: {
       title: "24 小时 Token 用量",
-      subtitle: "过去 24 小时官方区域路由的 Token 总量，来自各 Router 的公开用量出口。",
+      subtitle: "过去 24 小时全网路由的 Token 总量，来自每个已收录 Router 的公开用量出口。",
       total: "总 Token",
       input: "输入",
       output: "输出",
@@ -449,38 +521,40 @@ const dict = {
         `${total} 个区域中有 ${reporting} 个上报，下面的总量是下限。未上报：`,
     },
     ecosystem: {
-      title: "两个程序，一张网",
+      title: "两个程序，两个市场",
       subtitle:
-        "TokenSwitch 是生态品牌。供应商跑 tokenswitch-client；每个区域跑 tokenswitch-router，市场和平台余额都内建在它里面。",
+        "Client 持有凭据与隧道；Router 计量流量，并承载两个市场。",
+      programsLabel: "核心程序",
+      marketsLabel: "Router 内建市场",
       client: {
         title: "Client",
-        desc: "Linux Provider 运行时 + Web UI：管理供应商、Share 与隧道。",
+        desc: "tokenswitch-client：本地 Linux 运行时与 Web UI。",
         cta: "安装",
       },
       router: {
         title: "Router",
-        desc: "全球边缘路由、SSH 隧道、Share 访问控制，市场和平台余额也在这里。",
+        desc: "tokenswitch-router：接入、计量、结算与平台余额。",
         cta: "网络",
       },
       shareMarket: {
         title: "Share Market",
-        desc: "租别人订阅上的一个拼车位。付费位通常先送免费试用。",
+        desc: "闲置 Token 额度，按席位出租。",
         cta: "浏览挂牌",
       },
       clientMarket: {
         title: "Client Market",
-        desc: "把在线的 Client 连同出口 IP 租出去，或按月租一台。",
+        desc: "在线 Client 连同出口 IP 按月出租。",
         cta: "浏览 Client",
       },
     },
     howItWorks: {
       title: "网络如何运作",
       subtitle:
-        "Provider 在自己控制的服务器上运行客户端；Router 路由流量、也承载两个市场——上游密钥只留在你的 Provider 节点。",
+        "请求从 Router 进入，密钥始终留在响应请求的 Provider 节点。",
       steps: [
-        { bold: "分享。", text: "安装客户端，注册到 Router，并打开出站 SSH 隧道。" },
-        { bold: "路由。", text: "公网请求命中 Router 子域，经隧道回传到你的节点。" },
-        { bold: "变现。", text: "在 Share Market 挂一个拼车位，或在 Client Market 出租在线的 Client。" },
+        { bold: "分享。", text: "从客户端开放闲置 Token 额度。" },
+        { bold: "路由。", text: "Router 接入并计量公网流量。" },
+        { bold: "变现。", text: "确认交付的用量进入平台余额。" },
       ],
       labels: {
         tunnel: "SSH 隧道",
@@ -499,13 +573,13 @@ const dict = {
       },
     },
     earn: {
-      title: "供应商怎么收到钱",
+      title: "Provider 收入结算",
       subtitle:
-        "你定月租，买家用平台余额支付。Router 只按它确认已交付的服务给你计收入。",
-      flow: ["月租价格", "已交付服务", "沉淀 7 天", "进入余额"],
+        "买家用 Router 余额预付；只有确认交付的服务计入收入。",
+      flow: ["买家预付", "确认交付", "7 天结算期", "计入余额"],
       breakdown:
-        "交付满 7 天后，扣除本区域平台服务费的收入自动计入你的平台余额。余额可以租用服务、按邮箱转给其他用户，或制成卡密出售，但不支持外部提现。Router 无法确认的服务时间退回买家。",
-      cta: "开始变现",
+        "7 天结算期后，扣除区域服务费的收入进入平台余额。余额可消费、转账或制成卡密；不支持提现到外部。",
+      cta: "开始分享",
     },
     map: {
       title: "实时网络",
@@ -517,7 +591,7 @@ const dict = {
     network: {
       title: "网络",
       h1: "TokenSwitch 网络",
-      community: "独立运营的社区 Router",
+      community: "社区维护",
       subtitle: "Provider 隧道接入的全球边缘节点，Share 在此上线。",
       explainer: {
         title: "一个 TokenSwitch Region 到底是什么",
@@ -565,7 +639,7 @@ const dict = {
           },
           {
             title: "跑起来之后",
-            desc: "添加 Claude、Codex、Gemini 供应商，把本地 CLI 指向节点的反向代理，然后可以选择开一个 Share 并挂出拼车位。不挂牌就不会对外公开。",
+            desc: "添加 Claude、Codex、Gemini 供应商，把本地 CLI 指向节点的反向代理，然后可以选择开一个 Share 并挂出 Token 使用席位。不挂牌就不会对外公开。",
           },
         ],
       },
@@ -585,27 +659,27 @@ const dict = {
         { title: "分享给朋友", desc: "Free 或私有 Share，邮箱白名单控制。" },
         {
           title: "变现",
-          desc: "在 Share Market 挂拼车位，或在 Client Market 出租在线的 Client。",
+          desc: "在 Share Market 挂出闲置 Token 额度，或在 Client Market 出租在线的 Client。",
           href: "earn",
         },
       ],
     },
     earnPage: {
-      title: "把订阅变成收入",
-      h1: "用 TokenSwitch 把订阅变成收入",
-      subtitle: "两样东西可以租出去：闲置的订阅额度，或一台保持在线的 Client。",
+      title: "把闲置 AI Token 变成收入",
+      h1: "用 TokenSwitch 把闲置 AI Token 变成收入",
+      subtitle: "两样东西可以租出去：用不完的 AI Token 额度，或一台保持在线的 Client。",
       compareTitle: "选择变现模式",
       shareMarket: "Share Market",
       clientMarket: "Client Market",
       rows: {
         sell: {
           label: "租什么",
-          share: "你自己 Share 上的一个拼车位",
+          share: "从你的 Share 中分配出的 Token 使用席位",
           client: "你在线的 Client，连同出口 IP 和地区",
         },
         billing: {
           label: "计费",
-          share: "车位月租，买家用余额预付",
+          share: "席位月租，买家用余额预付",
           client: "免费，或按月租金由买家用余额预付",
         },
         payout: {
@@ -620,7 +694,7 @@ const dict = {
         },
         fit: {
           label: "适合",
-          share: "手上 Claude / Codex / Gemini 额度用不满",
+          share: "手上 Claude / Codex / Gemini 的 Token 额度用不满",
           client: "有台 Client 常年在线，出口 IP 不错",
         },
       },
@@ -629,7 +703,7 @@ const dict = {
         items: [
           "在 Linux 主机上安装客户端（tokenswitch-client）。",
           "完成 setup，并在 Router 绑定 Owner 邮箱。",
-          "创建 Share 并在 Share Market 挂出拼车位，或把 Client 挂到 Client Market。",
+          "创建 Share 并在 Share Market 挂出闲置 Token 额度，或把 Client 挂到 Client Market。",
           "在 Router 的 Provider 设置里查看已交付服务和收入。",
         ],
       },
@@ -643,7 +717,7 @@ const dict = {
         items: [
           {
             title: "Share Market 租的是额度",
-            desc: "一个 Share 就是一个订阅账号，上面最多开 20 个拼车位。每个位子有各自的月租、用量上限和并发上限；多数付费位先送免费试用（默认 12 小时），买家可以先验证再付钱。",
+            desc: "一个 Share 可以把闲置 AI Token 额度拆成最多 20 个使用席位。每个席位有各自的月租、用量上限和并发上限；多数付费席位先送免费试用（默认 12 小时），买家可以先验证再付钱。",
           },
           {
             title: "Client Market 租的是在线 Client",
@@ -657,7 +731,7 @@ const dict = {
       },
       shareTitle: "Share Market",
       shareDesc:
-        "在别人的 Claude、Codex、Gemini 订阅上租一个拼车位。每个位子有各自的月租、用量上限和并发上限，多数付费位先送免费试用。",
+        "租用他人分享的 Claude、Codex、Gemini 闲置 Token 额度。每个席位有各自的月租、用量上限和并发上限，多数付费席位先送免费试用。",
       clientTitle: "Client Market",
       clientDesc:
         "按月租用卖家在线的 Client 和它的出口 IP，或把自己的挂上去。每位租客都有独立工作区。",
@@ -671,6 +745,12 @@ const dict = {
     securityPage: {
       title: "信任中心",
       subtitle: "TokenSwitch 如何保护 Provider、Consumer 与平台边界。",
+      homeSummaries: {
+        provider: "密钥留在 Provider 节点。",
+        consumer: "无法确认的服务退回买家。",
+        platform: "余额封闭记账，不支持外部提现。",
+      },
+      detailsLabel: "查看完整信任边界",
       provider: {
         title: "Provider",
         items: [
@@ -702,7 +782,7 @@ const dict = {
       items: [
         {
           q: "和直接用官方 API 有什么区别？",
-          a: "消费者购买的是到 Provider Share 的路由访问。Provider 在自己的节点持有订阅与密钥；网络负责路由、计量和计费。",
+          a: "消费者购买的是 Provider 共享出的闲置 Token 额度访问权。Provider 在自己的节点持有账号与密钥；网络负责路由、计量和计费。",
         },
         {
           q: "支持哪些 Provider？",
@@ -721,7 +801,7 @@ const dict = {
           a: "买家用 Router 上的平台余额付款。服务交付满 7 天后，扣除本区域平台服务费的收入自动计入你自己的余额。不支持外部提现：余额可以消费、按邮箱转给其他用户，或制成卡密在卡密市场出售。",
         },
         {
-          q: "Share Market 拼车规则？",
+          q: "Share Market 使用规则？",
           a: "一个挂牌最多 20 个席位，每个席位有各自的月租、用量上限和并发上限。没有成团窗口。付费席位通常先送免费试用（默认 12 小时），试用结束后当月费用从你的余额扣除。",
         },
         {
@@ -758,28 +838,68 @@ const dict = {
     },
     lang: { en: "EN", zh: "中文", ja: "日本語" },
     notFound: { title: "页面未找到", back: "返回首页" },
-    a11y: { skipToContent: "跳到主要内容", menu: "打开菜单", closeMenu: "关闭菜单" },
+    a11y: {
+      skipToContent: "跳到主要内容",
+      menu: "打开菜单",
+      closeMenu: "关闭菜单",
+      backToTop: "回到顶部",
+      language: "语言",
+    },
+    slideNav: {
+      label: "幻灯片导航",
+      overview: "概览",
+      network: "实时网络",
+      install: "安装",
+      how: "运行原理",
+      ecosystem: "生态",
+      settlement: "结算",
+      trust: "信任",
+    },
   },
   ja: {
     brand: "TokenSwitch",
-    tagline: "共有 AI サブスクリプションのグローバルネットワーク",
+    tagline: "遊休 AI トークンの共有ネットワーク",
     nav: {
       network: "ネットワーク",
       markets: "マーケット",
       earn: "収益化",
       docs: "ドキュメント",
-      getStarted: "収益化を始める",
+      getStarted: "共有を始める",
       github: "GitHub",
       telegram: "Telegram",
       x: "X",
     },
     hero: {
-      title: "TokenSwitch — AI を共有し、ネットワークを動かす",
-      subtitle:
-        "Linux サーバーで TokenSwitch クライアントを動かし Share を開いて、遊休の Claude / Codex / Gemini を収益化——またはマーケットでルーティング利用量を購入。",
-      linuxNote: "プロバイダーには Linux ホスト（amd64 または arm64）が必要です。",
-      ctaJoin: "ネットワークに参加",
-      ctaMarkets: "利用者です — マーケットへ",
+      title: "使っていない AI トークンを共有",
+      metaDescription:
+        "Claude、Codex、Gemini の遊休トークン容量を TokenSwitch で共有できます。クライアントとキーは Linux ノードに残り、Router がアクセス、計測、決済を担当します。",
+      linuxNote: "クライアントには Linux ホスト（amd64 または arm64）が必要です。",
+      ctaJoin: "遊休トークンを共有",
+      ctaMarkets: "マーケットを見る",
+    },
+    atlas: {
+      heroEyebrow: "遊休 AI トークンネットワーク",
+      eyebrow: "ライブネットワーク図",
+      consumer: "利用者",
+      market: "マーケット",
+      router: "Router",
+      provider: "Provider Client",
+      tunnel: "SSH リバーストンネル",
+      regions: "リージョン",
+      listings: "マーケット出品",
+      installTitle: "クライアントをインストール",
+      installHint: "リージョンを選び、1 行のコマンドをコピーします。",
+      installToggle: "インストールコマンドをカスタマイズ",
+      proofKeys: "キーはプロバイダーノードに保持",
+      proofMetered: "Router が計測と精算を担当",
+      proofLive: "リージョンはライブ状態を公開",
+    },
+    visuals: {
+      installAlt: "Linux クライアントノードが安全なトンネルでリージョン Router に接続するイラスト",
+      routeAlt: "リクエストが Router を通って Provider クライアントへ進み、リバーストンネルが戻るイラスト",
+      ecosystemAlt: "Client と Router が Share Market・Client Market とつながるイラスト",
+      settlementAlt: "購入者の前払い、提供確認、7 日間の保留、残高入金を示すイラスト",
+      securityAlt: "Provider のキーが保護されたローカルノード内に残るイラスト",
     },
     install: {
       badge: "install",
@@ -799,7 +919,7 @@ const dict = {
       moreWays: "その他のインストール方法",
     },
     stats: {
-      regions: "公式リージョン",
+      regions: "リージョン",
       servers: "サーバー",
       connections: "接続",
       shares: "Share",
@@ -810,7 +930,7 @@ const dict = {
     usage: {
       title: "24時間のトークン使用量",
       subtitle:
-        "過去24時間に公式リージョンでルーティングされたトークンの合計。各 Router の公開使用量フィードを集計しています。",
+        "過去24時間にネットワーク全体でルーティングされたトークンの合計。掲載されている各 Router の公開使用量フィードを集計しています。",
       total: "合計トークン",
       input: "入力",
       output: "出力",
@@ -823,46 +943,48 @@ const dict = {
         `${total} リージョン中 ${reporting} が応答。以下の合計は下限値です。未応答：`,
     },
     ecosystem: {
-      title: "2 つのプログラム、1 つのネットワーク",
+      title: "2 つのプログラム、2 つのマーケット",
       subtitle:
-        "TokenSwitch はエコシステムブランド。プロバイダーは tokenswitch-client を、各リージョンはマーケットとプラットフォーム残高を内蔵した tokenswitch-router を実行します。",
+        "Client は認証情報とトンネルを保持し、Router はトラフィックを計測して 2 つのマーケットを動かします。",
+      programsLabel: "コアプログラム",
+      marketsLabel: "Router 内蔵マーケット",
       client: {
         title: "Client",
-        desc: "Linux プロバイダーランタイム + Web UI。プロバイダー、Share、トンネルを管理。",
+        desc: "tokenswitch-client：ローカル Linux ランタイムと Web UI。",
         cta: "インストール",
       },
       router: {
         title: "Router",
-        desc: "グローバルエッジルーティング、SSH トンネル、Share アクセス制御。マーケットとプラットフォーム残高もここに。",
+        desc: "tokenswitch-router：アクセス、計測、精算、残高。",
         cta: "ネットワーク",
       },
       shareMarket: {
         title: "Share Market",
-        desc: "他人のサブスクの相乗り席を借りる。有料席にはたいてい無料トライアルがあります。",
+        desc: "遊休トークン容量を席単位で貸出。",
         cta: "リスティングを見る",
       },
       clientMarket: {
         title: "Client Market",
-        desc: "オンラインの Client を出口 IP ごと貸し出す、または月単位で借りる。",
+        desc: "オンライン Client を出口 IP 付きで月貸し。",
         cta: "Client を見る",
       },
     },
     howItWorks: {
       title: "ネットワークの仕組み",
       subtitle:
-        "プロバイダーは自分が制御するサーバーでクライアントを実行。Router はトラフィックをルーティングし、2 つのマーケットも動かします——上流キーはプロバイダーノードに留まります。",
+        "リクエストは Router から入り、キーは応答するプロバイダーノードに残ります。",
       steps: [
         {
           bold: "共有。",
-          text: "クライアントをインストールし、Router に登録して出方向 SSH トンネルを開く。",
+          text: "使っていないトークン容量をクライアントから開放。",
         },
         {
           bold: "ルート。",
-          text: "公開リクエストは Router サブドメインに当たり、トンネル経由でノードへプロキシ。",
+          text: "Router が公開トラフィックを受けて計測。",
         },
         {
           bold: "収益。",
-          text: "Share Market に相乗り席を、または Client Market にオンラインの Client を出品する。",
+          text: "確認済みの利用がプラットフォーム残高になる。",
         },
       ],
       labels: {
@@ -882,13 +1004,13 @@ const dict = {
       },
     },
     earn: {
-      title: "プロバイダーへの支払い",
+      title: "プロバイダー収益の精算",
       subtitle:
-        "月額を設定すると、購入者がプラットフォーム残高から支払います。Router が提供を確認したサービス分だけが、あなたの収益になります。",
-      flow: ["月額", "提供済みサービス", "7 日間の保留", "残高に入金"],
+        "購入者は Router 残高から前払い。確認できた提供分だけが収益になります。",
+      flow: ["購入者が前払い", "提供を確認", "7 日間の精算期間", "残高に入金"],
       breakdown:
-        "提供から 7 日後、リージョンのサービス手数料を差し引いた収益が自動的にプラットフォーム残高に入ります。残高はレンタルの支払い、メールでの他ユーザーへの送金、カード化しての販売に使えますが、外部への出金はできません。Router が確認できなかったサービス時間は購入者に返金されます。",
-      cta: "収益化を始める",
+        "7 日間の保留後、リージョン手数料を差し引いた収益が残高に入ります。残高は支払い、送金、バウチャー化に使えますが、外部への出金はできません。",
+      cta: "共有を始める",
     },
     map: {
       title: "ライブネットワーク",
@@ -900,7 +1022,7 @@ const dict = {
     network: {
       title: "ネットワーク",
       h1: "TokenSwitch ネットワーク",
-      community: "コミュニティ運営の Router",
+      community: "コミュニティ運営",
       subtitle: "プロバイダートンネルが接続し Share が稼働するリアルタイムエッジノード。",
       explainer: {
         title: "TokenSwitch のリージョンとは",
@@ -968,22 +1090,22 @@ const dict = {
         { title: "友人と共有", desc: "Free またはプライベート Share、メールホワイトリスト。" },
         {
           title: "収益化",
-          desc: "Share Market に相乗り席を、または Client Market にオンラインの Client を出品。",
+          desc: "Share Market に遊休トークン容量を、または Client Market にオンラインの Client を出品。",
           href: "earn",
         },
       ],
     },
     earnPage: {
-      title: "サブスクを収益に",
-      h1: "TokenSwitch でサブスクを収益に",
-      subtitle: "貸せるものは 2 つ：遊休のサブスク枠か、オンラインに保っている Client。",
+      title: "遊休 AI トークンを収益に",
+      h1: "TokenSwitch で遊休 AI トークンを収益に",
+      subtitle: "貸せるものは 2 つ：使い切れない AI トークン容量か、オンラインに保っている Client。",
       compareTitle: "モデルを選ぶ",
       shareMarket: "Share Market",
       clientMarket: "Client Market",
       rows: {
         sell: {
           label: "貸すもの",
-          share: "自分の Share の相乗り席",
+          share: "自分の Share から割り当てたトークン利用席",
           client: "オンラインの Client（出口 IP とリージョン付き）",
         },
         billing: {
@@ -1003,7 +1125,7 @@ const dict = {
         },
         fit: {
           label: "向いている人",
-          share: "Claude / Codex / Gemini の枠が余っている",
+          share: "Claude / Codex / Gemini のトークン容量が余っている",
           client: "出口 IP の良い Client を常時オンラインにしている",
         },
       },
@@ -1012,7 +1134,7 @@ const dict = {
         items: [
           "Linux ホストにクライアント（tokenswitch-client）をインストール。",
           "セットアップを完了し、Router でオーナーメールを紐付け。",
-          "Share を作成して Share Market に席を出品、または Client を Client Market に出品。",
+          "Share を作成して Share Market に遊休トークン容量を出品、または Client を Client Market に出品。",
           "Router のプロバイダー設定で提供済みサービスと収益を確認。",
         ],
       },
@@ -1026,7 +1148,7 @@ const dict = {
         items: [
           {
             title: "Share Market が貸すのは枠",
-            desc: "Share とは 1 つのサブスクアカウントで、その上に最大 20 の相乗り席を開けます。席ごとに月額・利用上限・同時実行上限があり、有料席の多くは無料トライアル（既定 12 時間）付き。買い手は支払う前に席を試せます。",
+            desc: "Share は遊休 AI トークン容量を最大 20 の利用席に分けます。席ごとに月額・利用上限・同時実行上限があり、有料席の多くは無料トライアル（既定 12 時間）付き。買い手は支払う前に容量を試せます。",
           },
           {
             title: "Client Market が貸すのは稼働中の Client",
@@ -1040,7 +1162,7 @@ const dict = {
       },
       shareTitle: "Share Market",
       shareDesc:
-        "他人の Claude / Codex / Gemini サブスクの相乗り席を借りる。席ごとに月額・利用上限・同時実行上限があり、有料席の多くは無料トライアル付き。",
+        "他の人が共有する Claude / Codex / Gemini の遊休トークン容量を借りる。席ごとに月額・利用上限・同時実行上限があり、有料席の多くは無料トライアル付き。",
       clientTitle: "Client Market",
       clientDesc:
         "売り手のオンライン Client を出口 IP ごと月単位で借りる、または自分の Client を出品する。借り手ごとに独立したワークスペースが用意されます。",
@@ -1054,6 +1176,12 @@ const dict = {
     securityPage: {
       title: "トラストセンター",
       subtitle: "TokenSwitch がプロバイダー、利用者、プラットフォーム境界をどう保護するか。",
+      homeSummaries: {
+        provider: "キーはプロバイダーノードに残る。",
+        consumer: "確認できないサービスは購入者に戻る。",
+        platform: "閉じた残高台帳。外部出金なし。",
+      },
+      detailsLabel: "完全なトラスト境界を見る",
       provider: {
         title: "プロバイダー",
         items: [
@@ -1085,7 +1213,7 @@ const dict = {
       items: [
         {
           q: "公式 Claude / Codex API との違いは？",
-          a: "利用者はプロバイダー Share へのルーティングアクセスを購入します。プロバイダーはノード上にサブスクとキーを保持し、ネットワークがルーティング・計測・課金を担当します。",
+          a: "利用者はプロバイダーが共有する遊休トークン容量へのルーティングアクセスを購入します。プロバイダーはノード上にアカウントとキーを保持し、ネットワークがルーティング・計測・課金を担当します。",
         },
         {
           q: "対応プロバイダーは？",
@@ -1104,7 +1232,7 @@ const dict = {
           a: "購入者は Router 上のプラットフォーム残高から支払います。サービス提供から 7 日後、リージョンのサービス手数料を差し引いた収益が自動であなたの残高に入ります。外部への出金はできません。残高は支払い、メールでの送金、またはバウチャーカードにしてバウチャーマーケットで販売できます。",
         },
         {
-          q: "Share Market の相乗りは？",
+          q: "Share Market の仕組みは？",
           a: "1 つのリスティングで最大 20 席、席ごとに月額・利用上限・同時実行上限を設定できます。成約ウィンドウはありません。有料席はたいてい無料トライアル（既定 12 時間）から始まり、その後の月額は残高から引き落とされます。",
         },
         {
@@ -1141,7 +1269,23 @@ const dict = {
     },
     lang: { en: "EN", zh: "中文", ja: "日本語" },
     notFound: { title: "ページが見つかりません", back: "ホームに戻る" },
-    a11y: { skipToContent: "本文へスキップ", menu: "メニューを開く", closeMenu: "メニューを閉じる" },
+    a11y: {
+      skipToContent: "本文へスキップ",
+      menu: "メニューを開く",
+      closeMenu: "メニューを閉じる",
+      backToTop: "トップへ戻る",
+      language: "言語",
+    },
+    slideNav: {
+      label: "スライドナビゲーション",
+      overview: "概要",
+      network: "ライブネットワーク",
+      install: "インストール",
+      how: "仕組み",
+      ecosystem: "エコシステム",
+      settlement: "精算",
+      trust: "信頼",
+    },
   },
 } as const;
 

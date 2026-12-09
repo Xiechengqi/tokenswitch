@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import type { Locale } from "@/lib/types";
 import { getDict, localePath } from "@/lib/i18n";
@@ -10,12 +10,13 @@ import { probeRegionHealth } from "@/lib/map-points";
 import { isCurrentInstallOrigin, useRegions } from "@/hooks/useRegions";
 import { cn } from "@/lib/cn";
 import { Button } from "./ui/Button";
+import { RegionSelect } from "./RegionSelect";
 
 type HealthMap = Record<string, { healthy: boolean; latencyMs: number } | null>;
 type CopyState = "idle" | "copied" | "error";
 
 const field =
-  "w-full rounded-xl border-2 border-border bg-background px-3 py-2.5 text-sm text-foreground " +
+  "w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm text-foreground " +
   "transition-colors duration-[var(--dur-fast)] ease-out placeholder:text-muted-foreground/60 focus:border-accent";
 
 export function InstallCard({ locale }: { locale: Locale }) {
@@ -26,6 +27,7 @@ export function InstallCard({ locale }: { locale: Locale }) {
   const [password, setPassword] = useState("");
   const [copyState, setCopyState] = useState<CopyState>("idle");
   const [health, setHealth] = useState<HealthMap>({});
+  const commandRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!regions.length) return;
@@ -61,19 +63,57 @@ export function InstallCard({ locale }: { locale: Locale }) {
 
   const handleCopy = async () => {
     if (!canCopy || !region || !isCurrentInstallOrigin(region.url)) return;
-    try {
-      await navigator.clipboard.writeText(command);
+    /* navigator.clipboard is unavailable outside secure contexts (plain-http
+     * deploys, LAN-IP browsing) and rejects in some browsers even with a user
+     * gesture — fall back to the legacy selection-based copy either way. */
+    let ok = false;
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(command);
+        ok = true;
+      } catch {
+        ok = false;
+      }
+    }
+    if (!ok) {
+      const ta = document.createElement("textarea");
+      ta.value = command;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "0";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
+      ta.remove();
+    }
+    if (ok) {
       setCopyState("copied");
       setTimeout(() => setCopyState("idle"), 2000);
-    } catch {
+    } else {
+      /* hard-denied environments (insecure-context deploys, permission-blocked
+       * browsers) can never copy programmatically — select the command so the
+       * fallback instruction is a single Ctrl/Cmd-C rather than careful dragging */
+      const node = commandRef.current;
+      if (node) {
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.selectAllChildren(node);
+      }
       setCopyState("error");
     }
   };
 
   return (
     <div
-      id="install"
-      className="overflow-hidden rounded-2xl bg-card text-foreground"
+      className="overflow-hidden rounded-2xl border border-border bg-card text-foreground shadow-sm"
     >
       {/* A typographic label, not a re-drawn terminal window — the reader
        * already owns a terminal; the page's job is the command. */}
@@ -83,7 +123,7 @@ export function InstallCard({ locale }: { locale: Locale }) {
         </span>
         <span
           className={cn(
-            "inline-flex items-center gap-1.5 rounded-full border-2 px-2.5 py-0.5 text-[11px] font-medium",
+            "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium",
             // Mint on cream is 1.9:1 and hot pink 2.6:1 — the hue lives on
             // the border and the dot; the label stays ink.
             regionHealth == null
@@ -117,26 +157,35 @@ export function InstallCard({ locale }: { locale: Locale }) {
 
         <label className="block space-y-1.5">
           <span className="text-xs font-medium text-muted-foreground">{t.install.region}</span>
-          <select
+          <RegionSelect
             value={selected}
-            onChange={(e) => setSelected(e.target.value)}
-            className={field}
-          >
-            {selected && !region && <option value={selected} disabled>{new URL(selected).hostname} ({t.network.down})</option>}
-            {regions.map((r) => {
-              const h = health[r.name];
-              const status = h == null ? "" : h.healthy ? "" : ` (${t.network.down})`;
-              return (
-                <option key={r.url} value={r.url}>
-                  {regionLabel(r.name, locale)}
-                  {status}
-                </option>
-              );
-            })}
-          </select>
+            ariaLabel={t.install.region}
+            onChange={setSelected}
+            options={[
+              ...(selected && !region
+                ? [{
+                    value: selected,
+                    label: new URL(selected).hostname,
+                    healthy: false,
+                    latencyMs: null,
+                    downLabel: t.network.down,
+                  }]
+                : []),
+              ...regions.map((r) => {
+                const h = health[r.name];
+                return {
+                  value: r.url,
+                  label: regionLabel(r.name, locale),
+                  healthy: h == null ? null : h.healthy,
+                  latencyMs: h?.latencyMs ?? null,
+                  downLabel: t.network.down,
+                };
+              }),
+            ]}
+          />
         </label>
 
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3">
           <label className="block space-y-1.5">
             <span className="text-xs font-medium text-muted-foreground">{t.install.email}</span>
             <input
@@ -165,12 +214,12 @@ export function InstallCard({ locale }: { locale: Locale }) {
           {t.install.passwordHint}
         </p>
 
-        <div className="rounded-xl border-2 border-border bg-muted/40 p-3">
+        <div className="rounded-xl border border-border bg-muted/40 p-3">
           <div className="flex gap-2 font-mono text-[11px] leading-relaxed sm:text-xs">
-            <span className="shrink-0 select-none text-accent" aria-hidden>
+            <span className="shrink-0 select-none text-accent-strong" aria-hidden>
               $
             </span>
-            <code className="min-w-0 break-all text-foreground/90">{command}</code>
+            <code ref={commandRef} className="min-w-0 break-all text-foreground/90">{command}</code>
           </div>
         </div>
 

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import "@/styles/globals.css";
 import { LOCALES, type Locale } from "@/lib/types";
 import { HTML_LANG, SITE_ICONS } from "@/lib/seo";
+import { fontVariables } from "@/lib/fonts";
 import { SiteChrome } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
@@ -31,7 +32,7 @@ export default async function LocaleLayout({
   const locale = raw as Locale;
 
   return (
-    <html lang={HTML_LANG[locale]} suppressHydrationWarning>
+    <html lang={HTML_LANG[locale]} className={fontVariables} suppressHydrationWarning>
       <body className="min-h-screen bg-background text-foreground">
         <SiteChrome locale={locale}>{children}</SiteChrome>
       </body>

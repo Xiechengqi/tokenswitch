@@ -1,6 +1,6 @@
 import mapPointsData from "@/data/baked/map-points.json";
 import type { AggregatedMapData, Region } from "./types";
-import { resolveRegions } from "./regions";
+import { resolveDirectoryRegions } from "./regions";
 import { safeFetch } from "./safe-fetch";
 
 const POLL_INTERVAL_MS = 60_000;
@@ -18,7 +18,7 @@ export function getBakedMapPoints(): AggregatedMapData {
 export async function fetchLiveMapPoints(
   regions?: Region[],
 ): Promise<AggregatedMapData | null> {
-  const list = await resolveRegions(regions);
+  const list = await resolveDirectoryRegions(regions);
   if (!list.length) return null;
 
   const results = await Promise.allSettled(
@@ -50,6 +50,10 @@ export async function fetchLiveMapPoints(
         lon: data.server.lon,
         region,
         url: baseUrl,
+        clientCount:
+          typeof data.clientCount === "number" && data.clientCount > 0
+            ? data.clientCount
+            : undefined,
       });
     }
     const clients = data.clients ?? [];

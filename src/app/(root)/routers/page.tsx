@@ -20,7 +20,7 @@ export default function RoutersRedirect() {
       <meta httpEquiv="refresh" content={`0; url=${TARGET}`} />
       <div className="flex min-h-screen flex-col items-center justify-center gap-3 px-4 text-center text-sm text-muted-foreground">
         <p>This page moved.</p>
-        <a href={TARGET} className="font-semibold text-accent hover:underline">
+        <a href={TARGET} className="font-semibold text-accent-strong hover:underline">
           Continue to the network page
         </a>
       </div>

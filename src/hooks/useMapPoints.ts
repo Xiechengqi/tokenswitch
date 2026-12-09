@@ -42,7 +42,7 @@ function mergeClientPoints(
 }
 
 export function useMapPoints(onUpdate: (data: MapPointsState) => void) {
-  const regions = useRegions();
+  const regions = useRegions(true);
   const stateRef = useRef({
     regions: [] as AggregatedMapData["regions"],
     servers: [] as AggregatedMapData["servers"],

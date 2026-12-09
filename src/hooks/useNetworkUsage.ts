@@ -14,7 +14,7 @@ import type { AggregatedUsage } from "@/lib/types";
  * refresh keeps the last good value rather than blanking the panel, and polling
  * stops while the tab is hidden. */
 export function useNetworkUsage(): AggregatedUsage {
-  const regions = useRegions();
+  const regions = useRegions(true);
   const [usage, setUsage] = useState<AggregatedUsage>(() => getBakedUsage());
 
   const apply = useCallback((next: AggregatedUsage) => {

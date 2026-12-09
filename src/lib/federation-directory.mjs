@@ -130,6 +130,22 @@ function merge(rows) {
     } else if (previous && previous.validUntil >= row.validUntil) continue;
     byOrigin.set(row.url, row);
   }
+  const names = new Map();
+  for (const row of byOrigin.values()) {
+    const key = row.name.toLowerCase();
+    const previous = names.get(key);
+    if (!previous) {
+      names.set(key, row);
+      continue;
+    }
+    const rowOfficial = official.has(row.url);
+    const previousOfficial = official.has(previous.url);
+    if (rowOfficial !== previousOfficial) conflicts.add(rowOfficial ? previous.url : row.url);
+    else {
+      conflicts.add(row.url);
+      conflicts.add(previous.url);
+    }
+  }
   const order = [...official.keys()];
   const rank = (url) => (official.has(url) ? order.indexOf(url) : order.length);
   return [...byOrigin.values()]

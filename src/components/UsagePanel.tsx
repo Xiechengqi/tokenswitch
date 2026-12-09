@@ -23,7 +23,7 @@ function Figure({
   return (
     <div className="min-w-0">
       <div
-        className="font-heading text-2xl font-bold tabular-nums"
+        className="font-heading text-2xl font-medium tabular-nums"
         title={formatFullTokens(value)}
       >
         {formatCompactTokens(value)}
@@ -60,9 +60,9 @@ export function UsagePanel({
   const maxRow = rows[0]?.totalTokens ?? 0;
 
   return (
-    <div className="rounded-2xl border-2 border-border bg-card p-6">
+    <div className="rounded-2xl border border-border bg-card p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-        <h2 className="font-heading text-xl font-bold">{t.usage.title}</h2>
+        <h2 className="font-heading text-xl font-medium">{t.usage.title}</h2>
         <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
           <span
             className={cn(
@@ -77,10 +77,10 @@ export function UsagePanel({
 
       <p className="mt-1 text-sm text-muted-foreground">{t.usage.subtitle}</p>
 
-      <div className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-4">
+      <div className="mt-6 grid gap-6 sm:flex sm:flex-wrap sm:items-end sm:gap-x-8 sm:gap-y-4">
         <div className="min-w-0">
           <div
-            className="font-heading text-5xl font-extrabold tabular-nums"
+            className="font-heading text-5xl font-medium tabular-nums"
             title={formatFullTokens(usage.totalTokens)}
           >
             {formatCompactTokens(usage.totalTokens)}
@@ -88,7 +88,7 @@ export function UsagePanel({
           <div className="mt-2 h-0.5 w-12 rounded-full bg-accent" aria-hidden />
           <div className="mt-2 text-sm text-muted-foreground">{t.usage.total}</div>
         </div>
-        <div className="grid flex-1 grid-cols-3 gap-4">
+        <div className="grid grid-cols-3 gap-4 sm:flex-1">
           <Figure label={t.usage.input} value={usage.inputTokens} rule={RULES[1]} />
           <Figure label={t.usage.output} value={usage.outputTokens} rule={RULES[2]} />
           <Figure label={t.usage.cache} value={usage.cacheTokens} rule={RULES[3]} />
@@ -98,7 +98,7 @@ export function UsagePanel({
       {/* A missing region is not a zero. Say so, or the total reads as the whole
         * network when it is only part of it. */}
       {usage.partial && (
-        <p className="mt-5 rounded-xl border-2 border-tertiary/50 bg-tertiary/10 px-3 py-2 text-xs text-muted-foreground">
+        <p className="mt-5 rounded-xl border border-tertiary/50 bg-tertiary/10 px-3 py-2 text-xs text-muted-foreground">
           {t.usage.partial(usage.regionsReporting, usage.regionsTotal)}
           {usage.missingRegions.length > 0 && (
             <>
@@ -114,7 +114,7 @@ export function UsagePanel({
           <span
             key={row.region}
             className={cn(
-              "inline-flex items-center gap-2 rounded-full border-2 px-3 py-1.5 text-xs font-medium",
+              "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium",
               row.reporting
                 ? "border-border"
                 : "border-dashed border-border text-muted-foreground",
@@ -136,7 +136,7 @@ export function UsagePanel({
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls={modelsId}
-            className="mt-5 inline-flex items-center gap-1.5 rounded-full border-2 border-border bg-background px-3 py-1.5 text-xs font-semibold transition-[border-color,background-color] duration-[var(--dur-fast)] ease-out hover:border-accent hover:bg-accent/5"
+            className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-xs font-semibold transition-[border-color,background-color] duration-[var(--dur-fast)] ease-out hover:border-accent hover:bg-accent/5"
           >
             {open ? t.usage.hideModels : t.usage.showModels(modelCount)}
             <ChevronDown

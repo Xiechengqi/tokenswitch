@@ -38,7 +38,7 @@ export default async function Page({ params }: { params: Promise<{ locale: Local
       <meta httpEquiv="refresh" content={`0; url=${target}`} />
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 px-4 text-center text-sm text-muted-foreground">
         <p>{t.securityPage.subtitle}</p>
-        <a href={target} className="font-semibold text-accent hover:underline">
+        <a href={target} className="font-semibold text-accent-strong hover:underline">
           {t.securityPage.title}
         </a>
       </div>

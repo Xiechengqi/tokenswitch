@@ -21,6 +21,8 @@ export interface ServerPoint {
   lon: number;
   region: string;
   url: string;
+  /** True active installations reported by the router itself, when available. */
+  clientCount?: number;
 }
 
 export interface ClientPoint {

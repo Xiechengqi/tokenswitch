@@ -4,10 +4,10 @@ import { cn } from "@/lib/cn";
 export function BrandMark({ className }: { className?: string }) {
   return (
     <img
-      src="/tokenswitch-logo.png"
+      src="/tokenswitch-logo.svg"
       alt=""
-      width={204}
-      height={204}
+      width={163}
+      height={163}
       className={cn("h-7 w-7 shrink-0 rounded-full object-cover", className)}
       aria-hidden
     />
