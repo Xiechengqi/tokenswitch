@@ -1,0 +1,102 @@
+# TokenSwitch — full site content
+
+This file mirrors the substantive content of tokenswitch.org in one document for AI systems. Canonical pages are linked per section. Last reviewed: 2026-12-09.
+
+## What is TokenSwitch
+
+TokenSwitch is an open network for sharing idle AI token capacity. It is two programs and two markets. Providers run tokenswitch-client — a single Rust binary for Linux (amd64/arm64) with an embedded Web UI — on their own VPS, NAS or spare box, and open the token quota they do not use. Regional routers run tokenswitch-router: they terminate public subdomains, hold the reverse SSH tunnels that provider clients dial out, verify request signatures, inject the identity context clients trust, and meter traffic. There is no central control plane.
+
+Quota is rented by the seat on Share Market. Online client hosts can be leased monthly, with their exit IP, on Client Market. Claude, Codex and Gemini credentials never leave the machine that runs tokenswitch-client, so even a compromised region cannot replay your subscription.
+
+Home: https://tokenswitch.org/
+
+## How a request flows
+
+1. A consumer points Claude Code, Codex CLI or Gemini CLI at a share URL on a regional router.
+2. The router verifies the request signature, injects identity context, and forwards the request through the reverse SSH tunnel to the provider's client.
+3. The client selects the account bound to that share, reads the credential locally, and calls the upstream model service.
+4. Usage is metered at the router; only confirmed delivery becomes billable.
+
+## Live network
+
+https://tokenswitch.org/en/network/
+
+Each region on the network map is a single independent tokenswitch-router process. The 24-hour figures are pure aggregates of each region's public usage endpoints — no emails, shares or amounts are exposed. As of the latest snapshot the network spans regions in North America, Europe and Asia, with hundreds of millions of tokens routed per day.
+
+## Installing the client
+
+https://tokenswitch.org/en/download/
+
+Requirements: a Linux host (amd64 or arm64) with outbound network access. Install is one command per region:
+
+```bash
+curl -fsS https://<region-host>/install-client.sh | bash -s -- https://<region-host> '<email>' '<password>'
+```
+
+Setup asks for three things:
+- Owner email — binds the node to your router account for share access and market earnings.
+- Web UI password — local Web UI login only, never sent to the website.
+- Region — the regional router your node joins.
+
+After install: add Claude, Codex and Gemini providers in the Web UI (default port 15721), point local CLI tools at the node's reverse proxy, and optionally create a share. Nothing is public until you list seats.
+
+## Earning with idle tokens
+
+https://tokenswitch.org/en/earn/
+
+Two things can be rented out:
+
+| | Share Market | Client Market |
+|---|---|---|
+| What is rented | A seat on your own share | A spare Linux host running the client |
+| Billing | Seat monthly rent x healthy service time | Host monthly lease, same ledger |
+| Payment | Buyer prepays from router balance | Same platform balance |
+| Fee | Region service fee deducted at settlement | Same |
+| Fits | Unused Claude / Codex / Gemini quota | An idle Linux machine |
+
+A share can have at most 20 seats. Each seat has its own monthly rent, monthly quota cap and concurrency cap. Most paid seats include a free trial of healthy service time (default 12 hours) so buyers can verify before paying. A share is either free-access or market-listed, never both.
+
+## Markets
+
+https://tokenswitch.org/en/markets/
+
+Both markets are hosted by each regional router and share one platform balance in USD.
+
+Share Market rents quota: one seat on somebody's Claude, Codex or Gemini subscription.
+Client Market rents hosts: a seller's currently online client, with measured exit IP, region and uptime. Each tenant gets an isolated workspace and adds their own provider accounts; the seller cannot use the host during the lease.
+
+Balance rules: buyers prepay from router balance. Recharge happens through the payment channels each region enables (for example DujiaoPay or Binance Pay), or by buying a voucher from another user. Balance can be spent in both markets, transferred to another user on the same router by email, or issued as vouchers. External withdrawal is not supported — balance is closed-loop.
+
+## Settlement
+
+Buyers prepay; only confirmed delivery becomes earnings. After a 7-day hold, earnings minus the region service fee enter the provider's platform balance. Unhealthy or unverifiable service time is never billed.
+
+## Security model
+
+https://tokenswitch.org/en/security/ (redirects to the trust section)
+
+- Provider: upstream API keys stay on the provider's own node — never sent to markets or the website. Shares sync metadata only; routers store subdomains and authorization lists, not keys.
+- Consumer: calls use their own router user API token, scoped to share invocation. Only healthy service time is billed.
+- Platform boundary: routers are the trust boundary for routing and access control. Balance is closed-loop and cannot leave the platform externally.
+
+## FAQ highlights
+
+https://tokenswitch.org/en/faq/
+
+- How is this different from the official API? Consumers buy routed access to provider shares. Providers hold subscriptions and keys on their own nodes; the network routes, meters and settles.
+- Can sharing get me banned? You must follow upstream provider terms yourself. TokenSwitch routes traffic; it does not circumvent provider policies.
+- What is a free share? A share with free access enabled, usable by any logged-in router user. A share is either free-access or market-listed, never both.
+- Which providers are supported? Claude, Codex and Gemini accounts are managed in the client Web UI.
+
+## Contact and company
+
+- About: https://tokenswitch.org/en/about/
+- Contact: https://tokenswitch.org/en/contact/ — Telegram https://t.me/tokenswitchorg, X https://x.com/TokenSwitch, GitHub https://github.com/Xiechengqi/tokenswitch
+- Privacy: https://tokenswitch.org/en/privacy/
+
+## Source repositories
+
+- Website: https://github.com/Xiechengqi/tokenswitch
+- Client: https://github.com/Xiechengqi/tokenswitch-client
+- Router: https://github.com/Xiechengqi/tokenswitch-router
+- Documentation: https://docs.tokenswitch.org/ (source: https://github.com/Xiechengqi/tokenswitch-docsify)
