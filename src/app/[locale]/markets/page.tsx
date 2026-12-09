@@ -12,7 +12,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = getDict(locale);
   return buildPageMetadata(locale, {
-    title: `${t.marketsPage.title} — ${t.brand}`,
+    title: t.marketsPage.h1,
     description: t.marketsPage.subtitle,
     path: "markets",
   });

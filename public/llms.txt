@@ -1,0 +1,49 @@
+# TokenSwitch
+
+> TokenSwitch is an open network for sharing idle AI token capacity. Owners run tokenswitch-client, a single Rust binary for Linux (amd64/arm64) with an embedded Web UI, on their own VPS, NAS or spare box. Their Claude, Codex and Gemini credentials never leave that node. Community and official routers terminate public subdomains, verify request signatures, meter traffic and settle earnings; there is no central control plane.
+
+## When to use TokenSwitch
+
+Use TokenSwitch when:
+- You hold a Claude, Codex or Gemini subscription you do not fully use and want to rent out the spare capacity by seat, without handing your API key to anyone.
+- You want to use Claude Code, Codex CLI or Gemini CLI beyond your own quota by renting a seat on somebody else's subscription, billed monthly with a free trial period first.
+- You have a spare Linux host (VPS, NAS, idle box) and want to lease the whole machine — with its exit IP — to someone who needs a ready client node.
+- You operate infrastructure and want to run a regional router that meters traffic and hosts the two markets for your community.
+
+Do not use TokenSwitch when:
+- You need the official first-party API with billing directly from Anthropic, OpenAI or Google — this network routes subscriptions, not API keys.
+- You need to cash out platform balance to an external account — balance is closed-loop: it can be spent, transferred by email, or issued as vouchers, but external withdrawal is not supported.
+
+Key facts:
+- Providers keep their API keys on their own Linux node; routers forward protocol traffic through reverse SSH tunnels that the provider dials out.
+- Buyers prepay from router balance; only confirmed delivery becomes earnings. Earnings settle after a 7-day hold into platform balance, spendable, transferable by email, or issuable as vouchers; external withdrawal is not supported.
+- Two programs: tokenswitch-client (local Linux runtime + Web UI) and tokenswitch-router (access, metering, settlement, balance). Two markets: Share Market (idle token capacity rented by seat) and Client Market (online Clients leased monthly with exit IP).
+- The client is free and open source. Desktop builds are discontinued; Linux only.
+
+## Pages
+
+- Home (English): https://tokenswitch.org/
+- Home (中文): https://tokenswitch.org/zh/
+- Home (日本語): https://tokenswitch.org/ja/
+- Live network: https://tokenswitch.org/en/network/
+- Install the client: https://tokenswitch.org/en/download/
+- Earn with idle tokens: https://tokenswitch.org/en/earn/
+- Markets: https://tokenswitch.org/en/markets/
+- FAQ: https://tokenswitch.org/en/faq/
+- About: https://tokenswitch.org/en/about/
+- Contact: https://tokenswitch.org/en/contact/
+- Privacy: https://tokenswitch.org/en/privacy/
+
+## Machine-readable files
+
+- Full site content in one file: https://tokenswitch.org/llms-full.txt
+- Market and fee structure: https://tokenswitch.org/pricing.md
+- Agent setup guide (install the client for a user): https://tokenswitch.org/SKILL.md
+- Documentation: https://docs.tokenswitch.org/
+
+## Source
+
+- Website: https://github.com/Xiechengqi/tokenswitch
+- Client: https://github.com/Xiechengqi/tokenswitch-client
+- Router: https://github.com/Xiechengqi/tokenswitch-router
+- Docs: https://github.com/Xiechengqi/tokenswitch-docsify

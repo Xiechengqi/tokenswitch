@@ -55,6 +55,13 @@ export function Footer({ locale }: { locale: Locale }) {
               </ColophonLink>
             ))}
           </Run>
+
+          <Run label={t.footer.aiResources}>
+            <ColophonLink href="/llms.txt" external>llms.txt</ColophonLink>
+            <ColophonLink href="/llms-full.txt" external>llms-full.txt</ColophonLink>
+            <ColophonLink href="/pricing.md" external>pricing.md</ColophonLink>
+            <ColophonLink href="/SKILL.md" external>SKILL.md</ColophonLink>
+          </Run>
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-2 text-sm">
@@ -63,6 +70,15 @@ export function Footer({ locale }: { locale: Locale }) {
             <ColophonLink href={`${localePath(locale)}#trust`}>{t.footer.security}</ColophonLink>
             <ColophonLink href={localePath(locale, "faq")} internal>
               {t.footer.faq}
+            </ColophonLink>
+            <ColophonLink href={localePath(locale, "about")} internal>
+              {t.footer.about}
+            </ColophonLink>
+            <ColophonLink href={localePath(locale, "contact")} internal>
+              {t.footer.contact}
+            </ColophonLink>
+            <ColophonLink href={localePath(locale, "privacy")} internal>
+              {t.footer.privacy}
             </ColophonLink>
             <ColophonLink href={DOCS_URL} external>
               {t.nav.docs}

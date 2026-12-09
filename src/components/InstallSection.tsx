@@ -48,6 +48,15 @@ export function InstallSection({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
+
+        <details className="group mt-4 max-w-md rounded-xl border border-foreground/10 bg-background/55 backdrop-blur-[2px] open:bg-background/75">
+                  <summary className="cursor-pointer list-none px-3.5 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground transition-colors duration-[var(--dur-fast)] ease-out hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-strong [&::-webkit-details-marker]:hidden">
+                    {t.slideDetails.moreLabel}
+                  </summary>
+                  <p className="border-t border-foreground/10 px-3.5 py-3 text-xs leading-6 text-muted-foreground">
+                    {t.slideDetails.install}
+                  </p>
+                </details>
       </div>
     </StorySlide>
   );

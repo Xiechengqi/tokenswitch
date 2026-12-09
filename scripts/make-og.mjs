@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Regenerates public/og.png — the 1200×630 social card.
+ * Regenerates public/og.jpg — the 1200×630 social card.
  *
  * The card follows the current Claude-inspired warm-minimal system: ivory
  * paper, serif editorial type, one restrained coral accent, and the highway
@@ -134,8 +134,23 @@ try {
     { stdio: "ignore" },
   );
   const png = readFileSync(shot);
-  writeFileSync(path.join(ROOT, "public/og.png"), png);
-  console.log(`og.png written — ${W}x${H}, ${(png.length / 1024).toFixed(0)} KB`);
+  /* Social scrapers penalize heavy cards: re-encode to progressive jpeg
+   * (~100 KB vs ~700 KB png). sharp ships with Next.js, so it is always
+   * resolvable from the repo root after install. */
+  let jpg = null;
+  try {
+    const { default: sharp } = await import("sharp");
+    jpg = await sharp(png).jpeg({ quality: 85, progressive: true }).toBuffer();
+  } catch {
+    console.warn("sharp unavailable — falling back to uncompressed og.png; convert manually.");
+  }
+  if (jpg) {
+    writeFileSync(path.join(ROOT, "public/og.jpg"), jpg);
+    console.log(`og.jpg written — ${W}x${H}, ${(jpg.length / 1024).toFixed(0)} KB`);
+  } else {
+    writeFileSync(path.join(ROOT, "public/og.png"), png);
+    console.log(`og.png written — ${W}x${H}, ${(png.length / 1024).toFixed(0)} KB`);
+  }
 } finally {
   rmSync(work, { recursive: true, force: true });
 }

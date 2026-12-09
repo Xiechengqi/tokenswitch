@@ -116,8 +116,20 @@ export function MapSection({ locale }: { locale: Locale }) {
               {t.map.title}
             </h2>
             <p className="mt-2 max-w-56 text-xs leading-5 text-muted-foreground">{t.map.subtitle}</p>
+            <details className="group mt-4 max-w-md rounded-xl border border-foreground/10 bg-background/55 backdrop-blur-[2px] open:bg-background/75">
+                      <summary className="cursor-pointer list-none px-3.5 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground transition-colors duration-[var(--dur-fast)] ease-out hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-strong [&::-webkit-details-marker]:hidden">
+                        {t.slideDetails.moreLabel}
+                      </summary>
+                      <p className="border-t border-foreground/10 px-3.5 py-3 text-xs leading-6 text-muted-foreground">
+                        {t.slideDetails.map}
+                      </p>
+                    </details>
           </div>
 
+          <p className="sr-only">
+            {t.map.title}: {counts.regions} {t.stats.regions}, {counts.servers} {t.stats.servers},{" "}
+            {counts.clients} {t.stats.connections}. {t.slideDetails.map}
+          </p>
           <dl className="flex flex-wrap items-end gap-x-7 gap-y-3">
             {stats.map((stat) => (
               <div key={stat.label} className="flex flex-col gap-1">

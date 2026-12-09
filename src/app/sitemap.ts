@@ -5,7 +5,7 @@ import pageDates from "@/data/baked/page-dates.json";
 
 export const dynamic = "force-static";
 
-const PAGES = ["", "network", "download", "earn", "markets", "faq"] as const;
+const PAGES = ["", "network", "download", "earn", "markets", "faq", "about", "contact", "privacy"] as const;
 
 /* Canonical URLs only.
  *

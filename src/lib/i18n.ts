@@ -24,6 +24,12 @@ const dict = {
       ctaJoin: "Share idle tokens",
       ctaMarkets: "Browse markets",
     },
+    slideDetails: {
+      moreLabel: "How it works, in detail",
+      map: "Every region on the map is a single tokenswitch-router process. It holds the reverse SSH tunnels that provider clients dial out to, verifies request signatures and injects the identity context the client trusts. Claude, Codex and Gemini credentials never leave the machine running tokenswitch-client, so a compromised region cannot replay a subscription. The 24h figures are pure aggregates from each region's public usage endpoint — no email, share or amount is exposed.",
+      install: "Setup asks for an owner email, a Web UI password and a region. The email binds the node to the router account for share access and market earnings; the password only unlocks the local Web UI and is never sent to this website. Once running, you add Claude, Codex and Gemini providers, point local CLIs at the node's reverse proxy, and optionally list a seat — nothing is published until you list it.",
+      how: "Buyers prepay from router balance, and only confirmed delivery becomes earnings. After a 7-day hold, earnings minus the region fee enter platform balance — spendable, transferable by email, or issuable as vouchers; external withdrawal is not supported.",
+    },
     atlas: {
       heroEyebrow: "Idle AI token network",
       eyebrow: "Live network atlas",
@@ -42,8 +48,8 @@ const dict = {
       proofLive: "Regions expose live status",
     },
     visuals: {
-      installAlt: "Illustration of a Linux client node connecting to a regional router through a secure tunnel",
-      routeAlt: "Illustration of requests passing through a router to a provider client while a reverse tunnel returns",
+      installAlt: "Illustration of installing tokenswitch-client: a compact Linux home server whose front panel glows with the embedded Web UI dashboard, three golden provider keys stored inside an open bay, a software package descending into the machine along the one-line install path, and a secure tunnel cable leaving upward toward a regional router",
+      routeAlt: "Illustration of how TokenSwitch routes traffic: a consumer laptop sends signed API requests along a road through a regional router gate bearing a verification seal and a metering gauge, then through a reverse SSH tunnel that the provider node itself dialed out to the router, into the provider house where the golden API key remains locked inside, while upstream AI providers answer from a cloud above",
       ecosystemAlt: "Illustration of the client and router connected to Share Market and Client Market",
       settlementAlt: "Illustration of buyer prepayment, delivery confirmation, a seven-day hold and balance credit",
       securityAlt: "Illustration of provider keys remaining inside a protected local node",
@@ -161,7 +167,7 @@ const dict = {
     },
     map: {
       title: "Live network",
-      subtitle: "Click a region node to explore the network.",
+      subtitle: "Click a region node to explore the network. Each region runs a single tokenswitch-router that verifies request signatures and meters traffic — provider keys never leave the client node.",
       clients: (n: number) => (n === 1 ? "1 client" : `${n} clients`),
       legendServer: "Router",
       legendClient: "Provider (by country)",
@@ -202,6 +208,12 @@ const dict = {
       loading: "Loading regions…",
     },
     download: {
+      howtoSteps: [
+        { name: "Choose a region", text: "Pick the regional router closest to your host on the network page; each region is an independent tokenswitch-router." },
+        { name: "Enter owner email and Web UI password", text: "The email binds the node to your router account for share access and market earnings; the password protects only the local Web UI and is never sent to the website." },
+        { name: "Run the install command", text: "Execute the generated curl command on your Linux host (amd64 or arm64). The script installs tokenswitch-client as a systemd service." },
+        { name: "Add providers and optionally list seats", text: "In the embedded Web UI, add Claude, Codex and Gemini accounts, point local CLI tools at the reverse proxy, and optionally create a share — nothing is public until you list it." },
+      ],
       title: "Install the client",
       h1: "Install the TokenSwitch client",
       explainer: {
@@ -355,10 +367,95 @@ const dict = {
         ],
       },
     },
+    aboutPage: {
+      title: "About",
+      h1: "About TokenSwitch",
+      intro: "TokenSwitch is an open network for sharing idle AI token capacity — two open-source programs, two markets, no central control plane.",
+      sections: [
+        {
+          h: "Why it exists",
+          body: "Claude, Codex and Gemini subscriptions are sized for peak use, and most owners do not saturate them. Meanwhile other developers hit their own caps. TokenSwitch connects the two sides directly: providers open spare quota from machines they control, consumers rent it by the seat, and regional routers verify, route and meter every request without ever holding upstream credentials.",
+        },
+        {
+          h: "What the project is",
+          body: "Two programs form the network. tokenswitch-client is a single Rust binary for Linux (amd64/arm64) with an embedded Web UI; it holds provider credentials locally, reverse-proxies local CLI tools, and dials reverse SSH tunnels out to a regional router. tokenswitch-router terminates public subdomains, verifies request signatures, meters traffic, and hosts both markets plus the shared platform balance. Both are free and open source.",
+        },
+        {
+          h: "How the network is organized",
+          body: "There is no central control plane. Each region is operated independently on its own router, and the official site aggregates only public, anonymous usage figures. The markets are closed-loop: balance can be spent, transferred by email, or issued as vouchers, and external withdrawal is not supported.",
+        },
+        {
+          h: "Open development",
+          body: "The website, client, router and documentation are developed in the open on GitHub under the Xiechengqi organization. Issues, region proposals and documentation fixes are welcome in the respective repositories.",
+        },
+      ],
+    },
+    contactPage: {
+      title: "Contact",
+      h1: "Contact",
+      intro: "The fastest way to reach the project is the public channel. For code-level issues, open an issue in the matching repository so the conversation stays searchable.",
+      sections: [
+        {
+          h: "Community channels",
+          body: "Telegram: t.me/tokenswitchorg — network announcements, region status and user questions. X: @TokenSwitch — release notes and project updates.",
+        },
+        {
+          h: "Code and documentation",
+          body: "GitHub: github.com/Xiechengqi/tokenswitch (this website), tokenswitch-client (the Linux provider runtime), tokenswitch-router (regional routing, metering, markets and balance), tokenswitch-docsify (the documentation site). Please file bugs and feature requests as issues in the relevant repository.",
+        },
+        {
+          h: "Region-specific questions",
+          body: "Each region is operated independently. For questions about a specific region's payment channels, service fee or uptime, use the contact route published by that region's router — the regional operators, not the main project channels, run their own markets.",
+        },
+        {
+          h: "Security reports",
+          body: "If you believe you have found a security issue in the client, router or this website, do not post it publicly. Open a private security advisory on the relevant GitHub repository, or reach the maintainers through the Telegram channel marked for the project.",
+        },
+      ],
+    },
+    privacyPage: {
+      title: "Privacy",
+      h1: "Privacy and data practices",
+      intro: "This page describes what the TokenSwitch website and network do with data, in plain language. It reflects the system architecture rather than legal boilerplate.",
+      sections: [
+        {
+          h: "What this website collects",
+          body: "tokenswitch.org is a static marketing site. It sets no tracking cookies, runs no analytics beacons, and embeds no third-party advertising scripts. The install command form composes the command locally in your browser; the email and Web UI password you type are never transmitted to this website.",
+        },
+        {
+          h: "What stays on your own node",
+          body: "Your Claude, Codex and Gemini credentials are stored by tokenswitch-client on your own machine and never leave it. The Web UI password you set protects only the local management interface. Routers store share metadata — subdomains and authorization lists — not upstream keys.",
+        },
+        {
+          h: "What routers can see",
+          body: "Regional routers meter the traffic they route: request counts, token usage and service health per share, tied to router accounts identified by email. This metering is what billing and settlement are computed from. The 24-hour figures published on this site are pure aggregates of those public usage endpoints — no emails, share identities or amounts are exposed.",
+        },
+        {
+          h: "Market and balance data",
+          body: "Market orders, seat rentals, leases and balance movements are recorded by the regional router that hosts them, because that router is the ledger. Balance is closed-loop and cannot be withdrawn externally; transfer by email requires the recipient's router account email.",
+        },
+        {
+          h: "Questions",
+          body: "For data questions about a specific region, contact that region's operator. For the website itself, use the channels on the contact page.",
+        },
+      ],
+    },
     faqPage: {
       title: "FAQ",
       h1: "TokenSwitch FAQ",
       items: [
+        {
+          q: "What is TokenSwitch?",
+          a: "TokenSwitch is an open network for sharing idle AI token capacity. It consists of two programs — tokenswitch-client, a Linux runtime providers run on their own machines, and tokenswitch-router, which regions run to verify, route and meter traffic — plus two markets: Share Market, where subscription quota is rented by the seat, and Client Market, where online client hosts are leased monthly.",
+        },
+        {
+          q: "How is this different from buying a resale API key?",
+          a: "No API keys are resold here. A resale service hands you a key to infrastructure you cannot see; TokenSwitch routes standard protocol requests to a provider's own subscription, and the provider's credentials never leave their machine. You call Claude Code, Codex CLI or Gemini CLI against a router share URL, usage is metered per confirmed healthy service time, and unhealthy time is not billed.",
+        },
+        {
+          q: "How is this different from account top-up or sharing services?",
+          a: "Top-up services operate your account or sell you someone else's login. TokenSwitch never touches your upstream account: buyers rent a seat on a share with its own monthly rent, quota cap and concurrency cap, and providers keep their credentials on their own node. Payment is prepaid from a closed-loop router balance that cannot be withdrawn externally.",
+        },
         {
           q: "How is this different from official Claude / Codex APIs?",
           a: "Consumers buy routed access to idle token capacity shared by a provider. Providers keep their accounts and keys on their own node; the network handles routing, metering and billing.",
@@ -414,6 +511,10 @@ const dict = {
       telegram: "Telegram",
       x: "X",
       clientRepo: "tokenswitch-client (client)",
+      about: "About",
+      contact: "Contact",
+      privacy: "Privacy",
+      aiResources: "For AI agents",
     },
     lang: { en: "EN", zh: "中文", ja: "日本語" },
     notFound: { title: "Page not found", back: "Back home" },
@@ -456,6 +557,12 @@ const dict = {
       ctaJoin: "分享闲置 Token",
       ctaMarkets: "浏览市场",
     },
+    slideDetails: {
+      moreLabel: "展开实现细节",
+      map: "地图上的每个区域运行一个独立的 tokenswitch-router 进程。它持有 Provider 客户端主动拨出的反向 SSH 隧道，验证请求签名并注入客户端信任的身份上下文。Claude、Codex、Gemini 的凭证永不离开运行 tokenswitch-client 的机器，即使区域被攻破也无法重放你的订阅。24 小时数据来自各区域公开用量接口的纯聚合——不暴露任何邮箱、Share 或金额。",
+      install: "安装会询问 Owner 邮箱、Web UI 密码和区域。邮箱把节点绑定到你的 Router 账户，用于 Share 接入和市场收益；密码只用于本地 Web UI 登录，永远不会发送给本网站。运行之后，添加 Claude、Codex、Gemini 供应商，把本地 CLI 指向节点的反向代理，再选择是否上架席位——不上架就不会公开任何内容。",
+      how: "买家从 Router 余额预付，只有确认交付的部分才成为收益。7 天结算期后，扣除区域服务费的收益进入平台余额——可以消费、按邮箱转账或制成卡密；不支持提现到外部。",
+    },
     atlas: {
       heroEyebrow: "闲置 AI Token 网络",
       eyebrow: "实时网络图谱",
@@ -474,8 +581,8 @@ const dict = {
       proofLive: "区域公开实时状态",
     },
     visuals: {
-      installAlt: "Linux 客户端节点通过安全隧道接入区域 Router 的插画",
-      routeAlt: "请求经过 Router 抵达 Provider 客户端、反向隧道回传的插画",
+      installAlt: "安装 tokenswitch-client 的插画：一台紧凑型 Linux 家用服务器，前面板亮着嵌入式 Web UI 仪表盘，敞开舱内存放着三把 Provider 金色密钥，软件包沿一行命令的安装路径落入机箱，安全隧道线缆向上引出接往区域 Router",
+      routeAlt: "TokenSwitch 流量转发的原理插画：消费者的笔记本发出签名 API 请求，经过带有验证印章和计量仪表的区域 Router 门楼，穿过由 Provider 节点主动向 Router 拨出的反向 SSH 隧道，抵达 Provider 机房——金色 API 密钥始终锁在机房内部，上游 AI 供应商在上方云朵中应答",
       ecosystemAlt: "Client、Router 与 Share Market、Client Market 相互连接的插画",
       settlementAlt: "买家预付、确认交付、7 天结算期和余额入账的插画",
       securityAlt: "Provider 密钥留在受保护本地节点内的插画",
@@ -583,7 +690,7 @@ const dict = {
     },
     map: {
       title: "实时网络",
-      subtitle: "点击区域节点，进入网络页探索。",
+      subtitle: "点击区域节点，进入网络页探索。每个区域运行一个独立的 tokenswitch-router，验证请求签名并计量流量——密钥始终留在 Provider 节点。",
       clients: (n: number) => `${n} 个客户端`,
       legendServer: "Router",
       legendClient: "Provider（按国家聚合）",
@@ -624,6 +731,12 @@ const dict = {
       loading: "加载区域中…",
     },
     download: {
+      howtoSteps: [
+        { name: "选择区域", text: "在网络页挑选离你主机最近的区域 Router；每个区域都是独立的 tokenswitch-router。" },
+        { name: "填写 Owner 邮箱与 Web UI 密码", text: "邮箱把节点绑定到你的 Router 账户，用于 Share 接入与市场收益；密码只保护本地 Web UI，不会发送给本网站。" },
+        { name: "运行安装命令", text: "在你的 Linux 主机（amd64 或 arm64）上执行生成的 curl 命令，脚本会把 tokenswitch-client 装成 systemd 服务。" },
+        { name: "添加供应商并可选上架", text: "在内嵌 Web UI 里添加 Claude、Codex、Gemini 账号，把本地 CLI 指向反代，再选择是否创建 Share——不上架就不会公开任何内容。" },
+      ],
       title: "安装客户端",
       h1: "安装 TokenSwitch 客户端",
       explainer: {
@@ -776,10 +889,95 @@ const dict = {
         ],
       },
     },
+    aboutPage: {
+      title: "关于",
+      h1: "关于 TokenSwitch",
+      intro: "TokenSwitch 是一个共享闲置 AI Token 额度的开放网络——两个开源程序、两个市场，没有中心控制面。",
+      sections: [
+        {
+          h: "为什么存在",
+          body: "Claude、Codex、Gemini 的订阅按峰值设计，大多数持有者用不满；另一边的开发者却常常撞到自己的额度上限。TokenSwitch 把两边直接连起来：Provider 从自己控制的机器上开放闲置额度，消费者按拼车位租用，区域 Router 验证、路由并计量每一个请求——全程不持有上游凭证。",
+        },
+        {
+          h: "项目构成",
+          body: "网络由两个程序组成。tokenswitch-client 是 Linux（amd64/arm64）单 Rust 二进制，内嵌 Web UI：凭证保存在本地、为本地 CLI 提供反代、向区域 Router 拨出反向 SSH 隧道。tokenswitch-router 终止公开子域名、验证请求签名、计量流量，并承载两个市场与共享平台余额。两者都是自由开源软件。",
+        },
+        {
+          h: "网络如何组织",
+          body: "没有中心控制面。每个区域由独立的 Router 运营，官网只聚合公开、匿名的用量数字。市场是封闭循环：余额可以消费、按邮箱转账或制成卡密，不支持外部提现。",
+        },
+        {
+          h: "开放开发",
+          body: "网站、客户端、Router 与文档都在 GitHub 的 Xiechengqi 组织下开放开发。欢迎在对应仓库提交 issue、区域提案与文档修订。",
+        },
+      ],
+    },
+    contactPage: {
+      title: "联系",
+      h1: "联系方式",
+      intro: "联系项目最快的方式是公开频道。代码层面的问题请在对应仓库开 issue，让讨论保持可检索。",
+      sections: [
+        {
+          h: "社区频道",
+          body: "Telegram：t.me/tokenswitchorg——网络公告、区域状态与用户问答。X：@TokenSwitch——版本发布与项目动态。",
+        },
+        {
+          h: "代码与文档",
+          body: "GitHub：github.com/Xiechengqi/tokenswitch（本网站）、tokenswitch-client（Linux Provider 运行时）、tokenswitch-router（区域路由、计量、市场与余额）、tokenswitch-docsify（文档站）。Bug 与功能请求请提到对应仓库的 issue。",
+        },
+        {
+          h: "区域相关问题",
+          body: "每个区域独立运营。关于某个区域的支付渠道、服务费率或可用性的问题，请使用该区域 Router 公布的联系渠道——各区域的市场由运营者自己管理，而非主站频道。",
+        },
+        {
+          h: "安全报告",
+          body: "如果你认为自己在客户端、Router 或本站中发现了安全问题，请不要公开披露。请在对应 GitHub 仓库开私密安全 advisory，或通过项目 Telegram 频道联系维护者。",
+        },
+      ],
+    },
+    privacyPage: {
+      title: "隐私",
+      h1: "隐私与数据实践",
+      intro: "本页用平实的语言说明 TokenSwitch 网站与网络如何处理数据。它反映的是系统架构事实，而非法律套话。",
+      sections: [
+        {
+          h: "本站收集什么",
+          body: "tokenswitch.org 是静态营销站：不设置追踪 cookie、不运行分析探针、不嵌入第三方广告脚本。安装命令表单在你的浏览器本地拼装命令——你输入的邮箱与 Web UI 密码永远不会发送给本网站。",
+        },
+        {
+          h: "什么留在你自己的节点上",
+          body: "你的 Claude、Codex、Gemini 凭证由 tokenswitch-client 存储在你自己的机器上，永不离开。你设置的 Web UI 密码只保护本地管理界面。Router 只存 Share 元数据——子域名与授权名单——不存上游密钥。",
+        },
+        {
+          h: "Router 能看到什么",
+          body: "区域 Router 计量经由它路由的流量：每个 Share 的请求数、Token 用量与服务健康度，绑定到以邮箱标识的 Router 账户。计费与结算就由这些计量算出。本站发布的 24 小时数据是这些公开用量接口的纯聚合——不暴露任何邮箱、Share 身份或金额。",
+        },
+        {
+          h: "市场与余额数据",
+          body: "市场订单、拼车位租用、主机租赁与余额变动由承载它们的区域 Router 记录——因为 Router 就是账本。余额封闭循环、不支持外部提现；按邮箱转账需要收款方的 Router 账户邮箱。",
+        },
+        {
+          h: "问题咨询",
+          body: "关于某个区域的数据问题请联系该区域运营者；关于网站本身，请使用联系页上的渠道。",
+        },
+      ],
+    },
     faqPage: {
       title: "常见问题",
       h1: "TokenSwitch 常见问题",
       items: [
+        {
+          q: "TokenSwitch 是什么？",
+          a: "TokenSwitch 是一个共享闲置 AI Token 额度的开放网络，由两个程序组成——Provider 在自己机器上运行的 Linux 运行时 tokenswitch-client，以及各区域用于验签、路由与计量的 tokenswitch-router——外加两个市场：按拼车位出租订阅额度的 Share Market，和按月出租在线 Client 主机的 Client Market。",
+        },
+        {
+          q: "和买转售 API Key 有什么区别？",
+          a: "这里不转售任何 API Key。转售服务给你一把通往你看不见的基础设施 key；TokenSwitch 把标准协议请求路由到 Provider 自己的订阅上，Provider 的凭证永不离开他们的机器。你用 Claude Code、Codex CLI 或 Gemini CLI 直连 Router 的 Share URL，用量按确认健康的服务时间计量，不可用的时间不计费。",
+        },
+        {
+          q: "和代充、账号共享服务有什么区别？",
+          a: "代充服务操作的是你的账号，或者干脆把别人的登录卖给你。TokenSwitch 从不接触你的上游账号：买家租的是 Share 上一个带独立月租、用量上限和并发上限的拼车位，Provider 的凭证留在自己的节点上。付款从封闭循环的 Router 余额预付，余额不支持外部提现。",
+        },
         {
           q: "和直接用官方 API 有什么区别？",
           a: "消费者购买的是 Provider 共享出的闲置 Token 额度访问权。Provider 在自己的节点持有账号与密钥；网络负责路由、计量和计费。",
@@ -835,6 +1033,10 @@ const dict = {
       telegram: "Telegram",
       x: "X",
       clientRepo: "tokenswitch-client（客户端）",
+      about: "关于",
+      contact: "联系",
+      privacy: "隐私",
+      aiResources: "AI 代理资源",
     },
     lang: { en: "EN", zh: "中文", ja: "日本語" },
     notFound: { title: "页面未找到", back: "返回首页" },
@@ -877,6 +1079,12 @@ const dict = {
       ctaJoin: "遊休トークンを共有",
       ctaMarkets: "マーケットを見る",
     },
+    slideDetails: {
+      moreLabel: "仕組みの詳細を読む",
+      map: "地図上の各リージョンは単一の tokenswitch-router プロセスです。Provider クライアントが外向きに張るリバース SSH トンネルを保持し、リクエスト署名を検証し、クライアントが信頼するアイデンティティコンテキストを注入します。Claude・Codex・Gemini の認証情報は tokenswitch-client を走らせるマシンから出ないため、リージョンが侵害されてもサブスクリプションは再生されません。24 時間の数値は各リージョンの公開 usage エンドポイントの純粋な集計で、メール・Share・金額は露出しません。",
+      install: "セットアップではオーナーメール、Web UI パスワード、リージョンを尋ねます。メールは Share アクセスとマーケット収益のためにノードを Router アカウントへ結びつけ、パスワードはローカル Web UI のログイン専用で本サイトへ送信されることはありません。起動後は Claude・Codex・Gemini プロバイダを追加し、ローカル CLI をノードのリバースプロキシへ向け、必要ならシートを出品します——出品するまで何も公開されません。",
+      how: "購入者は Router 残高から前払いし、確認済みのデリバリ分だけが収益になります。7 日間のホールド後、リージョン手数料を差し引いた収益がプラットフォーム残高に入ります——消費、メールでの送金、バウチャー発行が可能で、外部出金はサポートされません。",
+    },
     atlas: {
       heroEyebrow: "遊休 AI トークンネットワーク",
       eyebrow: "ライブネットワーク図",
@@ -895,8 +1103,8 @@ const dict = {
       proofLive: "リージョンはライブ状態を公開",
     },
     visuals: {
-      installAlt: "Linux クライアントノードが安全なトンネルでリージョン Router に接続するイラスト",
-      routeAlt: "リクエストが Router を通って Provider クライアントへ進み、リバーストンネルが戻るイラスト",
+      installAlt: "tokenswitch-client のインストールのイラスト：前面パネルに埋め込み Web UI ダッシュボードが光る小型 Linux ホームサーバー。開いたベイに 3 本の Provider の金の鍵、ワンラインインストールの経路に沿ってパッケージが降り、安全なトンネルケーブルがリージョン Router へ伸びる",
+      routeAlt: "TokenSwitch のトラフィック経路のイラスト：コンシューマのノート PC が署名付き API リクエストを送り、検証シールとメーター計を備えたリージョン Router のゲートを通り、Provider ノード自身が Router へ外向きに張ったリバース SSH トンネルを経て Provider の家へ。金の API キーは家中に施錠されたまま、上流 AI プロバイダが云上から応答する",
       ecosystemAlt: "Client と Router が Share Market・Client Market とつながるイラスト",
       settlementAlt: "購入者の前払い、提供確認、7 日間の保留、残高入金を示すイラスト",
       securityAlt: "Provider のキーが保護されたローカルノード内に残るイラスト",
@@ -1014,7 +1222,7 @@ const dict = {
     },
     map: {
       title: "ライブネットワーク",
-      subtitle: "リージョンノードをクリックしてネットワークを探索。",
+      subtitle: "リージョンノードをクリックしてネットワークを探索。各リージョンでは単一の tokenswitch-router がリクエスト署名を検証しトラフィックを計量——Provider のキーはクライアントノードから出ません。",
       clients: (n: number) => `${n} クライアント`,
       legendServer: "Router",
       legendClient: "Provider（国別集計）",
@@ -1055,6 +1263,12 @@ const dict = {
       loading: "リージョン読み込み中…",
     },
     download: {
+      howtoSteps: [
+        { name: "リージョンを選ぶ", text: "ネットワークページでホストに最も近いリージョン Router を選びます。各リージョンは独立した tokenswitch-router です。" },
+        { name: "オーナーメールと Web UI パスワードを入力", text: "メールは Share アクセスとマーケット収益のためにノードを Router アカウントへ結びつけ、パスワードはローカル Web UI のみを守り、本サイトへ送信されません。" },
+        { name: "インストールコマンドを実行", text: "Linux ホスト（amd64 または arm64）で生成された curl コマンドを実行すると、tokenswitch-client が systemd サービスとしてインストールされます。" },
+        { name: "プロバイダ追加と任意の出品", text: "埋め込み Web UI で Claude・Codex・Gemini アカウントを追加し、ローカル CLI をリバースプロキシへ向け、必要なら Share を作成します——出品するまで何も公開されません。" },
+      ],
       title: "クライアントをインストール",
       h1: "TokenSwitch クライアントをインストール",
       explainer: {
@@ -1207,10 +1421,95 @@ const dict = {
         ],
       },
     },
+    aboutPage: {
+      title: "About",
+      h1: "TokenSwitch について",
+      intro: "TokenSwitch は、使い切れない AI トークン枠を共有するオープンネットワークです——2 つのオープンソースプログラム、2 つのマーケット、中央コントロールプレーンなし。",
+      sections: [
+        {
+          h: "存在意義",
+          body: "Claude・Codex・Gemini のサブスクリプションはピーク時に合わせた設計で、ほとんどの保有者は使い切りません。一方で自分の上限にぶつかる開発者もいます。TokenSwitch は両者を直接つなぎます。Provider は自分で管理するマシンから余剰枠を開放し、Consumer はシート単位で借り、リージョン Router が全リクエストを検証・ルーティング・計量します——上流の認証情報を預かることはありません。",
+        },
+        {
+          h: "プロジェクトの構成",
+          body: "ネットワークは 2 つのプログラムで成り立っています。tokenswitch-client は Linux（amd64/arm64）向けシングル Rust バイナリで埋め込み Web UI を持ち、認証情報をローカルに保持し、ローカル CLI のリバースプロキシを務め、リージョン Router へリバース SSH トンネルを外向きに張ります。tokenswitch-router は公開サブドメインを終端し、署名を検証し、トラフィックを計量し、2 つのマーケットと共有プラットフォーム残高をホストします。どちらも自由なオープンソースです。",
+        },
+        {
+          h: "ネットワークの組織",
+          body: "中央コントロールプレーンはありません。各リージョンは独立した Router で運営され、公式サイトは公開・匿名の用量数値を集計するだけです。マーケットはクローズドループで、残高は消費・メールでの送金・バウチャー発行ができ、外部出金はサポートされません。",
+        },
+        {
+          h: "オープンな開発",
+          body: "サイト・クライアント・Router・ドキュメントはすべて GitHub の Xiechengqi 組織で公開開発されています。issue、リージョン提案、ドキュメント修正を歓迎します。",
+        },
+      ],
+    },
+    contactPage: {
+      title: "連絡先",
+      h1: "連絡先",
+      intro: "プロジェクトへの最速の連絡手段は公開チャンネルです。コードレベルの問題は該当リポジトリで issue を立ててください。議論が検索可能に残ります。",
+      sections: [
+        {
+          h: "コミュニティチャンネル",
+          body: "Telegram: t.me/tokenswitchorg —— ネットワークのお知らせ、リージョン状況、ユーザーの質問。X: @TokenSwitch —— リリースノートとプロジェクトの更新。",
+        },
+        {
+          h: "コードとドキュメント",
+          body: "GitHub: github.com/Xiechengqi/tokenswitch（本サイト）、tokenswitch-client（Linux Provider ランタイム）、tokenswitch-router（リージョンルーティング・計量・マーケット・残高）、tokenswitch-docsify（ドキュメントサイト）。バグや機能リクエストは該当リポジトリの issue へ。",
+        },
+        {
+          h: "リージョン固有の質問",
+          body: "各リージョンは独立運営です。特定リージョンの支払いチャンネル、サービス料率、稼働状況については、そのリージョンの Router が公開する連絡先を使ってください——各リージョンのマーケットは運営者自身が管理しています。",
+        },
+        {
+          h: "セキュリティ報告",
+          body: "クライアント、Router、本サイトにセキュリティ問題を発見したと思われる場合、公開しないでください。該当 GitHub リポジトリでプライベートなセキュリティ advisory を開くか、プロジェクトの Telegram チャンネルからメンテナへ連絡してください。",
+        },
+      ],
+    },
+    privacyPage: {
+      title: "プライバシー",
+      h1: "プライバシーとデータの扱い",
+      intro: "このページは、TokenSwitch のサイトとネットワークがデータをどう扱うかを平易な言葉で説明します。法的な定型文ではなく、システムアーキテクチャの事実を反映したものです。",
+      sections: [
+        {
+          h: "このサイトが収集するもの",
+          body: "tokenswitch.org は静的なマーケティングサイトです。トラッキング Cookie なし、アナリティクスビーコンなし、第三者広告スクリプトなし。インストールコマンドのフォームはブラウザ内でローカルにコマンドを組み立てるだけで、入力したメールと Web UI パスワードが本サイトへ送信されることはありません。",
+        },
+        {
+          h: "自分のノードに残るもの",
+          body: "Claude・Codex・Gemini の認証情報は tokenswitch-client によって自分のマシンに保存され、外部へ出ることはありません。設定した Web UI パスワードはローカルの管理画面だけを守ります。Router が保持するのは Share のメタデータ——サブドメインと認可リスト——だけで、上流のキーは保持しません。",
+        },
+        {
+          h: "Router が見えるもの",
+          body: "リージョン Router は自身がルーティングするトラフィックを計量します。Share ごとのリクエスト数、トークン用量、サービス健全性で、メールで識別される Router アカウントに紐づきます。この計量が課金と決済の計算元です。本サイトが公開する 24 時間の数値は、これら公開 usage エンドポイントの純粋な集計で、メール・Share の身元・金額は露出しません。",
+        },
+        {
+          h: "マーケットと残高データ",
+          body: "マーケットの注文、シートレンタル、ホストリース、残高移動は、それらをホストするリージョン Router が記録します——Router が台帳だからです。残高はクローズドループで外部出金はできません。メールでの送金には受取人の Router アカウントメールが必要です。",
+        },
+        {
+          h: "問い合わせ",
+          body: "特定リージョンのデータに関する質問はそのリージョンの運営者へ。サイト自体については連絡先ページのチャンネルをご利用ください。",
+        },
+      ],
+    },
     faqPage: {
       title: "FAQ",
       h1: "TokenSwitch よくある質問",
       items: [
+        {
+          q: "TokenSwitch とは？",
+          a: "TokenSwitch は、使い切れない AI トークン枠を共有するオープンネットワークです。2 つのプログラム——Provider が自分のマシンで走らせる Linux ランタイム tokenswitch-client と、リージョンが署名検証・ルーティング・計量に使う tokenswitch-router——に加え、2 つのマーケット（シート単位でサブスクリプション枠を貸し出す Share Market と、オンライン Client ホストを月貸しする Client Market）で構成されています。",
+        },
+        {
+          q: "転売 API キーを買うのと何が違うの？",
+          a: "ここでは API キーは一切転売されません。転売サービスは見えないインフラへのキーを渡しますが、TokenSwitch は標準プロトコルのリクエストを Provider 自身のサブスクリプションへルーティングし、Provider の認証情報はそのマシンから出ません。Claude Code・Codex CLI・Gemini CLI から Router の Share URL へ直接呼び出し、確認済みの健全なサービス時間だけが計量され、不健全な時間は課金されません。",
+        },
+        {
+          q: "代行チャージやアカウント共有サービスとの違いは？",
+          a: "代行チャージはあなたのアカウントを操作し、アカウント共有は他人のログインを売るものです。TokenSwitch は上流アカウントに一切触れません。購入者は月額・用量上限・同時実行上限が独立したシートを借り、Provider の認証情報は自分のノードに残ります。支払いはクローズドループの Router 残高からの前払いで、外部出金はできません。",
+        },
         {
           q: "公式 Claude / Codex API との違いは？",
           a: "利用者はプロバイダーが共有する遊休トークン容量へのルーティングアクセスを購入します。プロバイダーはノード上にアカウントとキーを保持し、ネットワークがルーティング・計測・課金を担当します。",
@@ -1266,6 +1565,10 @@ const dict = {
       telegram: "Telegram",
       x: "X",
       clientRepo: "tokenswitch-client（クライアント）",
+      about: "概要",
+      contact: "連絡先",
+      privacy: "プライバシー",
+      aiResources: "AI エージェント向け",
     },
     lang: { en: "EN", zh: "中文", ja: "日本語" },
     notFound: { title: "ページが見つかりません", back: "ホームに戻る" },

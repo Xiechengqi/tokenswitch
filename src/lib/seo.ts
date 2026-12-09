@@ -14,7 +14,7 @@ import {
 export const SITE_URL = "https://tokenswitch.org";
 export const LOGO_IMAGE = `${SITE_URL}/tokenswitch-logo.png`;
 export const LOGO_IMAGE_SIZE = 163;
-export const OG_IMAGE = `${SITE_URL}/og.png`;
+export const OG_IMAGE = `${SITE_URL}/og.jpg`;
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 
@@ -102,7 +102,13 @@ export function buildPageMetadata(
       description,
       images: [OG_IMAGE],
     },
-    alternates: buildAlternates(locale, path),
+    alternates: {
+      ...buildAlternates(locale, path),
+      /* Agents asked for Markdown on the majority of fetches in Ora's studies.
+       * There is no per-page .md mirror, but llms-full.txt is the whole site in
+       * one document, which is a faithful alternate for any page on it. */
+      types: { "text/markdown": `${SITE_URL}/llms-full.txt` },
+    },
   };
 }
 
@@ -131,6 +137,11 @@ export function siteJsonLd(locale: Locale) {
           height: LOGO_IMAGE_SIZE,
         },
         sameAs: [GITHUB_REPO, CLIENT_REPO, ROUTER_REPO, DOCS_URL, X_URL, TELEGRAM_URL],
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer support",
+          url: TELEGRAM_URL,
+        },
       },
       {
         "@type": "WebSite",
