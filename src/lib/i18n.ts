@@ -56,6 +56,7 @@ const dict = {
     },
     install: {
       badge: "install",
+      providersCaption: "Works with the subscriptions already supported",
       linuxNote: "One-line install on Linux (amd64 / arm64).",
       region: "Region",
       email: "Owner email",
@@ -590,6 +591,7 @@ const dict = {
     },
     install: {
       badge: "install",
+      providersCaption: "接入已支持的订阅与服务商",
       linuxNote: "Linux（amd64 / arm64）一键安装。",
       region: "区域",
       email: "Owner 邮箱",
@@ -1113,6 +1115,7 @@ const dict = {
     },
     install: {
       badge: "install",
+      providersCaption: "対応済みのサブスクリプションとプロバイダー",
       linuxNote: "Linux（amd64 / arm64）ワンラインインストール。",
       region: "リージョン",
       email: "オーナーメール",

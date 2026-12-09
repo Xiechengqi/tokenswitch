@@ -1,7 +1,11 @@
 {
-  "bakedAt": "2026-12-08T10:06:41.940Z",
+  "bakedAt": "2026-12-09T10:33:54.824Z",
   "source": "live",
   "regions": [
+    {
+      "region": "free",
+      "url": "https://freetokenswitch.cc"
+    },
     {
       "region": "japan",
       "url": "https://jptokenswitch.cc"
@@ -13,13 +17,15 @@
     {
       "region": "usa",
       "url": "https://ustokenswitch.cc"
-    },
-    {
-      "region": "gotty.net",
-      "url": "https://gotty.net"
     }
   ],
   "servers": [
+    {
+      "lat": 39.0469,
+      "lon": -77.4903,
+      "region": "free",
+      "url": "https://freetokenswitch.cc"
+    },
     {
       "lat": 35.6893,
       "lon": 139.6899,
@@ -37,12 +43,6 @@
       "lon": -118.244,
       "region": "usa",
       "url": "https://ustokenswitch.cc"
-    },
-    {
-      "lat": 39.0469,
-      "lon": -77.4903,
-      "region": "gotty.net",
-      "url": "https://gotty.net"
     }
   ],
   "clientCount": 2,

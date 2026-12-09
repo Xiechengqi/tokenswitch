@@ -1,9 +1,14 @@
 {
-  "bakedAt": "2026-12-08T10:06:42.497Z",
+  "bakedAt": "2026-12-09T10:33:55.419Z",
   "source": "live",
   "sharesOnline": 4,
   "shareListings": 1,
   "byRegion": [
+    {
+      "region": "free",
+      "sharesOnline": 0,
+      "shareListings": 0
+    },
     {
       "region": "japan",
       "sharesOnline": 0,

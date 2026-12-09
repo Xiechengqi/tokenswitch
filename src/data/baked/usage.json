@@ -1,39 +1,53 @@
 {
-  "bakedAt": "2026-12-08T10:06:43.216Z",
+  "bakedAt": "2026-12-09T10:33:55.783Z",
   "source": "live",
   "period": "24h",
-  "totalTokens": 481166491,
-  "inputTokens": 10141086,
-  "outputTokens": 1519485,
-  "cacheTokens": 469505920,
+  "totalTokens": 590875264,
+  "inputTokens": 12516174,
+  "outputTokens": 1807495,
+  "cacheTokens": 576551595,
   "models": [
     {
       "model": "gpt-6.2-sol",
-      "inputTokens": 8508835,
-      "outputTokens": 1301850,
-      "cacheTokens": 435932928,
-      "totalTokens": 445743613
+      "inputTokens": 9651820,
+      "outputTokens": 1126633,
+      "cacheTokens": 435780992,
+      "totalTokens": 446559445
+    },
+    {
+      "model": "claude-opus-5-5",
+      "inputTokens": 542073,
+      "outputTokens": 543963,
+      "cacheTokens": 100970795,
+      "totalTokens": 102056831
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "inputTokens": 1320783,
+      "outputTokens": 117551,
+      "cacheTokens": 38049408,
+      "totalTokens": 39487742
     },
     {
       "model": "gpt-6.1-sol",
-      "inputTokens": 1568475,
-      "outputTokens": 213627,
-      "cacheTokens": 33564288,
-      "totalTokens": 35346390
+      "inputTokens": 116815,
+      "outputTokens": 11417,
+      "cacheTokens": 1732992,
+      "totalTokens": 1861224
     },
     {
       "model": "swe-2-1-max",
-      "inputTokens": 59641,
-      "outputTokens": 3722,
+      "inputTokens": 879195,
+      "outputTokens": 7613,
       "cacheTokens": 0,
-      "totalTokens": 63363
+      "totalTokens": 886808
     },
     {
       "model": "gpt-6-luna",
-      "inputTokens": 3633,
-      "outputTokens": 45,
-      "cacheTokens": 8704,
-      "totalTokens": 12382
+      "inputTokens": 5152,
+      "outputTokens": 78,
+      "cacheTokens": 17408,
+      "totalTokens": 22638
     },
     {
       "model": "gpt-5.6-luna",
@@ -41,13 +55,6 @@
       "outputTokens": 240,
       "cacheTokens": 0,
       "totalTokens": 576
-    },
-    {
-      "model": "swe-2-1-low",
-      "inputTokens": 166,
-      "outputTokens": 1,
-      "cacheTokens": 0,
-      "totalTokens": 167
     },
     {
       "model": "unknown",
@@ -58,6 +65,15 @@
     }
   ],
   "byRegion": [
+    {
+      "region": "free",
+      "reporting": true,
+      "totalTokens": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "cacheTokens": 0,
+      "models": []
+    },
     {
       "region": "japan",
       "reporting": true,
@@ -70,24 +86,24 @@
     {
       "region": "singapore",
       "reporting": true,
-      "totalTokens": 63530,
-      "inputTokens": 59807,
-      "outputTokens": 3723,
-      "cacheTokens": 0,
+      "totalTokens": 102943639,
+      "inputTokens": 1421268,
+      "outputTokens": 551576,
+      "cacheTokens": 100970795,
       "models": [
         {
-          "model": "swe-2-1-max",
-          "inputTokens": 59641,
-          "outputTokens": 3722,
-          "cacheTokens": 0,
-          "totalTokens": 63363
+          "model": "claude-opus-5-5",
+          "inputTokens": 542073,
+          "outputTokens": 543963,
+          "cacheTokens": 100970795,
+          "totalTokens": 102056831
         },
         {
-          "model": "swe-2-1-low",
-          "inputTokens": 166,
-          "outputTokens": 1,
+          "model": "swe-2-1-max",
+          "inputTokens": 879195,
+          "outputTokens": 7613,
           "cacheTokens": 0,
-          "totalTokens": 167
+          "totalTokens": 886808
         },
         {
           "model": "unknown",
@@ -101,31 +117,38 @@
     {
       "region": "usa",
       "reporting": true,
-      "totalTokens": 481102961,
-      "inputTokens": 10081279,
-      "outputTokens": 1515762,
-      "cacheTokens": 469505920,
+      "totalTokens": 487931625,
+      "inputTokens": 11094906,
+      "outputTokens": 1255919,
+      "cacheTokens": 475580800,
       "models": [
         {
           "model": "gpt-6.2-sol",
-          "inputTokens": 8508835,
-          "outputTokens": 1301850,
-          "cacheTokens": 435932928,
-          "totalTokens": 445743613
+          "inputTokens": 9651820,
+          "outputTokens": 1126633,
+          "cacheTokens": 435780992,
+          "totalTokens": 446559445
+        },
+        {
+          "model": "gpt-6.2-astra",
+          "inputTokens": 1320783,
+          "outputTokens": 117551,
+          "cacheTokens": 38049408,
+          "totalTokens": 39487742
         },
         {
           "model": "gpt-6.1-sol",
-          "inputTokens": 1568475,
-          "outputTokens": 213627,
-          "cacheTokens": 33564288,
-          "totalTokens": 35346390
+          "inputTokens": 116815,
+          "outputTokens": 11417,
+          "cacheTokens": 1732992,
+          "totalTokens": 1861224
         },
         {
           "model": "gpt-6-luna",
-          "inputTokens": 3633,
-          "outputTokens": 45,
-          "cacheTokens": 8704,
-          "totalTokens": 12382
+          "inputTokens": 5152,
+          "outputTokens": 78,
+          "cacheTokens": 17408,
+          "totalTokens": 22638
         },
         {
           "model": "gpt-5.6-luna",
@@ -142,15 +165,6 @@
           "totalTokens": 0
         }
       ]
-    },
-    {
-      "region": "gotty.net",
-      "reporting": true,
-      "totalTokens": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "cacheTokens": 0,
-      "models": []
     }
   ],
   "regionsReporting": 4,
