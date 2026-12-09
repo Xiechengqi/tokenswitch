@@ -107,7 +107,10 @@ export function buildPageMetadata(
       /* Agents asked for Markdown on the majority of fetches in Ora's studies.
        * There is no per-page .md mirror, but llms-full.txt is the whole site in
        * one document, which is a faithful alternate for any page on it. */
-      types: { "text/markdown": `${SITE_URL}/llms-full.txt` },
+      types: {
+        "text/markdown": `${SITE_URL}/llms-full.txt`,
+        "application/json": `${SITE_URL}/.well-known/ai-catalog.json`,
+      },
     },
   };
 }

@@ -19,7 +19,7 @@ const dict = {
     hero: {
       title: "Share your idle AI tokens",
       metaDescription:
-        "Share unused Claude, Codex and Gemini token capacity through TokenSwitch. Your client and keys stay on your Linux node; routers handle access, metering and settlement.",
+        "Share unused Claude, Codex and Gemini token capacity through TokenSwitch. Your client and keys stay on your Linux node; routers verify, meter and settle.",
       linuxNote: "The client needs a Linux host (amd64 or arm64).",
       ctaJoin: "Share idle tokens",
       ctaMarkets: "Browse markets",
@@ -443,6 +443,7 @@ const dict = {
     faqPage: {
       title: "FAQ",
       h1: "TokenSwitch FAQ",
+      description: "Answers on sharing idle AI token capacity: how routed shares differ from resale API keys and top-up services, free shares, provider coverage, settlement, and the closed-loop balance.",
       items: [
         {
           q: "What is TokenSwitch?",
@@ -965,6 +966,7 @@ const dict = {
     faqPage: {
       title: "常见问题",
       h1: "TokenSwitch 常见问题",
+      description: "关于共享闲置 AI Token 额度的问答：路由 Share 与转售 API Key、代充的区别，Free Share，供应商覆盖范围，结算与封闭余额。",
       items: [
         {
           q: "TokenSwitch 是什么？",
@@ -1497,6 +1499,7 @@ const dict = {
     faqPage: {
       title: "FAQ",
       h1: "TokenSwitch よくある質問",
+      description: "遊休 AI トークン枠の共有に関する回答：ルーティング Share と転売 API キー・代行チャージの違い、Free Share、対応プロバイダ、決済とクローズドループ残高。",
       items: [
         {
           q: "TokenSwitch とは？",

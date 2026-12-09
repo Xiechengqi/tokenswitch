@@ -1,0 +1,53 @@
+{
+  "version": "0.1",
+  "name": "TokenSwitch",
+  "description": "Open network for sharing idle AI token capacity — providers run tokenswitch-client on Linux, regional routers verify, route, meter and settle.",
+  "homepage": "https://tokenswitch.org/",
+  "resources": [
+    {
+      "type": "llms-txt",
+      "url": "https://tokenswitch.org/llms.txt",
+      "description": "Site overview, when-to-use guidance and page index for AI systems"
+    },
+    {
+      "type": "llms-full-txt",
+      "url": "https://tokenswitch.org/llms-full.txt",
+      "description": "Entire site content in one markdown document"
+    },
+    {
+      "type": "pricing",
+      "url": "https://tokenswitch.org/pricing.md",
+      "description": "Market, fee and balance rules as structured markdown"
+    },
+    {
+      "type": "skill",
+      "url": "https://tokenswitch.org/SKILL.md",
+      "description": "Agent skill: install and configure tokenswitch-client for a user"
+    },
+    {
+      "type": "openapi",
+      "url": "https://tokenswitch.org/openapi.json",
+      "description": "Public read-only API of regional routers (usage aggregates, market catalog)"
+    },
+    {
+      "type": "docs",
+      "url": "https://docs.tokenswitch.org/",
+      "description": "Full documentation; every page also serves raw markdown at the same path plus .md"
+    },
+    {
+      "type": "docs-llms-txt",
+      "url": "https://docs.tokenswitch.org/llms.txt",
+      "description": "Documentation page index for AI systems"
+    },
+    {
+      "type": "source",
+      "url": "https://github.com/Xiechengqi/tokenswitch-client",
+      "description": "tokenswitch-client source (Linux provider runtime)"
+    },
+    {
+      "type": "source",
+      "url": "https://github.com/Xiechengqi/tokenswitch-router",
+      "description": "tokenswitch-router source (routing, metering, markets, balance)"
+    }
+  ]
+}

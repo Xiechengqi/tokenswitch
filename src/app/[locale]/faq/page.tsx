@@ -14,7 +14,7 @@ export async function generateMetadata({
   const t = getDict(locale);
   return buildPageMetadata(locale, {
     title: t.faqPage.h1,
-    description: t.tagline,
+    description: t.faqPage.description,
     path: "faq",
   });
 }

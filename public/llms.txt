@@ -39,6 +39,8 @@ Key facts:
 - Full site content in one file: https://tokenswitch.org/llms-full.txt
 - Market and fee structure: https://tokenswitch.org/pricing.md
 - Agent setup guide (install the client for a user): https://tokenswitch.org/SKILL.md
+- OpenAPI spec for the regional routers' public read-only API: https://tokenswitch.org/openapi.json
+- Agent resource catalog: https://tokenswitch.org/.well-known/ai-catalog.json
 - Documentation: https://docs.tokenswitch.org/
 
 ## Source
