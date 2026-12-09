@@ -1,14 +1,14 @@
 {
-  "bakedAt": "2026-12-07T09:21:50.289Z",
+  "bakedAt": "2026-12-08T10:39:54.438Z",
   "tagName": "latest",
   "name": "Latest Build (v0.1.0)",
-  "publishedAt": "2026-12-07T06:55:06Z",
+  "publishedAt": "2026-12-08T06:23:47Z",
   "repo": "xiechengqi/tokenswitch-client",
   "assets": [
     {
       "name": "tokenswitch-client-linux-amd64",
       "downloadUrl": "https://github.com/Xiechengqi/tokenswitch-client/releases/download/latest/tokenswitch-client-linux-amd64",
-      "size": 60945832,
+      "size": 61142280,
       "contentType": "application/octet-stream"
     },
     {
@@ -20,7 +20,7 @@
     {
       "name": "tokenswitch-client-linux-arm64",
       "downloadUrl": "https://github.com/Xiechengqi/tokenswitch-client/releases/download/latest/tokenswitch-client-linux-arm64",
-      "size": 55879112,
+      "size": 56237704,
       "contentType": "application/octet-stream"
     },
     {
