@@ -58,7 +58,8 @@ export async function resolveDirectoryRegions(preferred?: Region[]): Promise<Reg
   return freshRegions(rows);
 }
 
-/** Official-origin membership for installation and market aggregates. */
+/** Directory membership for public network aggregates. Installation trust remains
+ * separate and is enforced by `buildInstallCommand` through `officialName`. */
 export async function resolveRegions(preferred?: Region[]): Promise<Region[]> {
-  return (await resolveDirectoryRegions(preferred)).filter(r => officialName(r.url));
+  return resolveDirectoryRegions(preferred);
 }

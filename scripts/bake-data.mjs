@@ -9,7 +9,7 @@ import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadDirectory, freshRegions, officialName } from "../src/lib/federation-directory.mjs";
+import { loadDirectory, freshRegions } from "../src/lib/federation-directory.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
@@ -165,7 +165,7 @@ async function bakeMapPoints(regionsData, previous) {
 
 async function bakeNetworkStats(regionsData, previous) {
   const outPath = join(OUT_DIR, "network-stats.json");
-  const regions = regionsData.regions.filter(r => officialName(r.url));
+  const regions = regionsData.regions;
 
   let sharesOnline = 0;
   let shareListings = 0;

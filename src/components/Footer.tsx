@@ -67,7 +67,7 @@ export function Footer({ locale }: { locale: Locale }) {
         <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-2 text-sm">
           <p className="text-muted-foreground">{t.footer.copyright}</p>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <ColophonLink href={`${localePath(locale)}#trust`}>{t.footer.security}</ColophonLink>
+            <ColophonLink href={localePath(locale, "security")} internal>{t.footer.security}</ColophonLink>
             <ColophonLink href={localePath(locale, "faq")} internal>
               {t.footer.faq}
             </ColophonLink>

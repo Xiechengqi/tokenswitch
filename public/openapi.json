@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "TokenSwitch Router Public API",
-    "version": "1.0.0",
-    "description": "Anonymous, read-only public surface that every regional tokenswitch-router exposes. No authentication is required for these endpoints; cross-origin reads are allowed (Access-Control-Allow-Origin: *). Each region is operated independently — pick the region host closest to you. Write operations, market orders and account management are not part of this public surface.",
+    "version": "1.1.0",
+    "description": "Selected anonymous, read-only public endpoints exposed by regional tokenswitch-router instances. Endpoint availability and CORS behavior vary by route: the network telemetry endpoints are intended for cross-origin public reads, while market catalog reads are public but may not permit browser cross-origin access. Each region is operated independently. Write operations, authenticated Model Hub calls, market orders and account management are outside this document.",
     "contact": {
       "url": "https://tokenswitch.org/en/contact/"
     },
@@ -14,6 +14,10 @@
   },
   "servers": [
     {
+      "url": "https://freetokenswitch.cc",
+      "description": "Free region"
+    },
+    {
       "url": "https://jptokenswitch.cc",
       "description": "Japan region"
     },
@@ -22,11 +26,63 @@
       "description": "Singapore region"
     },
     {
+      "url": "https://hktokenswitch.cc",
+      "description": "Hong Kong region"
+    },
+    {
       "url": "https://ustokenswitch.cc",
       "description": "United States region"
     }
   ],
   "paths": {
+    "/v1/federation/directory": {
+      "get": {
+        "operationId": "v1_federation_directory",
+        "summary": "Federation directory snapshot",
+        "description": "Returns the router-local federation directory snapshot used for navigation. Listed community routers are not automatically installation trust anchors.",
+        "responses": {
+          "200": {
+            "description": "Successful response. Verify the exact runtime schema against the router before depending on optional fields."
+          }
+        }
+      }
+    },
+    "/v1/healthz": {
+      "get": {
+        "operationId": "v1_healthz",
+        "summary": "Router health",
+        "description": "Returns router health and federation version information.",
+        "responses": {
+          "200": {
+            "description": "Successful response. Verify the exact runtime schema against the router before depending on optional fields."
+          }
+        }
+      }
+    },
+    "/v1/public/map-points": {
+      "get": {
+        "operationId": "v1_public_map_points",
+        "summary": "Public network map points",
+        "description": "Returns anonymous router and client map points for the region. Cross-origin public read.",
+        "responses": {
+          "200": {
+            "description": "Successful response. Verify the exact runtime schema against the router before depending on optional fields."
+          }
+        }
+      }
+    },
+    "/v1/public/network-stats": {
+      "get": {
+        "operationId": "v1_public_network_stats",
+        "summary": "Public network statistics",
+        "description": "Returns aggregate active share/client counts for the region. Cross-origin public read.",
+        "responses": {
+          "200": {
+            "description": "Successful response. Verify the exact runtime schema against the router before depending on optional fields."
+          }
+        }
+      }
+    },
     "/v1/public/usage/global": {
       "get": {
         "operationId": "getGlobalUsage",

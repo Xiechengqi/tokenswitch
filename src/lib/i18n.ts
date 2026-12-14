@@ -8,6 +8,7 @@ const dict = {
     tagline: "The network for sharing idle AI tokens",
     nav: {
       network: "Network",
+      modelHub: "Model Hub",
       markets: "Markets",
       earn: "Earn",
       docs: "Docs",
@@ -19,15 +20,15 @@ const dict = {
     hero: {
       title: "Share your idle AI tokens",
       metaDescription:
-        "Share unused Claude, Codex and Gemini token capacity through TokenSwitch. Your client and keys stay on your Linux node; routers verify, meter and settle.",
+        "Share unused AI subscription and API capacity through TokenSwitch. Your client and upstream credentials stay on your Linux node; routers verify, meter and settle.",
       linuxNote: "The client needs a Linux host (amd64 or arm64).",
       ctaJoin: "Share idle tokens",
       ctaMarkets: "Browse markets",
     },
     slideDetails: {
       moreLabel: "How it works, in detail",
-      map: "Every region on the map is a single tokenswitch-router process. It holds the reverse SSH tunnels that provider clients dial out to, verifies request signatures and injects the identity context the client trusts. Claude, Codex and Gemini credentials never leave the machine running tokenswitch-client, so a compromised region cannot replay a subscription. The 24h figures are pure aggregates from each region's public usage endpoint — no email, share or amount is exposed.",
-      install: "Setup asks for an owner email, a Web UI password and a region. The email binds the node to the router account for share access and market earnings; the password only unlocks the local Web UI and is never sent to this website. Once running, you add Claude, Codex and Gemini providers, point local CLIs at the node's reverse proxy, and optionally list a seat — nothing is published until you list it.",
+      map: "Every region on the map is a single tokenswitch-router process. It holds the reverse SSH tunnels that provider clients dial out to, verifies request signatures and injects the identity context the client trusts. Upstream provider credentials stay on the machine running tokenswitch-client, so a compromised region cannot replay a subscription. The 24h figures are pure aggregates from each listed region's public usage endpoint — including community-maintained routers — with no email, share or amount exposed.",
+      install: "Setup needs only a region and the owner email of your router account. The email binds the node for share access and market earnings. New installations open through the router console by default, so no local Web UI password is embedded in the command. Once running, add provider accounts, create or bind a share, and call it through the router share URL or the region's unified model endpoint.",
       how: "Buyers prepay from router balance, and only confirmed delivery becomes earnings. After a 7-day hold, earnings minus the region fee enter platform balance — spendable, transferable by email, or issuable as vouchers; external withdrawal is not supported.",
     },
     atlas: {
@@ -61,14 +62,12 @@ const dict = {
       region: "Region",
       email: "Owner email",
       emailPlaceholder: "you@example.com",
-      password: "Web UI password",
-      passwordPlaceholder: "Choose a password",
-      passwordHint: "Used for your provider node Web UI login. Never sent to this website.",
+      consoleHint: "Use the email of your router account. After install, open the Client from the router console — no install-time Web UI password is needed.",
       copy: "Copy install command",
       copied: "Copied",
       pasteHint: "Paste and run it on your Linux server.",
       unavailable: "This region is currently unreachable. Pick another region to install.",
-      incomplete: "Enter your email and a Web UI password to build the command.",
+      incomplete: "Enter the owner email to build the command.",
       copyFailed: "Couldn't copy — select the command above and copy it by hand.",
       moreWays: "More install options",
     },
@@ -119,7 +118,7 @@ const dict = {
       },
       clientMarket: {
         title: "Client Market",
-        desc: "Online Clients, leased monthly with exit IP.",
+        desc: "Online Client workspaces, leased monthly with exit IP.",
         cta: "Browse Clients",
       },
     },
@@ -187,7 +186,7 @@ const dict = {
           },
           {
             title: "Providers keep the credentials",
-            desc: "Your Claude, Codex and Gemini credentials never leave the machine running tokenswitch-client. The router forwards protocol traffic through the tunnel and stores no upstream API key in plaintext, so a compromised region cannot replay your subscription.",
+            desc: "Your upstream provider credentials never leave the machine running tokenswitch-client. The router forwards protocol traffic through the tunnel and stores no upstream API key in plaintext, so a compromised region cannot replay your subscription.",
           },
           {
             title: "Usage is public, identities are not",
@@ -211,49 +210,34 @@ const dict = {
     download: {
       howtoSteps: [
         { name: "Choose a region", text: "Pick the regional router closest to your host on the network page; each region is an independent tokenswitch-router." },
-        { name: "Enter owner email and Web UI password", text: "The email binds the node to your router account for share access and market earnings; the password protects only the local Web UI and is never sent to the website." },
-        { name: "Run the install command", text: "Execute the generated curl command on your Linux host (amd64 or arm64). The script installs tokenswitch-client as a systemd service." },
-        { name: "Add providers and optionally list seats", text: "In the embedded Web UI, add Claude, Codex and Gemini accounts, point local CLI tools at the reverse proxy, and optionally create a share — nothing is public until you list it." },
+        { name: "Use your router account email", text: "The owner email binds the installation to your router account for share access and market earnings. Sign in to that router with the same email before or after installing." },
+        { name: "Run the install command", text: "Execute the generated curl command on your Linux host (amd64 or arm64) as root. The command carries only the router URL and owner email; no Web UI password is embedded." },
+        { name: "Open the Client from the router console", text: "New installations sign in through the router console by default. Add provider accounts there, create or bind a share, and call it through the router share URL or the region's unified model endpoint." },
       ],
       title: "Install the client",
       h1: "Install the TokenSwitch client",
       explainer: {
         title: "Before you install",
         items: [
-          {
-            title: "Linux only, amd64 or arm64",
-            desc: "tokenswitch-client is a single Rust binary with an embedded Web UI. It runs on a VPS, a NAS or a spare box at home. Desktop builds are discontinued — there is nothing to install on macOS or Windows.",
-          },
-          {
-            title: "What setup asks for",
-            desc: "An owner email, a Web UI password and a region. The email binds your node to your router account for share access and market earnings. The password is only for your own Web UI login and is never sent to this website.",
-          },
-          {
-            title: "Once it is running",
-            desc: "Add your Claude, Codex and Gemini providers, point your local CLIs at the node's reverse proxy, then optionally open a share and list a seat. Nothing is published until you list it.",
-          },
+          { title: "Linux only, amd64 or arm64", desc: "tokenswitch-client is a single Rust binary with an embedded management Web UI. It runs on a VPS, a NAS or a spare box at home. Desktop builds are discontinued — there is nothing to install on macOS or Windows." },
+          { title: "What setup asks for", desc: "Only the router URL and your owner email are needed for the standard install. The email binds the node to your router account. New installations use router-console sign-in by default; a separate local password is optional advanced configuration, not something this website collects." },
+          { title: "Once it is running", desc: "Open the Client through the router console, add provider accounts, and create or bind a share. Inference uses the router share URL or the region's unified model endpoint. The local port 15721 is the management/control surface, not a public inference reverse proxy." },
         ],
       },
-      subtitle:
-        "The TokenSwitch client is tokenswitch-client — a Linux provider runtime with an embedded Web UI. Desktop builds are discontinued.",
+      subtitle: "The TokenSwitch client is tokenswitch-client — a Linux provider runtime managed through the router console and its embedded Web UI. Desktop builds are discontinued.",
       scriptTitle: "Recommended: one-line install",
-      scriptDesc: "Use the homepage install card, or copy the same flow here after picking a region.",
+      scriptDesc: "Use the homepage install card, or sign in to your region router and copy the same router-guided command from its Clients page.",
       goInstall: "Open install card",
       binaryTitle: "Linux binary",
-      binaryDesc:
-        "Download the amd64 or arm64 binary from GitHub Releases when you cannot run the install script.",
+      binaryDesc: "Download the amd64 or arm64 binary and its SHA-256 checksum from GitHub Releases for manual upgrades, offline installation or advanced OpenRC/Alpine deployment.",
       version: "Version",
       downloadBtn: "Download",
       allReleases: "All releases on GitHub",
       afterDownload: "What next?",
       paths: [
-        { title: "Personal use", desc: "Point Claude, Codex & Gemini CLIs at your provider node." },
-        { title: "Share with friends", desc: "Free or private shares via email whitelist." },
-        {
-          title: "Monetize",
-          desc: "List idle token capacity on Share Market, or lease your online Client on Client Market.",
-          href: "earn",
-        },
+        { title: "Personal use", desc: "Create a private share and call it through its router share URL or the region's unified model endpoint." },
+        { title: "Share with friends", desc: "Free or private shares via email whitelist; inference still enters through the router." },
+        { title: "Monetize", desc: "List idle token capacity on Share Market, or lease your online Client capability on Client Market.", href: "earn" },
       ],
     },
     earnPage: {
@@ -286,7 +270,7 @@ const dict = {
         },
         fit: {
           label: "Best for",
-          share: "You have Claude / Codex / Gemini token capacity to spare",
+          share: "You have supported provider token capacity to spare",
           client: "You keep a Client online with a good exit IP",
         },
       },
@@ -313,7 +297,7 @@ const dict = {
           },
           {
             title: "Client Market rents a running Client",
-            desc: "A listing is a seller's Client that is online right now, shown with its measured exit IP, region and uptime. The renter gets an isolated workspace on it and adds their own provider accounts; the seller cannot use that Client during the lease.",
+            desc: "A listing is a seller's online Client capability, shown with measured exit IP, region and uptime. The renter gets an isolated workspace and adds their own provider accounts; the seller cannot use that Client capability during the lease, but still controls the host OS and root account.",
           },
           {
             title: "One balance, and a voucher market",
@@ -323,10 +307,10 @@ const dict = {
       },
       shareTitle: "Share Market",
       shareDesc:
-        "Rent idle Claude, Codex or Gemini token capacity shared by someone else. Each seat has its own monthly price, usage cap and concurrency limit, and most paid seats start with a free trial.",
+        "Rent supported provider token capacity shared by someone else. Each seat has its own monthly price, token or USD-equivalent usage limit, concurrency limit and optional trial time/budget.",
       clientTitle: "Client Market",
       clientDesc:
-        "Rent a seller's online Client and its exit IP by the month, or list your own. Each renter gets an isolated workspace.",
+        "Lease a seller's online Client capability and its exit IP by the month, or list your own. Each renter gets an isolated workspace — not root access or the physical host.",
       pickRegion: "Pick a region",
       open: "Open",
       stats: {
@@ -334,9 +318,29 @@ const dict = {
         listings: "Active listings",
       },
     },
+    modelHubPage: {
+      title: "Model Hub",
+      h1: "One regional model endpoint, routed across your shares",
+      intro: "Model Hub is the router's unified Claude-, Codex- and Gemini-compatible API entrance at api.<region-domain>. Your own routing table decides which share answers each requested model.",
+      sections: [
+        { h: "Exact routes and wildcards", body: "Map an exact app and requested model to a share queue, or use the explicit wildcard route as a fallback. TokenSwitch does not rewrite model names and does not invent a default share." },
+        { h: "Failover without changing trust", body: "A route can hold one preferred share and up to five backups. Offline or circuit-broken targets are skipped according to the routing rules, while authorization, metering, quota and market accounting still belong to the selected share." },
+        { h: "Agent-aware routing", body: "Router can distinguish supported agent clients by path, header or fingerprint and apply agent-specific route layers. Compatibility remains evidence-based and is shown in share and checkout views." },
+        { h: "How to start", body: "Rent or obtain access to a share, sign in to the regional router, configure the model route in Clients / Model Hub, then call the unified endpoint with your router user API token. Direct share URLs remain available when you want a single fixed share." },
+      ],
+    },
     securityPage: {
       title: "Trust center",
       subtitle: "How TokenSwitch protects providers, consumers, and platform boundaries.",
+      h1: "Trust center",
+      intro: "The exact security boundary: what stays on a provider node, what a router can see, and what isolation a Client Market workspace does — and does not — provide.",
+      sections: [
+        { h: "Provider credential boundary", body: "Upstream provider credentials are added to tokenswitch-client and stay on the machine that runs it. Routers synchronize share metadata, subdomains, authorization lists and metering facts, not upstream API keys." },
+        { h: "Consumer boundary", body: "Consumers call router share URLs or the unified model endpoint with their own router user API token. That token is a high-value credential and must be protected like a password. Prepaid market service that cannot be confirmed does not become seller earnings." },
+        { h: "Client Market is not root hosting", body: "Client Market leases an online Client capability and an isolated workspace, not a VPS, root shell or physical machine. During a lease the seller is locked out of that Client capability, but the seller still controls the host operating system and root account. Do not treat workspace isolation as a hardware or root-level trust boundary." },
+        { h: "Abuse prevention and moderation", body: "Routers may enforce request-moderation rules before forwarding clearly violating requests. Public market signals show aggregate violation counts, not request bodies. Evidence handling and retention are limited by router policy; see the privacy page for the data boundary." },
+        { h: "Platform balance boundary", body: "Market balance is closed-loop USD accounting inside each regional router. It can be spent in both markets, transferred by email or issued as vouchers; external withdrawal is not supported." },
+      ],
       homeSummaries: {
         provider: "Keys stay on the provider node.",
         consumer: "Unconfirmed service returns to the buyer.",
@@ -379,7 +383,7 @@ const dict = {
         },
         {
           h: "What the project is",
-          body: "Two programs form the network. tokenswitch-client is a single Rust binary for Linux (amd64/arm64) with an embedded Web UI; it holds provider credentials locally, reverse-proxies local CLI tools, and dials reverse SSH tunnels out to a regional router. tokenswitch-router terminates public subdomains, verifies request signatures, meters traffic, and hosts both markets plus the shared platform balance. Both are free and open source.",
+          body: "Two programs form the network. tokenswitch-client is a single Rust binary for Linux (amd64/arm64) with an embedded Web UI; it holds provider credentials locally, dials reverse SSH tunnels out to a regional router and serves provider-backed shares through those tunnels. tokenswitch-router terminates public subdomains, verifies request signatures, meters traffic, and hosts both markets plus the shared platform balance. Both are free and open source.",
         },
         {
           h: "How the network is organized",
@@ -421,11 +425,11 @@ const dict = {
       sections: [
         {
           h: "What this website collects",
-          body: "tokenswitch.org is a static marketing site. It sets no tracking cookies, runs no analytics beacons, and embeds no third-party advertising scripts. The install command form composes the command locally in your browser; the email and Web UI password you type are never transmitted to this website.",
+          body: "tokenswitch.org is a static marketing site. It sets no tracking cookies, runs no analytics beacons, and embeds no third-party advertising scripts. The install command form composes the command locally in your browser; the owner email you type is never transmitted to this website, and the form never asks for a Web UI password.",
         },
         {
           h: "What stays on your own node",
-          body: "Your Claude, Codex and Gemini credentials are stored by tokenswitch-client on your own machine and never leave it. The Web UI password you set protects only the local management interface. Routers store share metadata — subdomains and authorization lists — not upstream keys.",
+          body: "Your upstream provider credentials are stored by tokenswitch-client on your own machine and never leave it. New installations normally sign in through the router console; an optional local password only protects the local management interface when explicitly configured. Routers store share metadata — subdomains and authorization lists — not upstream keys.",
         },
         {
           h: "What routers can see",
@@ -448,7 +452,7 @@ const dict = {
       items: [
         {
           q: "What is TokenSwitch?",
-          a: "TokenSwitch is an open network for sharing idle AI token capacity. It consists of two programs — tokenswitch-client, a Linux runtime providers run on their own machines, and tokenswitch-router, which regions run to verify, route and meter traffic — plus two markets: Share Market, where subscription quota is rented by the seat, and Client Market, where online client hosts are leased monthly.",
+          a: "TokenSwitch is an open network for sharing idle AI token capacity. It consists of two programs — tokenswitch-client, a Linux runtime providers run on their own machines, and tokenswitch-router, which regions run to verify, route and meter traffic — plus two markets: Share Market, where subscription quota is rented by the seat, and Client Market, where online Client workspaces and capabilities are leased monthly.",
         },
         {
           q: "How is this different from buying a resale API key?",
@@ -543,6 +547,7 @@ const dict = {
     tagline: "闲置 AI Token 的共享网络",
     nav: {
       network: "网络",
+      modelHub: "模型入口",
       markets: "市场",
       earn: "变现",
       docs: "文档",
@@ -554,15 +559,15 @@ const dict = {
     hero: {
       title: "共享你的闲置 AI Token",
       metaDescription:
-        "共享 Claude、Codex、Gemini 中闲置的 Token 额度。客户端和密钥留在你的 Linux 节点，Router 负责接入、计量与结算。",
+        "共享各类 AI 订阅与 API 中闲置的 Token 能力。客户端和上游凭证留在你的 Linux 节点，Router 负责接入、计量与结算。",
       linuxNote: "客户端需要一台 Linux 主机（amd64 或 arm64）。",
       ctaJoin: "分享闲置 Token",
       ctaMarkets: "浏览市场",
     },
     slideDetails: {
       moreLabel: "展开实现细节",
-      map: "地图上的每个区域运行一个独立的 tokenswitch-router 进程。它持有 Provider 客户端主动拨出的反向 SSH 隧道，验证请求签名并注入客户端信任的身份上下文。Claude、Codex、Gemini 的凭证永不离开运行 tokenswitch-client 的机器，即使区域被攻破也无法重放你的订阅。24 小时数据来自各区域公开用量接口的纯聚合——不暴露任何邮箱、Share 或金额。",
-      install: "安装会询问 Owner 邮箱、Web UI 密码和区域。邮箱把节点绑定到你的 Router 账户，用于 Share 接入和市场收益；密码只用于本地 Web UI 登录，永远不会发送给本网站。运行之后，添加 Claude、Codex、Gemini 供应商，把本地 CLI 指向节点的反向代理，再选择是否上架席位——不上架就不会公开任何内容。",
+      map: "地图上的每个区域运行一个独立的 tokenswitch-router 进程。它持有 Provider Client 主动拨出的反向 SSH 隧道，验证请求签名并注入 Client 信任的身份上下文。上游 Provider 凭证留在运行 tokenswitch-client 的机器上，即使区域被攻破也无法重放订阅。24 小时数据来自所有已列出区域（包括社区维护 Router）公开用量接口的纯聚合，不暴露邮箱、Share 或金额。",
+      install: "安装只需要选择区域并填写 Router 账户的 Owner 邮箱。邮箱把节点绑定到 Share 接入和市场收益。新安装默认从 Router 控制台打开，因此安装命令不会嵌入本地 Web UI 密码。运行后添加 Provider 账号、创建或绑定 Share，并通过 Router Share URL 或该区域统一模型入口调用。",
       how: "买家从 Router 余额预付，只有确认交付的部分才成为收益。7 天结算期后，扣除区域服务费的收益进入平台余额——可以消费、按邮箱转账或制成卡密；不支持提现到外部。",
     },
     atlas: {
@@ -596,14 +601,12 @@ const dict = {
       region: "区域",
       email: "Owner 邮箱",
       emailPlaceholder: "you@example.com",
-      password: "Web UI 密码",
-      passwordPlaceholder: "设置登录密码",
-      passwordHint: "用于你的 Provider 节点 Web UI 登录，不会发送给本网站。",
+      consoleHint: "填写 Router 账户邮箱。安装后从 Router 控制台进入 Client，无需在安装时设置 Web UI 密码。",
       copy: "复制安装命令",
       copied: "已复制",
       pasteHint: "到你的 Linux 服务器上粘贴运行。",
       unavailable: "该区域当前不可达，请换一个区域再安装。",
-      incomplete: "填写邮箱与 Web UI 密码后即可生成命令。",
+      incomplete: "填写 Owner 邮箱后即可生成命令。",
       copyFailed: "复制失败 —— 请手动选中上面的命令复制。",
       moreWays: "更多安装方式",
     },
@@ -712,7 +715,7 @@ const dict = {
           },
           {
             title: "凭据始终留在 Provider 手里",
-            desc: "你的 Claude、Codex、Gemini 凭据永远不离开跑 tokenswitch-client 的那台机器。Router 只通过隧道转发协议流量，不以明文保存任何上游 API key——因此单个 Region 被攻破也无法重放你的订阅。",
+            desc: "上游 Provider 凭据永远不离开跑 tokenswitch-client 的那台机器。Router 只通过隧道转发协议流量，不以明文保存任何上游 API key——因此单个 Region 被攻破也无法重放你的订阅。",
           },
           {
             title: "用量公开，身份不公开",
@@ -735,49 +738,35 @@ const dict = {
     },
     download: {
       howtoSteps: [
-        { name: "选择区域", text: "在网络页挑选离你主机最近的区域 Router；每个区域都是独立的 tokenswitch-router。" },
-        { name: "填写 Owner 邮箱与 Web UI 密码", text: "邮箱把节点绑定到你的 Router 账户，用于 Share 接入与市场收益；密码只保护本地 Web UI，不会发送给本网站。" },
-        { name: "运行安装命令", text: "在你的 Linux 主机（amd64 或 arm64）上执行生成的 curl 命令，脚本会把 tokenswitch-client 装成 systemd 服务。" },
-        { name: "添加供应商并可选上架", text: "在内嵌 Web UI 里添加 Claude、Codex、Gemini 账号，把本地 CLI 指向反代，再选择是否创建 Share——不上架就不会公开任何内容。" },
+        { name: "选择区域", text: "在网络页选择离主机最近的区域 Router；每个区域都是独立的 tokenswitch-router。" },
+        { name: "使用 Router 账户邮箱", text: "Owner 邮箱把安装绑定到你的 Router 账户，用于 Share 接入和市场收益。安装前后都可用同一邮箱登录该 Router。" },
+        { name: "运行安装命令", text: "以 root 在 Linux 主机（amd64 或 arm64）执行生成的 curl 命令。命令只包含 Router 地址和 Owner 邮箱，不嵌入 Web UI 密码。" },
+        { name: "从 Router 控制台打开 Client", text: "新安装默认通过 Router 控制台登录。在控制台中添加 Provider 账号、创建或绑定 Share，并通过 Router Share URL 或该区域统一模型入口调用。" },
       ],
       title: "安装客户端",
-      h1: "安装 TokenSwitch 客户端",
+      h1: "安装 TokenSwitch Client",
       explainer: {
-        title: "安装前先看这些",
+        title: "安装前须知",
         items: [
-          {
-            title: "只支持 Linux，amd64 或 arm64",
-            desc: "tokenswitch-client 是一个 Rust 单二进制，内嵌 Web UI，可以跑在 VPS、NAS 或家里的闲置机器上。桌面版已停用——macOS 和 Windows 上没有东西需要安装。",
-          },
-          {
-            title: "安装时会问什么",
-            desc: "Owner 邮箱、Web UI 密码和区域。邮箱把你的节点绑定到 Router 账号，用于 Share 访问和市场收入；密码只用于你自己的 Web UI 登录，永远不会发送到本网站。",
-          },
-          {
-            title: "跑起来之后",
-            desc: "添加 Claude、Codex、Gemini 供应商，把本地 CLI 指向节点的反向代理，然后可以选择开一个 Share 并挂出 Token 使用席位。不挂牌就不会对外公开。",
-          },
+          { title: "仅支持 Linux amd64 / arm64", desc: "tokenswitch-client 是带嵌入式管理 Web UI 的单个 Rust 二进制，可运行在 VPS、NAS 或家中闲置主机。桌面版已停止维护，macOS 和 Windows 没有可安装版本。" },
+          { title: "安装需要什么", desc: "标准安装只需要 Router 地址和 Owner 邮箱。邮箱用于把节点绑定到你的 Router 账户。新安装默认通过 Router 控制台登录；独立本地密码属于高级可选配置，本网站不会收集。" },
+          { title: "运行之后", desc: "从 Router 控制台打开 Client，添加 Provider 账号，再创建或绑定 Share。推理请求走 Router Share URL 或该区域统一模型入口；本地 15721 端口是管理/控制面，不是对外推理反代。" },
         ],
       },
-      subtitle:
-        "TokenSwitch 客户端即 tokenswitch-client——带内嵌 Web UI 的 Linux Provider 运行时。桌面版已停用。",
-      scriptTitle: "推荐：一键安装",
-      scriptDesc: "请使用首页安装卡；或选好区域后按同样流程复制命令。",
+      subtitle: "TokenSwitch Client 即 tokenswitch-client——运行在 Linux 上的 Provider runtime，通过 Router 控制台和嵌入式 Web UI 管理。桌面版已停止维护。",
+      scriptTitle: "推荐：一行命令安装",
+      scriptDesc: "使用首页安装卡，或登录区域 Router 后在其 Clients 页面复制同样的引导安装命令。",
       goInstall: "打开安装卡",
       binaryTitle: "Linux 二进制",
-      binaryDesc: "无法使用安装脚本时，从 GitHub Releases 下载 amd64 / arm64 二进制。",
+      binaryDesc: "手动升级、离线安装或高级 OpenRC/Alpine 部署时，可从 GitHub Releases 下载 amd64/arm64 二进制及 SHA-256 校验文件。",
       version: "版本",
       downloadBtn: "下载",
-      allReleases: "GitHub 全部版本",
-      afterDownload: "安装后做什么？",
+      allReleases: "查看 GitHub 全部发布",
+      afterDownload: "接下来怎么用？",
       paths: [
-        { title: "自己用", desc: "把 Claude、Codex、Gemini CLI 指向你的 Provider 节点。" },
-        { title: "分享给朋友", desc: "Free 或私有 Share，邮箱白名单控制。" },
-        {
-          title: "变现",
-          desc: "在 Share Market 挂出闲置 Token 额度，或在 Client Market 出租在线的 Client。",
-          href: "earn",
-        },
+        { title: "自己使用", desc: "创建私有 Share，并通过 Router Share URL 或该区域统一模型入口调用。" },
+        { title: "分享给朋友", desc: "通过邮箱白名单创建免费或私有 Share；请求仍经 Router 进入。" },
+        { title: "变现", desc: "在 Share Market 上架闲置 Token 能力，或在 Client Market 出租在线 Client 能力。", href: "earn" },
       ],
     },
     earnPage: {
@@ -810,7 +799,7 @@ const dict = {
         },
         fit: {
           label: "适合",
-          share: "手上 Claude / Codex / Gemini 的 Token 额度用不满",
+          share: "手上有支持的 Provider Token 额度用不满",
           client: "有台 Client 常年在线，出口 IP 不错",
         },
       },
@@ -837,7 +826,7 @@ const dict = {
           },
           {
             title: "Client Market 租的是在线 Client",
-            desc: "一条挂牌就是卖家当前在线的一台 Client，标出实测出口 IP、地区和在线时长。租客在上面拿到独立工作区，添加自己的供应商账号；租期内卖家不能使用这台 Client。",
+            desc: "挂牌出租的是卖家当前在线的 Client 能力，标出实测出口 IP、地区和在线时长。租客获得独立工作区并添加自己的 Provider 账号；租期内卖家不能使用该 Client 能力，但仍控制宿主 OS 和 root 账户。",
           },
           {
             title: "一份余额，外加卡密市场",
@@ -847,10 +836,10 @@ const dict = {
       },
       shareTitle: "Share Market",
       shareDesc:
-        "租用他人分享的 Claude、Codex、Gemini 闲置 Token 额度。每个席位有各自的月租、用量上限和并发上限，多数付费席位先送免费试用。",
+        "租用他人分享的支持 Provider Token 能力。每个席位有各自月租、Token 或美元等值用量上限、并发上限，以及可选试用时长/预算。",
       clientTitle: "Client Market",
       clientDesc:
-        "按月租用卖家在线的 Client 和它的出口 IP，或把自己的挂上去。每位租客都有独立工作区。",
+        "按月租用卖家在线 Client 能力及其出口 IP，或上架自己的 Client。每位租客获得独立工作区，而不是 root 或整台宿主机器。",
       pickRegion: "选择区域",
       open: "打开",
       stats: {
@@ -858,9 +847,29 @@ const dict = {
         listings: "活跃挂牌",
       },
     },
+    modelHubPage: {
+      title: "统一模型入口",
+      h1: "一个区域统一入口，按你的规则路由到不同 Share",
+      intro: "Model Hub 是 Router 在 api.<区域域名> 提供的 Claude、Codex、Gemini 兼容统一 API 入口。你的路由表决定每个请求模型由哪个 Share 回答。",
+      sections: [
+        { h: "精确路由与通配路由", body: "可以把精确的 App 和请求模型映射到 Share 队列，也可以用显式 `*` 作为兜底。TokenSwitch 不改写模型名，也不会凭空提供默认 Share。" },
+        { h: "不改变信任边界的故障转移", body: "每条路由可有 1 个首选和最多 5 个备选。离线或熔断目标按规则跳过；授权、计量、限额和市场账务仍归属于最终选中的 Share。" },
+        { h: "按 Agent 感知路由", body: "Router 可通过路径、请求头或指纹区分受支持的 Agent Client，并应用 Agent 层路由。兼容性仍以验证证据为准，并展示在 Share 与结账视图中。" },
+        { h: "如何开始", body: "租用或获得 Share 权限后登录区域 Router，在 Clients / Model Hub 中配置模型路由，然后使用 Router 用户 API Token 调用统一入口。需要固定单一 Share 时仍可使用直连 Share URL。" },
+      ],
+    },
     securityPage: {
       title: "信任中心",
       subtitle: "TokenSwitch 如何保护 Provider、Consumer 与平台边界。",
+      h1: "信任中心",
+      intro: "准确说明安全边界：什么留在 Provider 节点、Router 能看到什么，以及 Client Market 工作区隔离能做什么、不能做什么。",
+      sections: [
+        { h: "Provider 凭证边界", body: "上游 Provider 凭证添加在 tokenswitch-client 中，并留在运行它的机器上。Router 同步的是 Share 元数据、子域、授权列表和计量事实，不是上游 API Key。" },
+        { h: "消费者边界", body: "消费者使用自己的 Router 用户 API Token 调用 Share URL 或统一模型入口。该 Token 是高价值凭证，应像密码一样保护。无法确认的预付市场服务不会成为卖家收益。" },
+        { h: "Client Market 不是 root 主机租赁", body: "Client Market 出租的是在线 Client 能力和隔离工作区，不是 VPS、root shell 或整台物理机。租约期间卖家不能使用该 Client 能力，但仍控制宿主操作系统和 root 账户。不要把工作区隔离理解为硬件级或 root 级信任边界。" },
+        { h: "反滥用与请求审核", body: "Router 可在转发前按规则拦截明显违规请求。公开市场信号展示聚合违规次数，不展示请求正文。证据处理和保留期限受 Router 策略限制，详见隐私页。" },
+        { h: "平台余额边界", body: "市场余额是各区域 Router 内闭环 USD 账本，可在两个市场消费、按邮箱转账或制成卡密；不支持提现到外部。" },
+      ],
       homeSummaries: {
         provider: "密钥留在 Provider 节点。",
         consumer: "无法确认的服务退回买家。",
@@ -903,7 +912,7 @@ const dict = {
         },
         {
           h: "项目构成",
-          body: "网络由两个程序组成。tokenswitch-client 是 Linux（amd64/arm64）单 Rust 二进制，内嵌 Web UI：凭证保存在本地、为本地 CLI 提供反代、向区域 Router 拨出反向 SSH 隧道。tokenswitch-router 终止公开子域名、验证请求签名、计量流量，并承载两个市场与共享平台余额。两者都是自由开源软件。",
+          body: "网络由两个程序组成。tokenswitch-client 是 Linux（amd64/arm64）单 Rust 二进制，内嵌 Web UI：凭证保存在本地，并向区域 Router 拨出反向 SSH 隧道，经隧道提供 Provider-backed Share。tokenswitch-router 终止公开子域名、验证请求签名、计量流量，并承载两个市场与共享平台余额。两者都是自由开源软件。",
         },
         {
           h: "网络如何组织",
@@ -945,11 +954,11 @@ const dict = {
       sections: [
         {
           h: "本站收集什么",
-          body: "tokenswitch.org 是静态营销站：不设置追踪 cookie、不运行分析探针、不嵌入第三方广告脚本。安装命令表单在你的浏览器本地拼装命令——你输入的邮箱与 Web UI 密码永远不会发送给本网站。",
+          body: "tokenswitch.org 是静态营销站：不设置追踪 cookie、不运行分析探针、不嵌入第三方广告脚本。安装命令表单在你的浏览器本地拼装命令——你输入的 Owner 邮箱不会发送给本网站，表单也不会要求 Web UI 密码。",
         },
         {
           h: "什么留在你自己的节点上",
-          body: "你的 Claude、Codex、Gemini 凭证由 tokenswitch-client 存储在你自己的机器上，永不离开。你设置的 Web UI 密码只保护本地管理界面。Router 只存 Share 元数据——子域名与授权名单——不存上游密钥。",
+          body: "上游 Provider 凭证由 tokenswitch-client 存储在你自己的机器上，永不离开。新安装通常通过 Router 控制台登录；只有显式配置时，可选本地密码才用于保护本地管理界面。Router 只存 Share 元数据——子域名与授权名单——不存上游密钥。",
         },
         {
           h: "Router 能看到什么",
@@ -1067,6 +1076,7 @@ const dict = {
     tagline: "遊休 AI トークンの共有ネットワーク",
     nav: {
       network: "ネットワーク",
+      modelHub: "Model Hub",
       markets: "マーケット",
       earn: "収益化",
       docs: "ドキュメント",
@@ -1078,15 +1088,15 @@ const dict = {
     hero: {
       title: "使っていない AI トークンを共有",
       metaDescription:
-        "Claude、Codex、Gemini の遊休トークン容量を TokenSwitch で共有できます。クライアントとキーは Linux ノードに残り、Router がアクセス、計測、決済を担当します。",
+        "さまざまな AI サブスクリプションと API の遊休トークン能力を TokenSwitch で共有できます。Client と上游認証情報は Linux ノードに残り、Router がアクセス、計測、決済を担当します。",
       linuxNote: "クライアントには Linux ホスト（amd64 または arm64）が必要です。",
       ctaJoin: "遊休トークンを共有",
       ctaMarkets: "マーケットを見る",
     },
     slideDetails: {
       moreLabel: "仕組みの詳細を読む",
-      map: "地図上の各リージョンは単一の tokenswitch-router プロセスです。Provider クライアントが外向きに張るリバース SSH トンネルを保持し、リクエスト署名を検証し、クライアントが信頼するアイデンティティコンテキストを注入します。Claude・Codex・Gemini の認証情報は tokenswitch-client を走らせるマシンから出ないため、リージョンが侵害されてもサブスクリプションは再生されません。24 時間の数値は各リージョンの公開 usage エンドポイントの純粋な集計で、メール・Share・金額は露出しません。",
-      install: "セットアップではオーナーメール、Web UI パスワード、リージョンを尋ねます。メールは Share アクセスとマーケット収益のためにノードを Router アカウントへ結びつけ、パスワードはローカル Web UI のログイン専用で本サイトへ送信されることはありません。起動後は Claude・Codex・Gemini プロバイダを追加し、ローカル CLI をノードのリバースプロキシへ向け、必要ならシートを出品します——出品するまで何も公開されません。",
+      map: "地図上の各リージョンは単一の tokenswitch-router プロセスです。Provider Client が張る reverse SSH tunnel を保持し、署名を検証して Client が信頼する identity context を注入します。上游 Provider の認証情報は tokenswitch-client を実行するマシンに残るため、リージョンが侵害されてもサブスクリプションを再生できません。24 時間の数値は、コミュニティ運営 Router を含む一覧表示された各リージョンの公開 usage endpoint の純粋な集計で、メール、Share、金額は公開されません。",
+      install: "セットアップに必要なのはリージョンと Router アカウントのオーナーメールだけです。メールは Share アクセスと市場収益のためノードを紐付けます。新規インストールは既定で Router コンソールから開くため、ローカル Web UI パスワードはコマンドに埋め込みません。起動後は Provider アカウントを追加し、Share を作成または紐付け、Router Share URL またはリージョンの統合モデルエンドポイントで呼び出します。",
       how: "購入者は Router 残高から前払いし、確認済みのデリバリ分だけが収益になります。7 日間のホールド後、リージョン手数料を差し引いた収益がプラットフォーム残高に入ります——消費、メールでの送金、バウチャー発行が可能で、外部出金はサポートされません。",
     },
     atlas: {
@@ -1120,14 +1130,12 @@ const dict = {
       region: "リージョン",
       email: "オーナーメール",
       emailPlaceholder: "you@example.com",
-      password: "Web UI パスワード",
-      passwordPlaceholder: "パスワードを設定",
-      passwordHint: "プロバイダーノードの Web UI ログイン用。このサイトには送信されません。",
+      consoleHint: "Router アカウントのメールアドレスを入力してください。インストール後は Router コンソールから Client を開きます。インストール時の Web UI パスワードは不要です。",
       copy: "インストールコマンドをコピー",
       copied: "コピー済み",
       pasteHint: "Linux サーバーに貼り付けて実行してください。",
       unavailable: "このリージョンは現在到達できません。別のリージョンを選んでください。",
-      incomplete: "メールアドレスと Web UI パスワードを入力するとコマンドが生成されます。",
+      incomplete: "オーナーメールを入力するとコマンドが生成されます。",
       copyFailed: "コピーできませんでした。上のコマンドを選択して手動でコピーしてください。",
       moreWays: "その他のインストール方法",
     },
@@ -1269,49 +1277,35 @@ const dict = {
     },
     download: {
       howtoSteps: [
-        { name: "リージョンを選ぶ", text: "ネットワークページでホストに最も近いリージョン Router を選びます。各リージョンは独立した tokenswitch-router です。" },
-        { name: "オーナーメールと Web UI パスワードを入力", text: "メールは Share アクセスとマーケット収益のためにノードを Router アカウントへ結びつけ、パスワードはローカル Web UI のみを守り、本サイトへ送信されません。" },
-        { name: "インストールコマンドを実行", text: "Linux ホスト（amd64 または arm64）で生成された curl コマンドを実行すると、tokenswitch-client が systemd サービスとしてインストールされます。" },
-        { name: "プロバイダ追加と任意の出品", text: "埋め込み Web UI で Claude・Codex・Gemini アカウントを追加し、ローカル CLI をリバースプロキシへ向け、必要なら Share を作成します——出品するまで何も公開されません。" },
+        { name: "リージョンを選択", text: "ネットワークページでホストに近い regional router を選びます。各リージョンは独立した tokenswitch-router です。" },
+        { name: "Router アカウントのメールを使う", text: "オーナーメールは Share アクセスと市場収益のため、インストールを Router アカウントに紐付けます。インストール前後に同じメールで Router にログインできます。" },
+        { name: "インストールコマンドを実行", text: "Linux ホスト（amd64 または arm64）で root として生成された curl コマンドを実行します。コマンドに含まれるのは Router URL とオーナーメールだけで、Web UI パスワードは埋め込みません。" },
+        { name: "Router コンソールから Client を開く", text: "新規インストールは既定で Router コンソール経由でサインインします。Provider アカウントを追加し、Share を作成または紐付け、Router Share URL またはリージョンの統合モデルエンドポイント経由で呼び出します。" },
       ],
-      title: "クライアントをインストール",
-      h1: "TokenSwitch クライアントをインストール",
+      title: "Client をインストール",
+      h1: "TokenSwitch Client をインストール",
       explainer: {
         title: "インストール前に",
         items: [
-          {
-            title: "Linux のみ、amd64 か arm64",
-            desc: "tokenswitch-client は Web UI を内蔵した Rust の単一バイナリです。VPS、NAS、自宅の余ったマシンで動きます。デスクトップ版は終了しており、macOS や Windows にインストールするものはありません。",
-          },
-          {
-            title: "セットアップで聞かれること",
-            desc: "オーナーのメール、Web UI のパスワード、リージョンです。メールはノードを Router アカウントに紐づけ、Share アクセスとマーケット収益に使われます。パスワードはご自身の Web UI ログイン専用で、本サイトに送信されることはありません。",
-          },
-          {
-            title: "起動した後は",
-            desc: "Claude / Codex / Gemini のプロバイダーを追加し、ローカル CLI をノードのリバースプロキシに向け、必要なら Share を開いて席を出品します。出品するまで公開はされません。",
-          },
+          { title: "Linux amd64 / arm64 のみ", desc: "tokenswitch-client は埋め込み管理 Web UI を持つ単一の Rust バイナリです。VPS、NAS、自宅の余剰マシンで動作します。デスクトップ版は終了しており、macOS や Windows 向けはありません。" },
+          { title: "セットアップに必要なもの", desc: "標準インストールに必要なのは Router URL とオーナーメールだけです。メールはノードを Router アカウントに紐付けます。新規インストールは既定で Router コンソールにサインインし、独立したローカルパスワードは高度な任意設定です。このサイトが収集することはありません。" },
+          { title: "起動後", desc: "Router コンソールから Client を開き、Provider アカウントを追加して Share を作成または紐付けます。推論は Router Share URL またはリージョンの統合モデルエンドポイントを使います。ローカルポート 15721 は管理/制御面であり、公開推論リバースプロキシではありません。" },
         ],
       },
-      subtitle:
-        "TokenSwitch クライアントは tokenswitch-client——組み込み Web UI 付き Linux プロバイダーランタイムです。デスクトップ版は終了しました。",
-      scriptTitle: "推奨：ワンラインインストール",
-      scriptDesc: "ホームページのインストールカードを使うか、同じ手順でコマンドをコピー。",
+      subtitle: "TokenSwitch Client こと tokenswitch-client は、Router コンソールと埋め込み Web UI で管理する Linux 向け Provider runtime です。デスクトップ版は終了しました。",
+      scriptTitle: "推奨: ワンラインインストール",
+      scriptDesc: "ホームページのインストールカードを使うか、リージョン Router にログインして Clients ページから同じガイド付きコマンドをコピーしてください。",
       goInstall: "インストールカードを開く",
       binaryTitle: "Linux バイナリ",
-      binaryDesc: "インストールスクリプトを使えない場合は GitHub Releases から amd64 / arm64 バイナリを取得。",
+      binaryDesc: "手動アップグレード、オフラインインストール、高度な OpenRC/Alpine デプロイでは、GitHub Releases から amd64/arm64 バイナリと SHA-256 チェックサムをダウンロードできます。",
       version: "バージョン",
       downloadBtn: "ダウンロード",
       allReleases: "GitHub の全リリース",
       afterDownload: "次は？",
       paths: [
-        { title: "個人利用", desc: "Claude、Codex、Gemini CLI をプロバイダーノードに向ける。" },
-        { title: "友人と共有", desc: "Free またはプライベート Share、メールホワイトリスト。" },
-        {
-          title: "収益化",
-          desc: "Share Market に遊休トークン容量を、または Client Market にオンラインの Client を出品。",
-          href: "earn",
-        },
+        { title: "自分で使う", desc: "プライベート Share を作成し、Router Share URL またはリージョンの統合モデルエンドポイント経由で呼び出します。" },
+        { title: "友人と共有", desc: "メールホワイトリストで無料またはプライベート Share を作成します。リクエストは Router 経由です。" },
+        { title: "収益化", desc: "Share Market で余剰 Token 能力を出品するか、Client Market でオンライン Client 能力をリースします。", href: "earn" },
       ],
     },
     earnPage: {
@@ -1344,7 +1338,7 @@ const dict = {
         },
         fit: {
           label: "向いている人",
-          share: "Claude / Codex / Gemini のトークン容量が余っている",
+          share: "対応 Provider のトークン容量が余っている",
           client: "出口 IP の良い Client を常時オンラインにしている",
         },
       },
@@ -1371,7 +1365,7 @@ const dict = {
           },
           {
             title: "Client Market が貸すのは稼働中の Client",
-            desc: "リスティングは売り手の今オンラインの Client で、実測の出口 IP、リージョン、稼働時間が表示されます。借り手は独立したワークスペースで自分のプロバイダーアカウントを追加し、レンタル中は売り手もその Client を使えません。",
+            desc: "リスティングは seller のオンライン Client 能力で、実測の出口 IP、リージョン、稼働時間が表示されます。借り手は独立 workspace で自分の Provider アカウントを追加します。レンタル中 seller はその Client 能力を使えませんが、ホスト OS と root は引き続き管理します。",
           },
           {
             title: "残高は 1 つ、そしてバウチャーマーケット",
@@ -1381,10 +1375,10 @@ const dict = {
       },
       shareTitle: "Share Market",
       shareDesc:
-        "他の人が共有する Claude / Codex / Gemini の遊休トークン容量を借りる。席ごとに月額・利用上限・同時実行上限があり、有料席の多くは無料トライアル付き。",
+        "他人が共有する対応 Provider の遊休トークン容量を借ります。席ごとに月額、token または USD 相当の利用上限、同時実行上限、任意のトライアル時間/予算があります。",
       clientTitle: "Client Market",
       clientDesc:
-        "売り手のオンライン Client を出口 IP ごと月単位で借りる、または自分の Client を出品する。借り手ごとに独立したワークスペースが用意されます。",
+        "seller のオンライン Client 能力を出口 IP ごと月単位で借りる、または自分の Client を出品します。借り手には独立 workspace が用意されますが、root や物理ホストそのものではありません。",
       pickRegion: "リージョンを選択",
       open: "開く",
       stats: {
@@ -1392,9 +1386,29 @@ const dict = {
         listings: "アクティブリスティング",
       },
     },
+    modelHubPage: {
+      title: "Model Hub",
+      h1: "1 つのリージョン統合エンドポイントを Share 横断でルーティング",
+      intro: "Model Hub は api.<region-domain> で提供される Claude、Codex、Gemini 互換の統合 API 入口です。どの requested model をどの Share が処理するかは、自分のルーティングテーブルが決めます。",
+      sections: [
+        { h: "Exact ルートとワイルドカード", body: "App と requested model の組を Share キューにマップするか、明示的な `*` をフォールバックに使えます。TokenSwitch はモデル名を書き換えず、既定 Share を勝手に作りません。" },
+        { h: "信頼境界を変えないフェイルオーバー", body: "1 つの優先 Share と最大 5 つのバックアップを設定できます。オフラインやサーキットブレイク中の対象はルールに従ってスキップされ、認可、計量、クォータ、市場会計は選択された Share に残ります。" },
+        { h: "Agent-aware routing", body: "Router はパス、ヘッダー、フィンガープリントで対応 Agent Client を区別し、Agent 別ルートを適用できます。互換性は証拠ベースで、Share と checkout 表示に示されます。" },
+        { h: "開始方法", body: "Share を借りるかアクセス権を取得し、regional router にログインして Clients / Model Hub で route を設定します。その後は Router user API token で統合エンドポイントを呼び出します。固定 Share が必要な場合は direct share URL も使えます。" },
+      ],
+    },
     securityPage: {
       title: "トラストセンター",
       subtitle: "TokenSwitch がプロバイダー、利用者、プラットフォーム境界をどう保護するか。",
+      h1: "Trust center",
+      intro: "Provider ノードに残るもの、Router が見えるもの、Client Market workspace の分離ができることとできないことを正確に説明します。",
+      sections: [
+        { h: "Provider 認証情報の境界", body: "上游 Provider の認証情報は tokenswitch-client に追加され、それを実行するマシンに残ります。Router が同期するのは Share メタデータ、サブドメイン、認可リスト、計量事実であり、上游 API key ではありません。" },
+        { h: "Consumer の境界", body: "Consumer は自分の Router user API token で Share URL または統合モデルエンドポイントを呼び出します。この token は高価値な認証情報なのでパスワード同様に保護してください。確認できない前払い市場サービスは seller の収益になりません。" },
+        { h: "Client Market は root hosting ではありません", body: "Client Market がリースするのはオンライン Client 能力と分離 workspace であり、VPS、root shell、物理マシンそのものではありません。リース中 seller はその Client 能力を使えませんが、ホスト OS と root アカウントは seller が管理します。workspace 分離をハードウェアレベルまたは root レベルの信頼境界と見なさないでください。" },
+        { h: "Abuse prevention と moderation", body: "Router は明確に違反するリクエストを転送前にルールで遮断できます。公開市場シグナルは集計済み違反回数を示し、リクエスト本文は公開しません。証拠の扱いと保持は Router policy に制限されます。詳しくは privacy page をご覧ください。" },
+        { h: "Platform balance の境界", body: "市場残高は各 regional router 内のクローズドループ USD 台帳です。2 つの市場での支払い、メールによる送金、voucher 発行はできますが、外部出金はできません。" },
+      ],
       homeSummaries: {
         provider: "キーはプロバイダーノードに残る。",
         consumer: "確認できないサービスは購入者に戻る。",

@@ -27,6 +27,7 @@ export function TopNav({ locale }: { locale: Locale }) {
 
   const links = [
     { href: localePath(locale, "network"), label: t.nav.network },
+    { href: localePath(locale, "model-hub"), label: t.nav.modelHub },
     { href: localePath(locale, "markets"), label: t.nav.markets },
     { href: localePath(locale, "earn"), label: t.nav.earn },
     { href: DOCS_URL, label: t.nav.docs, external: true },

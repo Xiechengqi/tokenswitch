@@ -5,14 +5,13 @@ import pageDates from "@/data/baked/page-dates.json";
 
 export const dynamic = "force-static";
 
-const PAGES = ["", "network", "download", "earn", "markets", "faq", "about", "contact", "privacy"] as const;
+const PAGES = ["", "network", "model-hub", "download", "earn", "markets", "faq", "security", "about", "contact", "privacy"] as const;
 
 /* Canonical URLs only.
  *
  * `/en/` is deliberately absent: it renders the same home as the bare domain
  * and canonicals there, so listing it would ask a crawler to index a page that
- * disclaims itself. `/[locale]/security/` and `/routers/` are absent for the
- * same reason — both are `noindex` redirect stubs.
+ * disclaims itself. `/routers/` is absent because it is a `noindex` redirect stub.
  *
  * `lastmod` comes from git (see `bakePageDates` in scripts/bake-data.mjs) and is
  * omitted when there is no history to read, rather than falling back to "now":

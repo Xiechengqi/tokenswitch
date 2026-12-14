@@ -1,5 +1,5 @@
 {
-  "bakedAt": "2026-12-09T10:33:53.251Z",
+  "bakedAt": "2026-12-14T10:03:44.408Z",
   "source": "federation",
   "regions": [
     {
@@ -7,28 +7,28 @@
       "domain": "freetokenswitch.cc",
       "url": "https://freetokenswitch.cc",
       "peerId": "96525cb0b130e7032f856df5315c1faf511abec151927dd9366fe754f1c2a55b",
-      "validUntil": 1796812675
+      "validUntil": 1797242913
     },
     {
       "name": "japan",
       "domain": "jptokenswitch.cc",
       "url": "https://jptokenswitch.cc",
       "peerId": "7bcdf2e5b28382dcc6db97184d794b860beb7ee7fed9ce57def30b93fcde9505",
-      "validUntil": 1796812666
+      "validUntil": 1797242889
     },
     {
       "name": "singapore",
       "domain": "sgptokenswitch.cc",
       "url": "https://sgptokenswitch.cc",
       "peerId": "b6d3a0bd27367573c94e4d11d98ee2f59f93c7c44ed9c50747218ccfad9fc097",
-      "validUntil": 1796812732
+      "validUntil": 1797242923
     },
     {
       "name": "usa",
       "domain": "ustokenswitch.cc",
       "url": "https://ustokenswitch.cc",
-      "peerId": "legacy:https://ustokenswitch.cc",
-      "validUntil": 1796812700
+      "peerId": "7e7a82d7edad96def3f048baa0feb5a5f3730fd336b6654a6fb1b1b221e82fb8",
+      "validUntil": 1797242924
     }
   ]
 }

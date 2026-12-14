@@ -18,7 +18,7 @@ export function TextPage({
   dictKey,
 }: {
   locale: Locale;
-  dictKey: "aboutPage" | "contactPage" | "privacyPage";
+  dictKey: "aboutPage" | "contactPage" | "privacyPage" | "modelHubPage" | "securityPage";
 }) {
   const t = getDict(locale);
   const page = t[dictKey] as unknown as TextPageDict;

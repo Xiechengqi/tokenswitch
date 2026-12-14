@@ -24,7 +24,6 @@ export function InstallCard({ locale }: { locale: Locale }) {
   const regions = useRegions();
   const [selected, setSelected] = useState("");
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [copyState, setCopyState] = useState<CopyState>("idle");
   const [health, setHealth] = useState<HealthMap>({});
   const commandRef = useRef<HTMLElement>(null);
@@ -57,8 +56,8 @@ export function InstallCard({ locale }: { locale: Locale }) {
 
   const regionHealth = region ? health[region.name] : selected ? { healthy: false, latencyMs: null } : null;
   const unhealthy = regionHealth?.healthy === false;
-  const incomplete = !installCommandComplete(email, password);
-  const command = region ? buildInstallCommand(region, email, password) : "";
+  const incomplete = !installCommandComplete(email);
+  const command = region ? buildInstallCommand(region, email) : "";
   const canCopy = Boolean(command) && !unhealthy && !incomplete;
 
   const handleCopy = async () => {
@@ -185,7 +184,7 @@ export function InstallCard({ locale }: { locale: Locale }) {
           />
         </label>
 
-        <div className="grid gap-3">
+        <div>
           <label className="block space-y-1.5">
             <span className="text-xs font-medium text-muted-foreground">{t.install.email}</span>
             <input
@@ -197,22 +196,10 @@ export function InstallCard({ locale }: { locale: Locale }) {
               className={field}
             />
           </label>
-          <label className="block space-y-1.5">
-            <span className="text-xs font-medium text-muted-foreground">{t.install.password}</span>
-            <input
-              type="password"
-              autoComplete="new-password"
-              aria-describedby="install-password-hint"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder={t.install.passwordPlaceholder}
-              className={field}
-            />
-          </label>
+          <p className="mt-2 text-[11px] leading-5 text-muted-foreground">
+            {t.install.consoleHint}
+          </p>
         </div>
-        <p id="install-password-hint" className="text-[11px] text-muted-foreground">
-          {t.install.passwordHint}
-        </p>
 
         <div className="rounded-xl border border-border bg-muted/40 p-3">
           <div className="flex gap-2 font-mono text-[11px] leading-relaxed sm:text-xs">
