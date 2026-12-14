@@ -1,7 +1,7 @@
 {
   "version": "0.1",
   "name": "TokenSwitch",
-  "description": "Open network for sharing idle AI token capacity — providers run tokenswitch-client on Linux, regional routers verify, route, meter and settle.",
+  "description": "Open network for sharing idle AI token capacity — Linux clients hold provider credentials, regional routers verify, route, meter, host markets and settle closed-loop balance.",
   "homepage": "https://tokenswitch.org/",
   "resources": [
     {
@@ -22,7 +22,7 @@
     {
       "type": "skill",
       "url": "https://tokenswitch.org/SKILL.md",
-      "description": "Agent skill: install and configure tokenswitch-client for a user"
+      "description": "Agent skill: install tokenswitch-client without an install-time password and configure Router-console access"
     },
     {
       "type": "openapi",

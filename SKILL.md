@@ -1,55 +1,55 @@
 ---
 name: tokenswitch-client-setup
-description: Install and configure tokenswitch-client on a user's Linux host — either to share their own idle AI subscription capacity, or to prepare a host for the TokenSwitch markets.
+description: Install and configure tokenswitch-client on a Linux host, then use it through Router console sign-in, Router Share URLs, or the regional Model Hub endpoint.
 ---
 
 # TokenSwitch Client Setup
 
-Use this skill when the user wants to share idle Claude, Codex or Gemini subscription capacity from a Linux machine, rent out a spare Linux host, or understand how TokenSwitch wiring works before installing.
+Use this skill when a user wants to share idle AI subscription or API capacity from a Linux machine, use that capacity themselves, or prepare an online Client for TokenSwitch markets.
 
-## Facts the agent must respect
+## Non-negotiable facts
 
 - tokenswitch-client runs on Linux only (amd64 or arm64). Desktop builds are discontinued.
-- It is a single Rust binary with an embedded Web UI. No Docker, no Node, no desktop dependencies.
-- The user's Claude, Codex and Gemini credentials are added locally to the client and never leave the machine. Routers never see upstream API keys.
-- Platform balance is closed-loop: it can be spent, transferred by email, or issued as vouchers. External withdrawal is not supported — never promise cash-out.
-- Earnings settle after a 7-day hold, minus the region service fee.
+- It is a single Rust binary with an embedded management Web UI.
+- The standard install command contains only the Router URL and owner email. Never ask the user for a Web UI password to build this command.
+- New installations normally sign in through the Router console. A separate local password is optional advanced configuration.
+- Port 15721 is the local management/control surface, not a public inference reverse proxy.
+- Inference uses a Router Share URL or the region's unified Model Hub endpoint at `api.<region-domain>`.
+- Upstream provider credentials are configured in the Client and never leave that machine.
+- Platform balance is closed-loop: spend, transfer by email, or issue vouchers. External withdrawal is not supported.
 
 ## Install procedure
 
-1. Confirm the host is Linux amd64/arm64 (`uname -m` → x86_64 or aarch64) with outbound network access.
-2. Ask the user which region to join if they have a preference; otherwise use the region list on the network page (https://tokenswitch.org/en/network/) and pick the lowest-latency one. Each region is an independent tokenswitch-router.
-3. Ask the user for:
-   - Owner email — binds the node to their router account, used for share access and market earnings.
-   - Web UI password — local login only, never sent to the website.
-4. Generate the install command in this shape:
+1. Confirm Linux amd64/arm64 (`uname -m` → `x86_64` or `aarch64`), outbound HTTPS access, and root installation privileges.
+2. Ask which region to join. Prefer the region list at https://tokenswitch.org/en/network/ and the lowest-latency healthy official region.
+3. Ask for the owner email of the user's Router account. Ideally have the user sign in to that Router with the same email first.
+4. Generate exactly this shape:
 
 ```bash
-curl -fsS https://<region-host>/install-client.sh | bash -s -- https://<region-host> '<email>' '<password>'
+curl -fsS https://<region-host>/install-client.sh | bash -s -- https://<region-host> '<email>'
 ```
 
-5. Run it on the user's host. The script installs the binary as a systemd service and prints the Web UI address (default port 15721, loopback/LAN only).
-6. After install, open the Web UI and:
-   - Add provider accounts (Claude, Codex, Gemini) under Providers.
-   - Point local CLI tools at the client's reverse proxy if the user wants local use.
-   - Optionally create a Share and list seats on Share Market — nothing is public until the user lists it.
+5. Run it on the host. Do not append a password positional argument.
+6. After installation, open the regional Router dashboard, go to Clients, and open the Client console. Add provider accounts there.
+7. Create or bind a Share. For private use, call its Router Share URL; for multi-share routing, configure the region's Model Hub route and call `https://api.<region-domain>` with the Router user API token.
 
-## Market rules the user should know before listing
+## Advanced options only
 
-- A share can have at most 20 seats; each seat has its own monthly price, quota cap and concurrency cap.
-- Most paid seats give buyers a free trial of healthy service time (default 12 hours) first.
-- Only confirmed, healthy service time is billed — unhealthy time is not charged to buyers and does not become earnings.
-- A share is either free-access or listed on Share Market, never both.
+- `--client-subdomain NAME` chooses a specific client subdomain when available.
+- `--disable-web-terminal` disables the browser terminal.
+- `--password-stdin` is only for advanced users who downloaded and inspected the installer first. Never place a password in shell history or in the one-line command.
 
-## When renting instead of sharing
+## Market rules to explain
 
-- Share Market rents one seat on someone's subscription; Client Market leases a whole online host with its exit IP for a monthly term.
-- Buyers prepay from router balance. Recharge happens through the payment channels each region enables, or by buying a voucher.
+- Share Market rents seats on shares. Seats have owner-defined monthly rent, concurrency and token or USD-equivalent usage limits. Trials can include both time and budget.
+- Client Market leases an online Client capability/workspace, not a VPS, root shell or whole physical machine. The seller keeps OS/root control of the host even while locked out of the leased Client capability.
+- Buyers prepay from Router balance. Only confirmed service becomes earnings; earnings settle after a 7-day hold minus the region service fee.
 
 ## Links
 
 - Overview: https://tokenswitch.org/
-- Live network and regions: https://tokenswitch.org/en/network/
-- Install guide for humans: https://tokenswitch.org/en/download/
-- Full documentation: https://docs.tokenswitch.org/
-- Market and fee structure: https://tokenswitch.org/pricing.md
+- Live network: https://tokenswitch.org/en/network/
+- Install guide: https://tokenswitch.org/en/download/
+- Model Hub: https://tokenswitch.org/en/model-hub/
+- Trust center: https://tokenswitch.org/en/security/
+- Market rules: https://tokenswitch.org/pricing.md
