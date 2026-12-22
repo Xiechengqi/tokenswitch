@@ -21,6 +21,7 @@ export function SlideNav({ locale }: { locale: Locale }) {
     t.slideNav.overview,
     t.slideNav.network,
     t.slideNav.install,
+    t.slideNav.validator,
     t.slideNav.how,
   ];
 

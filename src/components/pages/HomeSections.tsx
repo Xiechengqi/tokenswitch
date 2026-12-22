@@ -3,6 +3,7 @@ import { siteJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { Hero } from "@/components/Hero";
 import { InstallSection } from "@/components/InstallSection";
+import { ValidatorSection } from "@/components/ValidatorSection";
 import { HowItWorks } from "@/components/HowItWorks";
 import { MapSection } from "@/components/MapSection";
 import { SlideNav } from "@/components/SlideNav";
@@ -21,6 +22,7 @@ export function HomeSections({ locale }: { locale: Locale }) {
       <div className="home-story">
         <MapSection locale={locale} />
         <InstallSection locale={locale} />
+        <ValidatorSection locale={locale} />
         <HowItWorks locale={locale} />
       </div>
     </>
