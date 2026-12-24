@@ -1,6 +1,6 @@
 # TokenSwitch — full site content
 
-Last reviewed: 2026-12-14.
+Last reviewed: 2026-12-24.
 
 ## What TokenSwitch is
 
@@ -16,9 +16,9 @@ Standard install:
 curl -fsS https://<region-host>/install-client.sh | bash -s -- https://<region-host> '<email>'
 ```
 
-The command carries only the Router URL and owner email. New installations sign in through the Router console by default; no Web UI password is embedded or collected by the website. A separate local password is optional advanced configuration. After installation, open the Client from the Router console, add provider accounts, and create or bind a Share.
+The command carries only the Router URL and owner email. New installations sign in through the Router console by default; no Web UI password is embedded or collected by the website. Use the Client URL to sign in on the bound Router. The installer accepts no password. After installation, open the Client from the Router console, add provider accounts, and create or bind a Share.
 
-Port 15721 is the local management/control surface, not a public inference reverse proxy. Consumers call either a Router Share URL or the regional unified Model Hub endpoint.
+Port 15721 is the local management/control surface, not a public inference reverse proxy. For existing Share access, use a Router Share URL or the regional unified Model Hub endpoint.
 
 ## Model Hub
 
@@ -26,11 +26,17 @@ Each region can expose a unified API entrance at `api.<region-domain>`. Users ma
 
 ## Markets
 
+Token Market is a regional Router module at /token-market/ where enabled. Browse anonymous offers by model and source at GET /v1/token-market/models on the Router. The web trial charges the selected offer. A dedicated tm_live_… key on https://token.<router-domain>/v1 supports GET /models and standard-tier POST /responses for text and caller-executed tools. The seller’s Client processes request content and may retain it. Do not send secrets or private data.
+
+Each order temporarily reserves $0.10 of available wallet balance. Final billing depends on actual input, cache, output, context tier and the source’s multiplier on official rates. Limit the key by source, model, maximum multiplier, budget and expiry. All includes future sources and models. The cheapest available eligible source is preferred. Check the original order after a disconnect to avoid duplicate purchases.
+
+Sellers must have permission to resell. Authorize the market address token@<router-domain> on a private Share or list it in Token Market. Set selling hours, quota, concurrency and expiry. Router owners can publish a standard source/model combination for matching authorized Shares. Custom Responses bindings require a separate review per Share, scoped to named models for up to 90 days. Verified identifies a local Router owner review. It carries no vendor endorsement.
+
 Share Market rents seats on shares. A Share can have up to 20 seats. Seats have owner-defined monthly rent, concurrency limits, and either token or USD-equivalent usage limits. New paid rentals prepay the first calendar month. Trials may include both time and budget and can be continuation or trial-only according to configuration.
 
 Client Market leases an online Client capability and isolated workspace with measured exit IP, region and availability. It is not a VPS, root shell, whole-machine lease or root-level trust boundary. During a lease the seller cannot use that Client capability, but still controls the host operating system and root account. Seller recall and violation termination follow Router market rules.
 
-Both markets use one closed-loop USD platform balance. Recharge channels are region-specific and may include DujiaoPay or Binance Pay; vouchers can also be traded. Balance can be spent, transferred by email or issued as vouchers, but cannot be withdrawn externally. Confirmed earnings settle after a 7-day hold minus the regional service fee.
+All markets on the same Router use one closed-loop USD platform balance. Balances are separate across regions. Recharge channels are region-specific and may include DujiaoPay or Binance Pay; vouchers can also be traded. Balance can be spent, transferred by email or issued as vouchers, but cannot be withdrawn externally. Confirmed earnings settle after a 7-day hold minus the regional service fee.
 
 ## Trust and privacy boundary
 
@@ -48,6 +54,11 @@ The website shows official and community-maintained routers discovered through t
 - https://tokenswitch.org/en/download/
 - https://tokenswitch.org/en/earn/
 - https://tokenswitch.org/en/markets/
+- https://docs.tokenswitch.org/token-market/quickstart/
+- https://docs.tokenswitch.org/token-market/api/
+- https://docs.tokenswitch.org/token-market/selling/
+- https://docs.tokenswitch.org/token-market/billing/
+- https://docs.tokenswitch.org/token-market/admission/
 - https://tokenswitch.org/en/security/
 - https://tokenswitch.org/en/privacy/
 - https://tokenswitch.org/en/faq/

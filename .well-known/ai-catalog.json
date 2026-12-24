@@ -35,6 +35,11 @@
       "description": "Full documentation; every page also serves raw markdown at the same path plus .md"
     },
     {
+      "type": "docs",
+      "url": "https://docs.tokenswitch.org/token-market/quickstart/",
+      "description": "Token Market guide to metered calls, dedicated keys, seller schedules and source admission"
+    },
+    {
       "type": "docs-llms-txt",
       "url": "https://docs.tokenswitch.org/llms.txt",
       "description": "Documentation page index for AI systems"

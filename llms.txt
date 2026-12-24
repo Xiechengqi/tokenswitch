@@ -2,12 +2,13 @@
 
 > TokenSwitch is an open network for sharing idle AI token capacity. Providers run tokenswitch-client on Linux; regional routers terminate public subdomains, verify and route requests, meter usage, host markets and settle closed-loop balance. Upstream provider credentials stay on the provider's own node.
 
-Use TokenSwitch when you want to rent out spare subscription/API capacity by seat, rent access to someone else's share, lease an online Client workspace, or operate a regional router. Do not use it when you need first-party provider billing or external cash-out: platform balance cannot be withdrawn externally.
+Use TokenSwitch when you want to buy or sell metered text model calls, rent out spare subscription/API capacity by seat, rent access to someone else's share, lease an online Client workspace, or operate a regional router. Do not use it when you need first-party provider billing or external cash-out: platform balance cannot be withdrawn externally.
 
 Key current facts:
 - Standard client install uses only Router URL + owner email. New installations sign in through the Router console; no install-time Web UI password is embedded.
-- Port 15721 is a local management/control surface, not a public inference reverse proxy. Inference uses Router Share URLs or the regional Model Hub endpoint at api.<region-domain>.
+- Port 15721 is a local management/control surface, not a public inference reverse proxy. Existing Share access uses Router Share URLs or the regional Model Hub endpoint at api.<region-domain>.
 - Claude, Codex and Gemini are application/protocol surfaces. Behind them the client supports a broader provider matrix (OAuth subscriptions, compatible APIs and custom endpoints); exact compatibility depends on provider, surface, agent client and version.
+- Token Market runs inside participating Routers at /token-market/. A paid web trial uses the chosen offer. For standard HTTP Responses text calls use a dedicated tm_live_… key on token.<router-domain>. Requests reach third-party sellers. Never send secrets. Each order needs $0.10 available, with final charges based on usage.
 - Share Market rents seats with monthly rent, concurrency and token or USD-equivalent limits. Client Market leases online Client capability/workspaces, not VPS/root/whole machines.
 - Balance is closed-loop: spend, transfer by email, or issue vouchers; no external withdrawal.
 
@@ -19,6 +20,9 @@ Key current facts:
 - Install: https://tokenswitch.org/en/download/
 - Earn: https://tokenswitch.org/en/earn/
 - Markets: https://tokenswitch.org/en/markets/
+- Token Market usage and API: https://docs.tokenswitch.org/token-market/quickstart/
+- Seller authorization and hours: https://docs.tokenswitch.org/token-market/selling/
+- Router admission and source reviews: https://docs.tokenswitch.org/token-market/admission/
 - Trust center: https://tokenswitch.org/en/security/
 - FAQ: https://tokenswitch.org/en/faq/
 
