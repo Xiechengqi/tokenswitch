@@ -9,7 +9,7 @@ import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadDirectory, freshRegions } from "../src/lib/federation-directory.mjs";
+import { loadDirectory, freshRegions, officialName } from "../src/lib/federation-directory.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
@@ -95,7 +95,22 @@ async function bakeRegions(previous) {
   const live = await loadDirectory(previous?.source !== "federation");
   const regions = live?.regions ?? freshRegions(previous?.regions ?? []);
   const bakedAt = !live && previous?.bakedAt ? previous.bakedAt : new Date().toISOString();
-  const data = { bakedAt, source: live?.source ?? previous?.source ?? "unavailable", regions };
+  // Older routers can return an HTML fallback with status 200. Only link
+  // sites with a real catalog, even when they have temporarily paused sales.
+  const tokenMarketOrigins = (await Promise.all(
+    regions.filter((region) => officialName(region.url)).map(async ({ url }) => {
+      try {
+        const catalog = await fetchJson(`${url}/v1/token-market/models`, {
+          signal: AbortSignal.timeout(5000),
+          redirect: "error",
+        });
+        return Array.isArray(catalog?.models) && typeof catalog.open === "boolean" ? url : null;
+      } catch {
+        return null;
+      }
+    }),
+  )).filter(Boolean);
+  const data = { bakedAt, source: live?.source ?? previous?.source ?? "unavailable", regions, tokenMarketOrigins };
   await writeJson(join(OUT_DIR, "regions.json"), data);
   return data;
 }

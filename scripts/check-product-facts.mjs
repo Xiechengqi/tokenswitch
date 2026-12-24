@@ -26,6 +26,13 @@ const requiredInI18n = [
 for (const [label, needle] of requiredInI18n) {
   if (!sources['src/lib/i18n.ts'].includes(needle)) failures.push(`missing ${label}: ${needle}`);
 }
+for (const [path, body] of Object.entries(sources)) {
+  for (const term of ['Token Market', 'tm_live_', '$0.10']) {
+    if (!body.includes(term)) failures.push(`${path} is missing Token Market guidance: ${term}`);
+  }
+}
+const api = JSON.parse(read('public/openapi.json'));
+if (!api.paths['/v1/token-market/models']?.get) failures.push('missing public Token Market catalog');
 const requiredEverywhere = [
   ['no external withdrawal', 'External withdrawal is not supported'],
   ['install command shape', "install-client.sh | bash -s -- https://<region-host> '<email>'"],
@@ -35,6 +42,10 @@ for (const [label, needle] of requiredEverywhere) {
   if (!all.toLowerCase().includes(needle.toLowerCase())) failures.push(`missing ${label}: ${needle}`);
 }
 const forbidden = [
+  '--password-stdin',
+  'two programs, two markets',
+  '两个程序，两个市场',
+  '2 つのプログラム、2 つのマーケット',
   'provision key',
   'withdraw earnings externally',
   'USDT withdrawal',

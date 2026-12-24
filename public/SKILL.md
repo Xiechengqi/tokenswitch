@@ -12,9 +12,9 @@ Use this skill when a user wants to share idle AI subscription or API capacity f
 - tokenswitch-client runs on Linux only (amd64 or arm64). Desktop builds are discontinued.
 - It is a single Rust binary with an embedded management Web UI.
 - The standard install command contains only the Router URL and owner email. Never ask the user for a Web UI password to build this command.
-- New installations normally sign in through the Router console. A separate local password is optional advanced configuration.
+- Open the Client URL from the installation summary or email and sign in on the bound Router. The installer accepts no password.
 - Port 15721 is the local management/control surface, not a public inference reverse proxy.
-- Inference uses a Router Share URL or the region's unified Model Hub endpoint at `api.<region-domain>`.
+- Existing Share access uses a Router Share URL or the region's unified Model Hub endpoint at `api.<region-domain>`.
 - Upstream provider credentials are configured in the Client and never leave that machine.
 - Platform balance is closed-loop: spend, transfer by email, or issue vouchers. External withdrawal is not supported.
 
@@ -37,13 +37,15 @@ curl -fsS https://<region-host>/install-client.sh | bash -s -- https://<region-h
 
 - `--client-subdomain NAME` chooses a specific client subdomain when available.
 - `--disable-web-terminal` disables the browser terminal.
-- `--password-stdin` is only for advanced users who downloaded and inspected the installer first. Never place a password in shell history or in the one-line command.
 
 ## Market rules to explain
 
+- Token Market sells standard HTTP Responses text calls by model and source where enabled. Buyers can use the paid web trial or a dedicated tm_live_… key at token.<router-domain>. Each order needs at least $0.10 available. Request bodies reach third-party sellers. Do not send credentials or private data.
+- For metered sales, check upstream resale rights. The seller can authorize token@<router-domain> on a private Share or list through the Router. Review hours, expiry and limits before authorizing. Local authorization defaults to all day on first use. Matching sources may be admitted later. Custom Responses sources require individual review by the Router owner.
+
 - Share Market rents seats on shares. Seats have owner-defined monthly rent, concurrency and token or USD-equivalent usage limits. Trials can include both time and budget.
 - Client Market leases an online Client capability/workspace, not a VPS, root shell or whole physical machine. The seller keeps OS/root control of the host even while locked out of the leased Client capability.
-- Buyers prepay from Router balance. Only confirmed service becomes earnings; earnings settle after a 7-day hold minus the region service fee.
+- Buyers pay from the same regional wallet for metered usage and rentals. Unrestricted net earnings settle after a 7-day hold.
 
 ## Links
 
@@ -53,3 +55,5 @@ curl -fsS https://<region-host>/install-client.sh | bash -s -- https://<region-h
 - Model Hub: https://tokenswitch.org/en/model-hub/
 - Trust center: https://tokenswitch.org/en/security/
 - Market rules: https://tokenswitch.org/pricing.md
+- Metered API: https://docs.tokenswitch.org/token-market/api/
+- Selling and schedules: https://docs.tokenswitch.org/token-market/selling/

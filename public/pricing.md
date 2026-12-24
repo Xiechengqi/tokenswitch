@@ -10,6 +10,21 @@ TokenSwitch is not a SaaS subscription. The client and router software are free 
 | tokenswitch-router | Free, open source |
 | Official site and public network data | Free |
 
+## Token Market
+
+Where enabled, open `/token-market/` on the regional Router. Compare offers for the same model by source. A web trial uses the selected offer and charges the wallet. API calls use a dedicated `tm_live_…` key on `token.<router-domain>` for standard-tier HTTP Responses text requests.
+
+| Item | Current rule |
+|---|---|
+| Price | The Router sets a multiple of official rates per source and model. A multiplier of 0.1 charges 10% of those rates. Displayed discounted rates already include it. |
+| Usage | Separate ordinary input, cache reads, cache writes and output. The context tier depends on total input including cache. The 100M-token comparison is an estimate. |
+| Funds | Each order needs $0.10 available and temporarily reserves it. Final charges may be lower or higher. Collection stops at the available funds, with no negative wallet balance. |
+| API controls | Limit sources, models, price multiplier, expiry and spending. All includes future models and reviewed sources. A more expensive allowed source may be used when cheaper capacity is unavailable. In-flight requests can overshoot a key budget. |
+| Stopping | An accepted explicit stop after usable output can cost up to $0.10 under current terms. Disconnects are evaluated separately. Check the original order before retrying. |
+| Earnings | Seller proceeds are based on what the buyer paid, less the site fee. A refund reverses the purchase. Unrestricted proceeds mature after 7 days. |
+
+[Usage, disputes and settlement](https://docs.tokenswitch.org/token-market/billing/) · [API guide](https://docs.tokenswitch.org/token-market/api/)
+
 ## Share Market
 
 | Item | Current rule |
@@ -39,7 +54,7 @@ Rent is monthly access pricing, not postpaid per-token resale. Only service conf
 
 | Rule | Detail |
 |---|---|
-| Prepayment | Buyers prepay from Router balance |
+| Funding | The same regional wallet covers metered calls and prepaid rentals. Balances are separate across Routers. |
 | Settlement | Confirmed earnings are credited automatically after a 7-day hold, minus the region service fee |
 | Region service fee | Set per region; 10% is the common default |
 | Recharge | Through channels enabled by the region, such as DujiaoPay or Binance Pay; regional asset, fee and maintenance rules apply |
@@ -48,4 +63,4 @@ Rent is monthly access pricing, not postpaid per-token resale. Only service conf
 | Vouchers | Balance can be issued as voucher cards and traded on the voucher market |
 | External withdrawal | Not supported. Balance is closed-loop |
 
-Last reviewed: 2026-12-14. Canonical pages: https://tokenswitch.org/en/markets/ and https://tokenswitch.org/en/earn/
+Last reviewed: 2026-12-24. Canonical pages: https://tokenswitch.org/en/markets/ and https://tokenswitch.org/en/earn/

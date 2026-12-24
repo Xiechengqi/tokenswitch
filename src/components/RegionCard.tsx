@@ -6,6 +6,8 @@ import type { Locale, Region } from "@/lib/types";
 import { getDict } from "@/lib/i18n";
 import {
   clientMarketUrl,
+  hasTokenMarket,
+  tokenMarketUrl,
   regionLabel,
   routerDashboardUrl,
   shareMarketUrl,
@@ -57,6 +59,7 @@ export function RegionCard({
 
   const links = [
     { label: t.network.dashboard, href: routerDashboardUrl(region) },
+    ...(hasTokenMarket(region) ? [{ label: t.marketsPage.tokenTitle, href: tokenMarketUrl(region) }] : []),
     { label: t.network.clientMarket, href: clientMarketUrl(region) },
     { label: t.network.shareMarket, href: shareMarketUrl(region) },
   ];

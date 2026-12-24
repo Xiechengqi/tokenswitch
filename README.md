@@ -47,7 +47,9 @@ Map `clients[]` are country-centroid aggregates from the router; `clientCount` i
 
 Requires CORS on the router public routes (`public_cors_layer()` in `tokenswitch-router`).
 `/v1/share-market/listings` sits outside that layer, so listing counts are baked at build time
-only and are not refreshed in the browser.
+only and are not refreshed in the browser. They count Share listings only.
+
+The Markets page links to `/token-market/` for currently listed official origins that returned a JSON catalog at `GET /v1/token-market/models` during the build. The snapshot records only the matching origins in `regions.json`. A successful catalog check does not imply open orders, current capacity or a particular price. [Buyer guide](https://docs.tokenswitch.org/token-market/quickstart/) · [Seller guide](https://docs.tokenswitch.org/token-market/selling/) · [Owner guide](https://docs.tokenswitch.org/token-market/admission/)
 
 A region running an older router build simply 404s on `/v1/public/usage/global`; it is reported
 as *not reporting* — never as zero — and the usage panel labels the aggregate as partial.
@@ -93,7 +95,7 @@ public/CNAME        # tokenswitch.org
 |-----------|------------|
 | Client (`tokenswitch-client`) | [xiechengqi/tokenswitch-client](https://github.com/xiechengqi/tokenswitch-client) |
 | Router | [xiechengqi/tokenswitch-router](https://github.com/xiechengqi/tokenswitch-router) |
-| Share Market / Client Market / voucher market | modules inside `tokenswitch-router` (`src/share_market.rs`, `src/online_client_market.rs`, `src/market_vouchers.rs`) — no repo of their own |
+| Token Market / Share Market / Client Market / voucher market | modules inside `tokenswitch-router` (`src/token_market/`, `src/share_market.rs`, `src/online_client_market.rs`, `src/market_vouchers.rs`) — no repo of their own |
 | Docs | [tokenswitch-docsify](https://github.com/Xiechengqi/tokenswitch-docsify) → docs.tokenswitch.org |
 
 ## License

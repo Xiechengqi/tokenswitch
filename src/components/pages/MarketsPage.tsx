@@ -1,19 +1,18 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import type { Locale, Region } from "@/lib/types";
 import { getDict } from "@/lib/i18n";
-import { clientMarketUrl, regionLabel, shareMarketUrl } from "@/lib/regions";
+import { DOCS_URL } from "@/lib/constants";
+import { clientMarketUrl, hasTokenMarket, regionLabel, shareMarketUrl, tokenMarketUrl } from "@/lib/regions";
 import { useNetworkStats } from "@/hooks/useNetworkStats";
 import { useRegions } from "@/hooks/useRegions";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Explainer } from "@/components/Explainer";
 
-/* Both markets are modules inside tokenswitch-router, served from the router's
- * own host — so every region is reachable and there is no "coming soon" gate
- * to keep. The per-region counts come from the same public endpoints the
- * network page uses; a region that does not answer simply shows no count. */
+// The public listing count covers Share listings only.
 export function MarketsPage({ locale }: { locale: Locale }) {
   const t = getDict(locale);
   const regions = useRegions();
@@ -48,7 +47,34 @@ export function MarketsPage({ locale }: { locale: Locale }) {
           </div>
         )}
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          <MarketCard
+            tone="border-quaternary/40 bg-quaternary/5"
+            title={t.marketsPage.tokenTitle}
+            desc={t.marketsPage.tokenDesc}
+            pickRegion={t.marketsPage.pickRegion}
+            regions={regions.filter(hasTokenMarket)}
+            locale={locale}
+            href={tokenMarketUrl}
+          >
+            <p className="mt-6 text-sm font-semibold">{t.marketsPage.guideLanguage}</p>
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+              {[
+                ["quickstart", t.marketsPage.tokenGuide],
+                ["api", t.marketsPage.tokenApi],
+                ["billing", t.marketsPage.tokenBilling],
+              ].map(([path, label]) => (
+                <a
+                  key={path}
+                  className="font-medium text-accent-strong underline underline-offset-4"
+                  href={`${DOCS_URL}/token-market/${path}/`}
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+          </MarketCard>
+
           <MarketCard
             tone="border-accent/40 bg-accent/5"
             title={t.marketsPage.shareTitle}
@@ -70,9 +96,15 @@ export function MarketsPage({ locale }: { locale: Locale }) {
             regions={regions}
             locale={locale}
             href={clientMarketUrl}
-            count={() => null}
           />
         </div>
+
+        <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+          {t.marketsPage.availability}{" "}
+          <a href={`${DOCS_URL}/token-market/admission/`} className="text-accent-strong underline underline-offset-4">
+            {t.marketsPage.admissionGuide}
+          </a>
+        </p>
 
         <Explainer
           title={t.marketsPage.explainer.title}
@@ -92,6 +124,7 @@ function MarketCard({
   locale,
   href,
   count,
+  children,
 }: {
   tone: string;
   title: string;
@@ -100,16 +133,18 @@ function MarketCard({
   regions: Region[];
   locale: Locale;
   href: (region: Region) => string;
-  count: (region: string) => number | null;
+  count?: (region: string) => number | null;
+  children?: ReactNode;
 }) {
   return (
-    <Card className={tone}>
+    <Card className={`flex flex-col ${tone}`}>
       <h2 className="font-heading text-2xl font-medium">{title}</h2>
-      <p className="mt-3 text-sm text-muted-foreground">{desc}</p>
-      <p className="mt-6 text-sm font-semibold">{pickRegion}</p>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <p className="mt-3 grow text-sm leading-relaxed text-muted-foreground">{desc}</p>
+      {children}
+      {regions.length > 0 && <p className="mt-6 text-sm font-semibold">{pickRegion}</p>}
+      <div className="mt-3 flex flex-wrap gap-2 empty:hidden">
         {regions.map((region) => {
-          const n = count(region.name);
+          const n = count?.(region.name);
           return (
             <Button key={region.name} href={href(region)} external variant="secondary">
               {regionLabel(region.name, locale)}

@@ -6,6 +6,7 @@ export interface BakedRegions {
   bakedAt: string;
   source?: string;
   regions: Region[];
+  tokenMarketOrigins?: string[];
 }
 
 export function getBakedRegions(): BakedRegions {
@@ -23,6 +24,15 @@ export function regionLabel(name: string, locale: Locale): string {
   const hit = labels[name.toLowerCase()];
   if (hit) return hit[locale];
   return name;
+}
+
+/** Only use this capability snapshot for a region still in the live directory. */
+export function hasTokenMarket(region: Region): boolean {
+  return !!officialName(region.url) && !!getBakedRegions().tokenMarketOrigins?.includes(region.url);
+}
+
+export function tokenMarketUrl(region: Region): string {
+  return `${region.url.replace(/\/$/, "")}/token-market/`;
 }
 
 /** Client Market — where a seller leases out an online Client and a renter

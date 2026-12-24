@@ -29,7 +29,7 @@ const dict = {
       moreLabel: "How it works, in detail",
       map: "Every region on the map is a single tokenswitch-router process. It holds the reverse SSH tunnels that provider clients dial out to, verifies request signatures and injects the identity context the client trusts. Upstream provider credentials stay on the machine running tokenswitch-client, so a compromised region cannot replay a subscription. The 24h figures are pure aggregates from each listed region's public usage endpoint — including community-maintained routers — with no email, share or amount exposed.",
       install: "Setup needs only a region and the owner email of your router account. The email binds the node for share access and market earnings. New installations open through the router console by default, so no local Web UI password is embedded in the command. Once running, add provider accounts, create or bind a share, and call it through the router share URL or the region's unified model endpoint.",
-      how: "Buyers prepay from router balance, and only confirmed delivery becomes earnings. After a 7-day hold, earnings minus the region fee enter platform balance — spendable, transferable by email, or issuable as vouchers; external withdrawal is not supported.",
+      how: "Token Market charges per request. Share Market rents seats and Client Market leases workspaces. Each region keeps its own USD balance.",
     },
     atlas: {
       heroEyebrow: "Idle AI token network",
@@ -96,9 +96,9 @@ const dict = {
         `${reporting} of ${total} regions reporting — the total below is a floor. Not reporting:`,
     },
     ecosystem: {
-      title: "Two programs, two markets",
+      title: "Two programs, three ways to share",
       subtitle:
-        "Client holds credentials and tunnels. Router meters traffic and hosts both markets.",
+        "Client holds upstream credentials. Router manages metered calls, rentals and payments.",
       programsLabel: "Core programs",
       marketsLabel: "Built into every router",
       client: {
@@ -125,11 +125,11 @@ const dict = {
     howItWorks: {
       title: "How the network works",
       subtitle:
-        "Requests enter through a router; the keys stay on the provider node that answers them.",
+        "Router handles requests and billing. Upstream credentials stay on the seller’s Client.",
       steps: [
         {
           bold: "Share.",
-          text: "Open unused token capacity from your client.",
+          text: "Sell spare capacity by the token or rent out seats.",
         },
         {
           bold: "Route.",
@@ -159,8 +159,8 @@ const dict = {
     earn: {
       title: "How provider earnings are settled",
       subtitle:
-        "Buyers prepay from router balance. Only confirmed delivery becomes earnings.",
-      flow: ["Buyer prepays", "Confirmed delivery", "7-day hold", "Credited to balance"],
+        "Buyers pay from their regional balance. The seller earns a share of settled payments.",
+      flow: ["Wallet payment", "Confirmed delivery", "7-day hold", "Credited to balance"],
       breakdown:
         "After the 7-day hold, earnings minus the region fee enter your balance. Spend it, send it by email, or issue vouchers; external withdrawal is not supported.",
       cta: "Start sharing",
@@ -237,39 +237,45 @@ const dict = {
       paths: [
         { title: "Personal use", desc: "Create a private share and call it through its router share URL or the region's unified model endpoint." },
         { title: "Share with friends", desc: "Free or private shares via email whitelist; inference still enters through the router." },
-        { title: "Monetize", desc: "List idle token capacity on Share Market, or lease your online Client capability on Client Market.", href: "earn" },
+        { title: "Monetize", desc: "Sell by usage on Token Market, offer Share seats or lease an online Client.", href: "earn" },
       ],
     },
     earnPage: {
       title: "Turn idle AI tokens into income",
       h1: "Turn idle AI tokens into income with TokenSwitch",
-      subtitle: "Two things you can rent out: AI token capacity you are not using, or a Client you keep online.",
-      compareTitle: "Choose your model",
+      subtitle: "Sell spare capacity during the hours you choose, offer monthly seats, or lease an online Client workspace.",
+      compareTitle: "Compare selling options",
+      sellingGuide: "How to list a Share and set selling hours (Chinese)",
       shareMarket: "Share Market",
       clientMarket: "Client Market",
       rows: {
         sell: {
-          label: "What you rent out",
+          label: "What you offer",
+          token: "Text model calls through an eligible Share",
           share: "Access to token capacity allocated from your share",
           client: "Your online Client, with its exit IP and region",
         },
         billing: {
           label: "Billing",
+          token: "Per request at the Router’s rate for that model and source",
           share: "Monthly seat price, prepaid from the buyer's balance",
           client: "Free, or a monthly price prepaid from the buyer's balance",
         },
         payout: {
           label: "Payout",
+          token: "Net receipts after 7 days, subject to any holds",
           share: "Delivered service credits your balance after 7 days",
           client: "Same: credited to your balance after 7 days",
         },
         fee: {
           label: "Platform fee",
+          token: "Local fee on the amount collected",
           share: "The region's service fee (10% by default)",
           client: "The region's service fee (10% by default)",
         },
         fit: {
           label: "Best for",
+          token: "Off-hours or capacity about to reset",
           share: "You have supported provider token capacity to spare",
           client: "You keep a Client online with a good exit IP",
         },
@@ -278,44 +284,52 @@ const dict = {
         title: "Get started in four steps",
         items: [
           "Install the client (tokenswitch-client) on a Linux host.",
-          "Complete setup and bind your owner email on the router.",
-          "Create a share and list idle token capacity on Share Market, or list your Client on Client Market.",
-          "Track delivered service and earnings in Provider settings on the router.",
+          "Open the Client URL, sign in with the owner email and confirm your provider permits resale.",
+          "For metered sales, create a private Share. In Token Market, choose Sell and set hours, limits and expiry. For rentals, list a seat or an online Client in its own market.",
+          "Track sales under Token Market → My usage → Earnings. Check rental income in Provider settings.",
         ],
       },
     },
     marketsPage: {
       title: "Markets",
       h1: "TokenSwitch markets",
-      subtitle: "Two rental markets, both hosted by the router in every region and paid from one platform balance.",
+      subtitle: "Pay per request, rent a Share seat or lease a Client workspace. Catalogs and USD balances are separate across regions.",
+      tokenTitle: "Token Market",
+      tokenDesc: "Choose a model and source. A web trial is a paid request. For HTTP Responses text calls, create a dedicated key and set a price cap.",
+      tokenGuide: "Getting started",
+      tokenApi: "API keys",
+      tokenBilling: "Billing and disputes",
+      guideLanguage: "Guides in Chinese",
+      availability: "Token Market links appear for regions where we could verify the catalog. Check current prices and availability on the Router.",
+      admissionGuide: "Router owner guide (Chinese)",
       explainer: {
-        title: "How the markets differ",
+        title: "Before you pay",
         items: [
           {
-            title: "Share Market rents capacity",
-            desc: "A share packages unused AI token capacity into up to 20 seats. Each seat carries its own monthly price, usage cap and concurrency limit. Most paid seats start with a free trial (12 hours by default), so a buyer can check the capacity before paying for it.",
+            title: "How much does a request cost?",
+            desc: "Have at least $0.10 available. The Router reserves that amount and settles against actual input, output and cache usage. The final cost can be higher or lower.",
           },
           {
-            title: "Client Market rents a running Client",
-            desc: "A listing is a seller's online Client capability, shown with measured exit IP, region and uptime. The renter gets an isolated workspace and adds their own provider accounts; the seller cannot use that Client capability during the lease, but still controls the host OS and root account.",
+            title: "Who handles your data?",
+            desc: "Token Market sends content to a seller’s Client. Verified means this Router’s owner reviewed the source. The model vendor has not certified it. Keep secrets and personal data out of prompts.",
           },
           {
-            title: "One balance, and a voucher market",
-            desc: "Both markets charge a USD balance kept on the router. Top it up through the payment channels the region enables, such as DujiaoPay or Binance Pay, or buy voucher cards from other users on the voucher market. Balance can be spent, sent by email or issued as vouchers, but never withdrawn.",
+            title: "One wallet per region",
+            desc: "Pay for metered calls and rentals from the same balance. Use local top-up options or redeem a voucher. You can spend, transfer by email or issue vouchers within the region. External withdrawal is unavailable.",
           },
         ],
       },
       shareTitle: "Share Market",
       shareDesc:
-        "Rent supported provider token capacity shared by someone else. Each seat has its own monthly price, token or USD-equivalent usage limit, concurrency limit and optional trial time/budget.",
+        "Rent a seat on a specific Share. Compare monthly rent, usage allowance, concurrency and optional trial terms.",
       clientTitle: "Client Market",
       clientDesc:
-        "Lease a seller's online Client capability and its exit IP by the month, or list your own. Each renter gets an isolated workspace — not root access or the physical host.",
+        "Lease a running Client and its exit IP. Bring your own accounts to an isolated workspace. The seller retains control of the host OS.",
       pickRegion: "Pick a region",
       open: "Open",
       stats: {
         onlineShares: "Online shares",
-        listings: "Active listings",
+        listings: "Share Market listings",
       },
     },
     modelHubPage: {
@@ -336,10 +350,10 @@ const dict = {
       intro: "The exact security boundary: what stays on a provider node, what a router can see, and what isolation a Client Market workspace does — and does not — provide.",
       sections: [
         { h: "Provider credential boundary", body: "Upstream provider credentials are added to tokenswitch-client and stay on the machine that runs it. Routers synchronize share metadata, subdomains, authorization lists and metering facts, not upstream API keys." },
-        { h: "Consumer boundary", body: "Consumers call router share URLs or the unified model endpoint with their own router user API token. That token is a high-value credential and must be protected like a password. Prepaid market service that cannot be confirmed does not become seller earnings." },
+        { h: "Consumer boundary", body: "Use a Router user token for Share or Model Hub. Token Market has a separate key that can spend your balance. Restrict its sources, models, price and budget. Sellers process request content and may retain it." },
         { h: "Client Market is not root hosting", body: "Client Market leases an online Client capability and an isolated workspace, not a VPS, root shell or physical machine. During a lease the seller is locked out of that Client capability, but the seller still controls the host operating system and root account. Do not treat workspace isolation as a hardware or root-level trust boundary." },
         { h: "Abuse prevention and moderation", body: "Routers may enforce request-moderation rules before forwarding clearly violating requests. Public market signals show aggregate violation counts, not request bodies. Evidence handling and retention are limited by router policy; see the privacy page for the data boundary." },
-        { h: "Platform balance boundary", body: "Market balance is closed-loop USD accounting inside each regional router. It can be spent in both markets, transferred by email or issued as vouchers; external withdrawal is not supported." },
+        { h: "Platform balance boundary", body: "Each Router keeps a separate USD balance. Spend it on metered calls or rentals, send it by email or issue vouchers. External withdrawal is unavailable." },
       ],
       homeSummaries: {
         provider: "Keys stay on the provider node.",
@@ -375,15 +389,15 @@ const dict = {
     aboutPage: {
       title: "About",
       h1: "About TokenSwitch",
-      intro: "TokenSwitch is an open network for sharing idle AI token capacity — two open-source programs, two markets, no central control plane.",
+      intro: "TokenSwitch is an open network for sharing idle AI capacity. Each region runs its own Router.",
       sections: [
         {
           h: "Why it exists",
-          body: "Claude, Codex and Gemini subscriptions are sized for peak use, and most owners do not saturate them. Meanwhile other developers hit their own caps. TokenSwitch connects the two sides directly: providers open spare quota from machines they control, consumers rent it by the seat, and regional routers verify, route and meter every request without ever holding upstream credentials.",
+          body: "One developer may have capacity left at night while another needs a model for a single task. Token Market lets them trade by usage. Developers who want a regular seat can rent a Share instead.",
         },
         {
           h: "What the project is",
-          body: "Two programs form the network. tokenswitch-client is a single Rust binary for Linux (amd64/arm64) with an embedded Web UI; it holds provider credentials locally, dials reverse SSH tunnels out to a regional router and serves provider-backed shares through those tunnels. tokenswitch-router terminates public subdomains, verifies request signatures, meters traffic, and hosts both markets plus the shared platform balance. Both are free and open source.",
+          body: "Two open-source programs run the network. On Linux, tokenswitch-client holds provider credentials and connects via reverse SSH tunnels. The regional tokenswitch-router verifies and meters requests, runs Token Market, Share Market and Client Market, and keeps the wallet ledger.",
         },
         {
           h: "How the network is organized",
@@ -429,7 +443,7 @@ const dict = {
         },
         {
           h: "What stays on your own node",
-          body: "Your upstream provider credentials are stored by tokenswitch-client on your own machine and never leave it. New installations normally sign in through the router console; an optional local password only protects the local management interface when explicitly configured. Routers store share metadata — subdomains and authorization lists — not upstream keys.",
+          body: "The Client holds upstream credentials locally. Open the Client URL and sign in to its Router. The installer accepts no password. The Router stores Share metadata and access rules.",
         },
         {
           h: "What routers can see",
@@ -437,7 +451,7 @@ const dict = {
         },
         {
           h: "Market and balance data",
-          body: "Market orders, seat rentals, leases and balance movements are recorded by the regional router that hosts them, because that router is the ledger. Balance is closed-loop and cannot be withdrawn externally; transfer by email requires the recipient's router account email.",
+          body: "Your regional Router records metered orders, rentals and wallet movements. Token Market sends the request body to the seller’s Client, which may retain it. Keep passwords, personal data and confidential code out of requests.",
         },
         {
           h: "Questions",
@@ -448,19 +462,31 @@ const dict = {
     faqPage: {
       title: "FAQ",
       h1: "TokenSwitch FAQ",
-      description: "Answers on sharing idle AI token capacity: how routed shares differ from resale API keys and top-up services, free shares, provider coverage, settlement, and the closed-loop balance.",
+      description: "How to choose a market, limit API spending, sell by usage and check source reviews and settlement.",
       items: [
         {
           q: "What is TokenSwitch?",
-          a: "TokenSwitch is an open network for sharing idle AI token capacity. It consists of two programs — tokenswitch-client, a Linux runtime providers run on their own machines, and tokenswitch-router, which regions run to verify, route and meter traffic — plus two markets: Share Market, where subscription quota is rented by the seat, and Client Market, where online Client workspaces and capabilities are leased monthly.",
+          a: "TokenSwitch connects buyers and sellers of spare AI capacity. Use Token Market for metered model calls, Share Market for seats and Client Market for online workspaces.",
+        },
+        {
+          q: "How do I control Token Market spending?",
+          a: "A web trial charges your wallet for the selected offer. For API calls, limit the key to selected sources and models and set a maximum multiplier and budget. All includes future sources, including Verified ones. If a cheaper source is unavailable, the Router may use a higher price within your limit.",
+        },
+        {
+          q: "What does Verified mean?",
+          a: "The local Router owner reviewed that Share for specific models. Open the badge to see the scope. This local review carries no certification from the model vendor.",
+        },
+        {
+          q: "Can I sell only at night?",
+          a: "Yes. Check that resale is permitted. Authorize the market address on a private Share or use Sell in Token Market. Set hours and limits before confirming. Standard sources can join when the Router accepts that model and source. Custom Responses sources require individual review.",
         },
         {
           q: "How is this different from buying a resale API key?",
-          a: "No API keys are resold here. A resale service hands you a key to infrastructure you cannot see; TokenSwitch routes standard protocol requests to a provider's own subscription, and the provider's credentials never leave their machine. You call Claude Code, Codex CLI or Gemini CLI against a router share URL, usage is metered per confirmed healthy service time, and unhealthy time is not billed.",
+          a: "Upstream credentials stay on the seller’s machine. The Router issues a user token for Share access. For paid Responses calls, Token Market issues a separate tm_live_… key that can spend your wallet balance.",
         },
         {
           q: "How is this different from account top-up or sharing services?",
-          a: "Top-up services operate your account or sell you someone else's login. TokenSwitch never touches your upstream account: buyers rent a seat on a share with its own monthly rent, quota cap and concurrency cap, and providers keep their credentials on their own node. Payment is prepaid from a closed-loop router balance that cannot be withdrawn externally.",
+          a: "Buy access to a model or a seat with your own Router account. The seller keeps the upstream login and your payment stays on the regional ledger.",
         },
         {
           q: "How is this different from official Claude / Codex APIs?",
@@ -468,7 +494,7 @@ const dict = {
         },
         {
           q: "Which providers are supported?",
-          a: "Claude, Codex and Gemini are the three first-class app surfaces. Within those surfaces, tokenswitch-client also ships additional provider presets such as OpenRouter, Kimi, DeepSeek, NVIDIA, Ollama and others; exact support depends on the protocol and credential type. Check the client coverage documentation before promising a specific provider.",
+          a: "Client supports Claude, Codex and Gemini protocols and additional provider presets. Token Market supports standard-tier HTTP Responses text calls. Check the local catalog for eligible models and sources.",
         },
         {
           q: "Can I get banned for sharing?",
@@ -476,7 +502,7 @@ const dict = {
         },
         {
           q: "What is a free share?",
-          a: "A share with freeAccess enabled: anyone signed in to the router can use it. A share is either freeAccess or listed on Share Market — never both.",
+          a: "A Share with freeAccess accepts eligible signed-in Router users. It cannot sell seats or accept Token Market orders while public.",
         },
         {
           q: "How does the money actually reach me?",
@@ -576,7 +602,7 @@ const dict = {
       moreLabel: "展开实现细节",
       map: "地图上的每个区域运行一个独立的 tokenswitch-router 进程。它持有 Provider Client 主动拨出的反向 SSH 隧道，验证请求签名并注入 Client 信任的身份上下文。上游 Provider 凭证留在运行 tokenswitch-client 的机器上，即使区域被攻破也无法重放订阅。24 小时数据来自所有已列出区域（包括社区维护 Router）公开用量接口的纯聚合，不暴露邮箱、Share 或金额。",
       install: "安装只需要选择区域并填写 Router 账户的 Owner 邮箱。邮箱把节点绑定到 Share 接入和市场收益。新安装默认从 Router 控制台打开，因此安装命令不会嵌入本地 Web UI 密码。运行后添加 Provider 账号、创建或绑定 Share，并通过 Router Share URL 或该区域统一模型入口调用。",
-      how: "买家从 Router 余额预付，只有确认交付的部分才成为收益。7 天结算期后，扣除区域服务费的收益进入平台余额——可以消费、按邮箱转账或制成卡密；不支持提现到外部。",
+      how: "临时用模型，可以在 Token 市场按量付费。长期用同一份额度可以租拼车位，需要在线工作区可以租 Client。各站的钱包独立。",
     },
     atlas: {
       heroEyebrow: "闲置 AI Token 网络",
@@ -642,9 +668,9 @@ const dict = {
         `${total} 个区域中有 ${reporting} 个上报，下面的总量是下限。未上报：`,
     },
     ecosystem: {
-      title: "两个程序，两个市场",
+      title: "两个程序，三种共享方式",
       subtitle:
-        "Client 持有凭据与隧道；Router 计量流量，并承载两个市场。",
+        "Client 保存上游凭据。Router 管理按量调用、租用与钱包结算。",
       programsLabel: "核心程序",
       marketsLabel: "Router 内建市场",
       client: {
@@ -671,9 +697,9 @@ const dict = {
     howItWorks: {
       title: "网络如何运作",
       subtitle:
-        "请求从 Router 进入，密钥始终留在响应请求的 Provider 节点。",
+        "Router 负责转发和计费。上游账号凭据由卖家的 Client 保存。",
       steps: [
-        { bold: "分享。", text: "从客户端开放闲置 Token 额度。" },
+        { bold: "分享。", text: "开放闲置额度，按量出售或按席位出租。" },
         { bold: "路由。", text: "Router 接入并计量公网流量。" },
         { bold: "变现。", text: "确认交付的用量进入平台余额。" },
       ],
@@ -696,8 +722,8 @@ const dict = {
     earn: {
       title: "Provider 收入结算",
       subtitle:
-        "买家用 Router 余额预付；只有确认交付的服务计入收入。",
-      flow: ["买家预付", "确认交付", "7 天结算期", "计入余额"],
+        "买家使用本站余额付款，卖家按实付金额分账。",
+      flow: ["钱包支付", "确认交付", "7 天结算期", "计入余额"],
       breakdown:
         "7 天结算期后，扣除区域服务费的收入进入平台余额。余额可消费、转账或制成卡密；不支持提现到外部。",
       cta: "开始分享",
@@ -774,39 +800,45 @@ const dict = {
       paths: [
         { title: "自己使用", desc: "创建私有 Share，并通过 Router Share URL 或该区域统一模型入口调用。" },
         { title: "分享给朋友", desc: "通过邮箱白名单创建免费或私有 Share；请求仍经 Router 进入。" },
-        { title: "变现", desc: "在 Share Market 上架闲置 Token 能力，或在 Client Market 出租在线 Client 能力。", href: "earn" },
+        { title: "变现", desc: "在 Token 市场按量出售，或出租 Share 拼车位和在线 Client。", href: "earn" },
       ],
     },
     earnPage: {
       title: "把闲置 AI Token 变成收入",
       h1: "用 TokenSwitch 把闲置 AI Token 变成收入",
-      subtitle: "两样东西可以租出去：用不完的 AI Token 额度，或一台保持在线的 Client。",
+      subtitle: "晚上有闲置额度，可以限定时段按量出售。能持续提供服务，可以出租拼车位或在线 Client 工作区。",
       compareTitle: "选择变现模式",
+      sellingGuide: "查看挂售、授权与接单时段指南",
       shareMarket: "Share Market",
       clientMarket: "Client Market",
       rows: {
         sell: {
-          label: "租什么",
+          label: "提供内容",
+          token: "通过符合条件的 Share 提供文本模型调用",
           share: "从你的 Share 中分配出的 Token 使用席位",
           client: "你在线的 Client，连同出口 IP 和地区",
         },
         billing: {
           label: "计费",
+          token: "按模型和来源定价，每笔按实际用量结算",
           share: "席位月租，买家用余额预付",
           client: "免费，或按月租金由买家用余额预付",
         },
         payout: {
           label: "收款",
+          token: "按实收分账，满 7 天且无冻结等限制时到账",
           share: "已交付服务满 7 天后计入你的余额",
           client: "同样满 7 天后计入你的余额",
         },
         fee: {
           label: "平台服务费",
+          token: "按本站费率从实收中扣除",
           share: "本区域设定的服务费（默认 10%）",
           client: "本区域设定的服务费（默认 10%）",
         },
         fit: {
           label: "适合",
+          token: "仅夜间空闲，或本周期额度快重置",
           share: "手上有支持的 Provider Token 额度用不满",
           client: "有台 Client 常年在线，出口 IP 不错",
         },
@@ -815,44 +847,52 @@ const dict = {
         title: "四步上手",
         items: [
           "在 Linux 主机上安装客户端（tokenswitch-client）。",
-          "完成 setup，并在 Router 绑定 Owner 邮箱。",
-          "创建 Share 并在 Share Market 挂出闲置 Token 额度，或把 Client 挂到 Client Market。",
-          "在 Router 的 Provider 设置里查看已交付服务和收入。",
+          "打开 Client URL，用所有者邮箱登录。出售额度前确认上游允许转售。",
+          "按量出售时先建私有 Share，再到「Token 市场 → 挂售」设置时段、限额和期限。出租拼车位或 Client 请到相应市场挂牌。",
+          "从「Token 市场 → 我的用量 → 挂售收益」查按量订单。租用收入见 Provider 设置。",
         ],
       },
     },
     marketsPage: {
       title: "市场",
       h1: "TokenSwitch 市场",
-      subtitle: "两个租用市场，都由各区域的 Router 自己承载，共用一份平台余额。",
+      subtitle: "偶尔调用模型可按量付费，长期使用可租拼车位，需要自己的工作区可租在线 Client。各站的供给和美元钱包相互独立。",
+      tokenTitle: "Token Market",
+      tokenDesc: "按模型和来源选报价，网页体验也按量收费。接入程序时，创建专用 Key，设置来源和限价，调用 Responses 文本接口。",
+      tokenGuide: "按量使用",
+      tokenApi: "API 接入",
+      tokenBilling: "计费与争议",
+      guideLanguage: "使用指南",
+      availability: "只为已确认有模型目录的区域显示 Token 市场入口。能否接单和实际价格以各站为准。",
+      admissionGuide: "站点供给准入与官验指南",
       explainer: {
-        title: "市场之间的区别",
+        title: "付费前先看",
         items: [
           {
-            title: "Share Market 租的是额度",
-            desc: "一个 Share 可以把闲置 AI Token 额度拆成最多 20 个使用席位。每个席位有各自的月租、用量上限和并发上限；多数付费席位先送免费试用（默认 12 小时），买家可以先验证再付钱。",
+            title: "一次请求多少钱",
+            desc: "按量下单需要至少 $0.10 可用余额。Router 先暂占这笔钱，再按输入、输出和缓存用量结算。最终费用可能更高或更低。",
           },
           {
-            title: "Client Market 租的是在线 Client",
-            desc: "挂牌出租的是卖家当前在线的 Client 能力，标出实测出口 IP、地区和在线时长。租客获得独立工作区并添加自己的 Provider 账号；租期内卖家不能使用该 Client 能力，但仍控制宿主 OS 和 root 账户。",
+            title: "谁处理你的请求",
+            desc: "按量请求由卖家的 Client 处理。官验表示本站 Owner 人工核对了来源，模型厂商未对该标志背书。请勿发送密钥或个人隐私。",
           },
           {
-            title: "一份余额，外加卡密市场",
-            desc: "两个市场都从 Router 上的美元余额扣款。可通过本区域开放的支付渠道充值（如 DujiaoPay、Binance Pay），也可以在卡密市场向其他用户买卡密。余额可以消费、按邮箱转账或制成卡密，但不能提现。",
+            title: "本站共用一个钱包",
+            desc: "按量调用和租用共用本站余额。可使用本站开放的渠道充值或兑换卡密。余额可消费、按邮箱转账或发行卡密，不支持外部提现。",
           },
         ],
       },
       shareTitle: "Share Market",
       shareDesc:
-        "租用他人分享的支持 Provider Token 能力。每个席位有各自月租、Token 或美元等值用量上限、并发上限，以及可选试用时长/预算。",
+        "长期使用同一个 Share。按拼车位比较月租、用量额度、并发上限和可选试用条款。",
       clientTitle: "Client Market",
       clientDesc:
-        "按月租用卖家在线 Client 能力及其出口 IP，或上架自己的 Client。每位租客获得独立工作区，而不是 root 或整台宿主机器。",
+        "租用在线 Client 和出口 IP，在独立工作区添加自己的账号。宿主系统仍由卖家控制。",
       pickRegion: "选择区域",
       open: "打开",
       stats: {
         onlineShares: "在线 Share",
-        listings: "活跃挂牌",
+        listings: "拼车挂牌",
       },
     },
     modelHubPage: {
@@ -873,10 +913,10 @@ const dict = {
       intro: "准确说明安全边界：什么留在 Provider 节点、Router 能看到什么，以及 Client Market 工作区隔离能做什么、不能做什么。",
       sections: [
         { h: "Provider 凭证边界", body: "上游 Provider 凭证添加在 tokenswitch-client 中，并留在运行它的机器上。Router 同步的是 Share 元数据、子域、授权列表和计量事实，不是上游 API Key。" },
-        { h: "消费者边界", body: "消费者使用自己的 Router 用户 API Token 调用 Share URL 或统一模型入口。该 Token 是高价值凭证，应像密码一样保护。无法确认的预付市场服务不会成为卖家收益。" },
+        { h: "消费者边界", body: "Share 直连和统一模型入口使用 Router 用户 API Token。Token 市场的专用 Key 能动用钱包，建议限定来源、模型、倍率和额度。卖家会处理请求内容，也可能留存。" },
         { h: "Client Market 不是 root 主机租赁", body: "Client Market 出租的是在线 Client 能力和隔离工作区，不是 VPS、root shell 或整台物理机。租约期间卖家不能使用该 Client 能力，但仍控制宿主操作系统和 root 账户。不要把工作区隔离理解为硬件级或 root 级信任边界。" },
         { h: "反滥用与请求审核", body: "Router 可在转发前按规则拦截明显违规请求。公开市场信号展示聚合违规次数，不展示请求正文。证据处理和保留期限受 Router 策略限制，详见隐私页。" },
-        { h: "平台余额边界", body: "市场余额是各区域 Router 内闭环 USD 账本，可在两个市场消费、按邮箱转账或制成卡密；不支持提现到外部。" },
+        { h: "平台余额边界", body: "各 Router 独立记账。本站美元余额可支付按量订单和租用费用，也可转账或发行卡密，不支持外部提现。" },
       ],
       homeSummaries: {
         provider: "密钥留在 Provider 节点。",
@@ -912,15 +952,15 @@ const dict = {
     aboutPage: {
       title: "关于",
       h1: "关于 TokenSwitch",
-      intro: "TokenSwitch 是一个共享闲置 AI Token 额度的开放网络——两个开源程序、两个市场，没有中心控制面。",
+      intro: "TokenSwitch 是一个共享闲置 AI 额度的开放网络，每个区域运营自己的 Router。",
       sections: [
         {
           h: "为什么存在",
-          body: "Claude、Codex、Gemini 的订阅按峰值设计，大多数持有者用不满；另一边的开发者却常常撞到自己的额度上限。TokenSwitch 把两边直接连起来：Provider 从自己控制的机器上开放闲置额度，消费者按拼车位租用，区域 Router 验证、路由并计量每一个请求——全程不持有上游凭证。",
+          body: "有人夜里有空闲额度，有人只想用一个模型完成手头的任务。Token 市场让双方按实际用量交易。经常用同一个 Share 的用户也可以租拼车位。",
         },
         {
           h: "项目构成",
-          body: "网络由两个程序组成。tokenswitch-client 是 Linux（amd64/arm64）单 Rust 二进制，内嵌 Web UI：凭证保存在本地，并向区域 Router 拨出反向 SSH 隧道，经隧道提供 Provider-backed Share。tokenswitch-router 终止公开子域名、验证请求签名、计量流量，并承载两个市场与共享平台余额。两者都是自由开源软件。",
+          body: "网络由两个开源程序组成。tokenswitch-client 在 Linux 机器上保存上游凭据并建立 SSH 反向隧道。tokenswitch-router 负责验签、计量、钱包结算，内建 Token Market、Share Market 和 Client Market。",
         },
         {
           h: "网络如何组织",
@@ -966,7 +1006,7 @@ const dict = {
         },
         {
           h: "什么留在你自己的节点上",
-          body: "上游 Provider 凭证由 tokenswitch-client 存储在你自己的机器上，永不离开。新安装通常通过 Router 控制台登录；只有显式配置时，可选本地密码才用于保护本地管理界面。Router 只存 Share 元数据——子域名与授权名单——不存上游密钥。",
+          body: "上游凭据保存在 Client 所在机器上。打开 Client URL 后在绑定的 Router 登录，安装脚本不接受密码。Router 保存 Share 元数据和授权规则。",
         },
         {
           h: "Router 能看到什么",
@@ -974,7 +1014,7 @@ const dict = {
         },
         {
           h: "市场与余额数据",
-          body: "市场订单、拼车位租用、主机租赁与余额变动由承载它们的区域 Router 记录——因为 Router 就是账本。余额封闭循环、不支持外部提现；按邮箱转账需要收款方的 Router 账户邮箱。",
+          body: "所在区域的 Router 记录按量订单、租约和钱包变动。Token 市场把请求正文交给第三方卖家的 Client，卖家可能留存内容。请勿提交密码、个人信息或保密代码。",
         },
         {
           h: "问题咨询",
@@ -985,19 +1025,31 @@ const dict = {
     faqPage: {
       title: "常见问题",
       h1: "TokenSwitch 常见问题",
-      description: "关于共享闲置 AI Token 额度的问答：路由 Share 与转售 API Key、代充的区别，Free Share，供应商覆盖范围，结算与封闭余额。",
+      description: "了解按量调用、拼车租用、API Key 限价、卖家挂售、官验与钱包结算。",
       items: [
         {
           q: "TokenSwitch 是什么？",
-          a: "TokenSwitch 是一个共享闲置 AI Token 额度的开放网络，由两个程序组成——Provider 在自己机器上运行的 Linux 运行时 tokenswitch-client，以及各区域用于验签、路由与计量的 tokenswitch-router——外加两个市场：按拼车位出租订阅额度的 Share Market，和按月出租在线 Client 主机的 Client Market。",
+          a: "TokenSwitch 连接有闲置 AI 额度的卖家和需要使用模型的买家。Token Market 按模型用量付费，Share Market 出租拼车位，Client Market 出租在线工作区。",
+        },
+        {
+          q: "怎样控制 Token 市场的花费？",
+          a: "网页体验按所选报价从钱包扣费。调用 API 可限定来源和模型、最高价格倍率与额度。「全部」包含未来新增的模型和官验来源。低价来源不可用时，系统可能在限价内选用更贵的来源。",
+        },
+        {
+          q: "官验是谁验的？",
+          a: "本站 Router Owner 按 Share 和模型人工核验来源。悬停、聚焦或点按标志查看说明。官验仅代表本站判断，模型厂商未对该标志背书。",
+        },
+        {
+          q: "能只在晚上卖额度吗？",
+          a: "可以。先确认上游允许转售，再从「Token 市场 → 挂售」设置接单时段和额度。也可先授权本站市场邮箱。标准组合开放后自动匹配，自定义 Responses 需要逐张核验。",
         },
         {
           q: "和买转售 API Key 有什么区别？",
-          a: "这里不转售任何 API Key。转售服务给你一把通往你看不见的基础设施 key；TokenSwitch 把标准协议请求路由到 Provider 自己的订阅上，Provider 的凭证永不离开他们的机器。你用 Claude Code、Codex CLI 或 Gemini CLI 直连 Router 的 Share URL，用量按确认健康的服务时间计量，不可用的时间不计费。",
+          a: "上游凭据由卖家自己的 Client 保存。直连 Share 使用 Router 用户 API Token。按量调用 Responses 使用本站签发的 tm_live_… 专用 Key，能从你的钱包扣款。",
         },
         {
           q: "和代充、账号共享服务有什么区别？",
-          a: "代充服务操作的是你的账号，或者干脆把别人的登录卖给你。TokenSwitch 从不接触你的上游账号：买家租的是 Share 上一个带独立月租、用量上限和并发上限的拼车位，Provider 的凭证留在自己的节点上。付款从封闭循环的 Router 余额预付，余额不支持外部提现。",
+          a: "用自己的 Router 账号购买模型调用或拼车位，卖家保管上游登录信息，费用通过本站钱包结算。",
         },
         {
           q: "和直接用官方 API 有什么区别？",
@@ -1005,7 +1057,7 @@ const dict = {
         },
         {
           q: "支持哪些 Provider？",
-          a: "Claude、Codex、Gemini 是三个一类 App Surface。在这些 Surface 内，tokenswitch-client 还提供 OpenRouter、Kimi、DeepSeek、NVIDIA、Ollama 等更多 Provider 预设；具体支持取决于协议和凭据类型。承诺某个 Provider 前请查看 Client 覆盖文档。",
+          a: "Client 支持 Claude、Codex 和 Gemini 协议及多种供应商预设。Token 市场目前提供标准档 HTTP Responses 文本调用，模型和来源以本站模型广场为准。",
         },
         {
           q: "分享会被封号吗？",
@@ -1013,7 +1065,7 @@ const dict = {
         },
         {
           q: "什么是 Free Share？",
-          a: "开启了 freeAccess 的 Share，任何登录 Router 的用户都能用。一个 Share 要么 freeAccess，要么挂到 Share Market，二者互斥。",
+          a: "开启 freeAccess 后，符合访问条件的本站登录用户可免费调用。这张 Share 不能同时挂售拼车位或接 Token 市场新单。",
         },
         {
           q: "钱到底怎么到我手上？",
@@ -1113,7 +1165,7 @@ const dict = {
       moreLabel: "仕組みの詳細を読む",
       map: "地図上の各リージョンは単一の tokenswitch-router プロセスです。Provider Client が張る reverse SSH tunnel を保持し、署名を検証して Client が信頼する identity context を注入します。上游 Provider の認証情報は tokenswitch-client を実行するマシンに残るため、リージョンが侵害されてもサブスクリプションを再生できません。24 時間の数値は、コミュニティ運営 Router を含む一覧表示された各リージョンの公開 usage endpoint の純粋な集計で、メール、Share、金額は公開されません。",
       install: "セットアップに必要なのはリージョンと Router アカウントのオーナーメールだけです。メールは Share アクセスと市場収益のためノードを紐付けます。新規インストールは既定で Router コンソールから開くため、ローカル Web UI パスワードはコマンドに埋め込みません。起動後は Provider アカウントを追加し、Share を作成または紐付け、Router Share URL またはリージョンの統合モデルエンドポイントで呼び出します。",
-      how: "購入者は Router 残高から前払いし、確認済みのデリバリ分だけが収益になります。7 日間のホールド後、リージョン手数料を差し引いた収益がプラットフォーム残高に入ります——消費、メールでの送金、バウチャー発行が可能で、外部出金はサポートされません。",
+      how: "モデルを時々使うなら Token Market の従量課金、継続利用なら Share の席、作業環境が必要なら Client を選べます。残高は地域ごとに独立しています。",
     },
     atlas: {
       heroEyebrow: "遊休 AI トークンネットワーク",
@@ -1180,9 +1232,9 @@ const dict = {
         `${total} リージョン中 ${reporting} が応答。以下の合計は下限値です。未応答：`,
     },
     ecosystem: {
-      title: "2 つのプログラム、2 つのマーケット",
+      title: "2 つのプログラムと 3 つの共有方法",
       subtitle:
-        "Client は認証情報とトンネルを保持し、Router はトラフィックを計測して 2 つのマーケットを動かします。",
+        "Client は上流の認証情報を保存し、Router は従量課金、レンタル、決済を管理します。",
       programsLabel: "コアプログラム",
       marketsLabel: "Router 内蔵マーケット",
       client: {
@@ -1209,11 +1261,11 @@ const dict = {
     howItWorks: {
       title: "ネットワークの仕組み",
       subtitle:
-        "リクエストは Router から入り、キーは応答するプロバイダーノードに残ります。",
+        "Router がリクエストを中継して課金します。上流の認証情報は販売者の Client に残ります。",
       steps: [
         {
           bold: "共有。",
-          text: "使っていないトークン容量をクライアントから開放。",
+          text: "余った利用枠を従量制または席単位で提供。",
         },
         {
           bold: "ルート。",
@@ -1243,8 +1295,8 @@ const dict = {
     earn: {
       title: "プロバイダー収益の精算",
       subtitle:
-        "購入者は Router 残高から前払い。確認できた提供分だけが収益になります。",
-      flow: ["購入者が前払い", "提供を確認", "7 日間の精算期間", "残高に入金"],
+        "購入者は地域の残高で支払い、販売者には実際の支払額に応じて収益が入ります。",
+      flow: ["残高で決済", "提供を確認", "7 日間の精算期間", "残高に入金"],
       breakdown:
         "7 日間の保留後、リージョン手数料を差し引いた収益が残高に入ります。残高は支払い、送金、バウチャー化に使えますが、外部への出金はできません。",
       cta: "共有を始める",
@@ -1321,39 +1373,45 @@ const dict = {
       paths: [
         { title: "自分で使う", desc: "プライベート Share を作成し、Router Share URL またはリージョンの統合モデルエンドポイント経由で呼び出します。" },
         { title: "友人と共有", desc: "メールホワイトリストで無料またはプライベート Share を作成します。リクエストは Router 経由です。" },
-        { title: "収益化", desc: "Share Market で余剰 Token 能力を出品するか、Client Market でオンライン Client 能力をリースします。", href: "earn" },
+        { title: "収益化", desc: "Token Market での従量販売、Share の席の貸し出し、オンライン Client のリースから選べます。", href: "earn" },
       ],
     },
     earnPage: {
       title: "遊休 AI トークンを収益に",
       h1: "TokenSwitch で遊休 AI トークンを収益に",
-      subtitle: "貸せるものは 2 つ：使い切れない AI トークン容量か、オンラインに保っている Client。",
-      compareTitle: "モデルを選ぶ",
+      subtitle: "夜間だけ空く利用枠は時間帯を指定して従量販売できます。継続して提供できる場合は月単位の席やオンライン Client も選べます。",
+      compareTitle: "販売方法を比較",
+      sellingGuide: "Share の出品と受付時間の設定ガイド（中国語）",
       shareMarket: "Share Market",
       clientMarket: "Client Market",
       rows: {
         sell: {
-          label: "貸すもの",
+          label: "提供するもの",
+          token: "対象 Share によるテキストモデルの呼び出し",
           share: "自分の Share から割り当てたトークン利用席",
           client: "オンラインの Client（出口 IP とリージョン付き）",
         },
         billing: {
           label: "課金",
+          token: "モデルと提供元ごとに Router が定める従量料金",
           share: "席の月額、購入者の残高から前払い",
           client: "無料、または月額を購入者の残高から前払い",
         },
         payout: {
           label: "支払い",
+          token: "実際の支払額から手数料を引き、保留がなければ 7 日後に入金",
           share: "提供済みサービス分が 7 日後に残高へ入金",
           client: "同じく 7 日後に残高へ入金",
         },
         fee: {
           label: "手数料",
+          token: "実際の支払額に対する地域の手数料",
           share: "リージョンのサービス手数料（既定 10%）",
           client: "リージョンのサービス手数料（既定 10%）",
         },
         fit: {
           label: "向いている人",
+          token: "夜間の空き枠やリセット間近の残量",
           share: "対応 Provider のトークン容量が余っている",
           client: "出口 IP の良い Client を常時オンラインにしている",
         },
@@ -1362,44 +1420,52 @@ const dict = {
         title: "4 ステップで開始",
         items: [
           "Linux ホストにクライアント（tokenswitch-client）をインストール。",
-          "セットアップを完了し、Router でオーナーメールを紐付け。",
-          "Share を作成して Share Market に遊休トークン容量を出品、または Client を Client Market に出品。",
-          "Router のプロバイダー設定で提供済みサービスと収益を確認。",
+          "Client URL を開き、所有者のメールでログイン。利用枠の再販売が許可されているか確認します。",
+          "従量販売では非公開 Share を作り、Token Market で受付時間、上限、有効期限を設定します。席や Client は各市場で出品します。",
+          "従量販売の収益は Token Market の利用履歴で、レンタル収益はプロバイダー設定で確認できます。",
         ],
       },
     },
     marketsPage: {
       title: "マーケット",
       h1: "TokenSwitch マーケット",
-      subtitle: "2 つのレンタルマーケット。どちらも各リージョンの Router が提供し、1 つのプラットフォーム残高で支払います。",
+      subtitle: "モデルを従量制で使う、Share の席を借りる、Client の作業環境を借りる。提供内容と米ドル残高は地域ごとに独立しています。",
+      tokenTitle: "Token Market",
+      tokenDesc: "モデルと提供元を選び、ブラウザーから有料で試せます。HTTP Responses のテキスト API には専用キーと価格上限を設定できます。",
+      tokenGuide: "使い方",
+      tokenApi: "API 接続",
+      tokenBilling: "料金と異議申し立て",
+      guideLanguage: "ガイド（中国語）",
+      availability: "モデル一覧を確認できた地域に Token Market へのリンクを表示します。最新の価格と受付状況は各 Router でご確認ください。",
+      admissionGuide: "運営者向け受け入れガイド（中国語）",
       explainer: {
-        title: "マーケットの違い",
+        title: "支払いの前に",
         items: [
           {
-            title: "Share Market が貸すのは枠",
-            desc: "Share は遊休 AI トークン容量を最大 20 の利用席に分けます。席ごとに月額・利用上限・同時実行上限があり、有料席の多くは無料トライアル（既定 12 時間）付き。買い手は支払う前に容量を試せます。",
+            title: "1 回の料金",
+            desc: "従量制では残高が $0.10 以上必要です。いったんこの額を確保し、入出力とキャッシュの使用量で精算します。実際の料金は増減します。",
           },
           {
-            title: "Client Market が貸すのは稼働中の Client",
-            desc: "リスティングは seller のオンライン Client 能力で、実測の出口 IP、リージョン、稼働時間が表示されます。借り手は独立 workspace で自分の Provider アカウントを追加します。レンタル中 seller はその Client 能力を使えませんが、ホスト OS と root は引き続き管理します。",
+            title: "リクエストの送信先",
+            desc: "従量制のリクエストは販売者の Client で処理されます。確認済みの表示は地域の運営者による審査を示し、モデル開発元の認証は含みません。機密情報の送信は避けてください。",
           },
           {
-            title: "残高は 1 つ、そしてバウチャーマーケット",
-            desc: "どちらのマーケットも Router 上の USD 残高から支払います。リージョンが開放している決済チャネル（DujiaoPay、Binance Pay など）でチャージするか、バウチャーマーケットで他のユーザーからカードを購入します。残高は支払い、メール送金、カード化に使えますが、出金はできません。",
+            title: "地域ごとのウォレット",
+            desc: "従量利用とレンタルは同じ地域の残高から支払います。地域の決済方法やバウチャーで入金できます。残高は支払い、メール送金、バウチャー発行に使えます。外部への出金はできません。",
           },
         ],
       },
       shareTitle: "Share Market",
       shareDesc:
-        "他人が共有する対応 Provider の遊休トークン容量を借ります。席ごとに月額、token または USD 相当の利用上限、同時実行上限、任意のトライアル時間/予算があります。",
+        "特定の Share の席を借ります。月額、利用枠、同時実行上限、試用条件を比較できます。",
       clientTitle: "Client Market",
       clientDesc:
-        "seller のオンライン Client 能力を出口 IP ごと月単位で借りる、または自分の Client を出品します。借り手には独立 workspace が用意されますが、root や物理ホストそのものではありません。",
+        "オンライン Client と出口 IP を借り、専用の作業環境で自分のアカウントを使います。ホスト OS は販売者が管理します。",
       pickRegion: "リージョンを選択",
       open: "開く",
       stats: {
         onlineShares: "オンライン Share",
-        listings: "アクティブリスティング",
+        listings: "Share Market の出品数",
       },
     },
     modelHubPage: {
@@ -1420,10 +1486,10 @@ const dict = {
       intro: "Provider ノードに残るもの、Router が見えるもの、Client Market workspace の分離ができることとできないことを正確に説明します。",
       sections: [
         { h: "Provider 認証情報の境界", body: "上游 Provider の認証情報は tokenswitch-client に追加され、それを実行するマシンに残ります。Router が同期するのは Share メタデータ、サブドメイン、認可リスト、計量事実であり、上游 API key ではありません。" },
-        { h: "Consumer の境界", body: "Consumer は自分の Router user API token で Share URL または統合モデルエンドポイントを呼び出します。この token は高価値な認証情報なのでパスワード同様に保護してください。確認できない前払い市場サービスは seller の収益になりません。" },
+        { h: "Consumer の境界", body: "Share と Model Hub には Router のユーザートークンを使います。Token Market の専用キーは残高を使えるため、提供元、モデル、価格、利用額を制限してください。販売者はリクエストを処理し、保存する可能性があります。" },
         { h: "Client Market は root hosting ではありません", body: "Client Market がリースするのはオンライン Client 能力と分離 workspace であり、VPS、root shell、物理マシンそのものではありません。リース中 seller はその Client 能力を使えませんが、ホスト OS と root アカウントは seller が管理します。workspace 分離をハードウェアレベルまたは root レベルの信頼境界と見なさないでください。" },
         { h: "Abuse prevention と moderation", body: "Router は明確に違反するリクエストを転送前にルールで遮断できます。公開市場シグナルは集計済み違反回数を示し、リクエスト本文は公開しません。証拠の扱いと保持は Router policy に制限されます。詳しくは privacy page をご覧ください。" },
-        { h: "Platform balance の境界", body: "市場残高は各 regional router 内のクローズドループ USD 台帳です。2 つの市場での支払い、メールによる送金、voucher 発行はできますが、外部出金はできません。" },
+        { h: "Platform balance の境界", body: "各 Router の米ドル残高は独立しています。従量利用、レンタル、メール送金、バウチャー発行に使えます。外部への出金はできません。" },
       ],
       homeSummaries: {
         provider: "キーはプロバイダーノードに残る。",
@@ -1459,15 +1525,15 @@ const dict = {
     aboutPage: {
       title: "About",
       h1: "TokenSwitch について",
-      intro: "TokenSwitch は、使い切れない AI トークン枠を共有するオープンネットワークです——2 つのオープンソースプログラム、2 つのマーケット、中央コントロールプレーンなし。",
+      intro: "TokenSwitch は余った AI 利用枠を共有するオープンネットワークです。各地域が独自の Router を運営します。",
       sections: [
         {
           h: "存在意義",
-          body: "Claude・Codex・Gemini のサブスクリプションはピーク時に合わせた設計で、ほとんどの保有者は使い切りません。一方で自分の上限にぶつかる開発者もいます。TokenSwitch は両者を直接つなぎます。Provider は自分で管理するマシンから余剰枠を開放し、Consumer はシート単位で借り、リージョン Router が全リクエストを検証・ルーティング・計量します——上流の認証情報を預かることはありません。",
+          body: "夜間に余る利用枠を、ある作業だけモデルを使いたい人に提供できます。Token Market は従量制で、継続して使う場合は Share の席を借りる方法もあります。",
         },
         {
           h: "プロジェクトの構成",
-          body: "ネットワークは 2 つのプログラムで成り立っています。tokenswitch-client は Linux（amd64/arm64）向けシングル Rust バイナリで埋め込み Web UI を持ち、認証情報をローカルに保持し、ローカル CLI のリバースプロキシを務め、リージョン Router へリバース SSH トンネルを外向きに張ります。tokenswitch-router は公開サブドメインを終端し、署名を検証し、トラフィックを計量し、2 つのマーケットと共有プラットフォーム残高をホストします。どちらも自由なオープンソースです。",
+          body: "ネットワークを支えるソフトウェアは 2 つです。Linux で動く tokenswitch-client が認証情報を保存し、逆 SSH トンネルを確立します。tokenswitch-router は署名検証、計測、決済を行い、Token Market、Share Market、Client Market を提供します。",
         },
         {
           h: "ネットワークの組織",
@@ -1513,7 +1579,7 @@ const dict = {
         },
         {
           h: "自分のノードに残るもの",
-          body: "Claude・Codex・Gemini の認証情報は tokenswitch-client によって自分のマシンに保存され、外部へ出ることはありません。設定した Web UI パスワードはローカルの管理画面だけを守ります。Router が保持するのは Share のメタデータ——サブドメインと認可リスト——だけで、上流のキーは保持しません。",
+          body: "上流の認証情報は Client の端末に保存されます。Client URL を開いて Router にログインします。インストール時のパスワード指定はできません。Router は Share のメタデータと権限を保存します。",
         },
         {
           h: "Router が見えるもの",
@@ -1521,7 +1587,7 @@ const dict = {
         },
         {
           h: "マーケットと残高データ",
-          body: "マーケットの注文、シートレンタル、ホストリース、残高移動は、それらをホストするリージョン Router が記録します——Router が台帳だからです。残高はクローズドループで外部出金はできません。メールでの送金には受取人の Router アカウントメールが必要です。",
+          body: "利用先の Router は従量注文、レンタル、残高の変動を記録します。Token Market は販売者の Client に本文を送信し、販売者が保存する場合があります。パスワード、個人情報、機密コードを送信しないでください。",
         },
         {
           h: "問い合わせ",
@@ -1532,19 +1598,31 @@ const dict = {
     faqPage: {
       title: "FAQ",
       h1: "TokenSwitch よくある質問",
-      description: "遊休 AI トークン枠の共有に関する回答：ルーティング Share と転売 API キー・代行チャージの違い、Free Share、対応プロバイダ、決済とクローズドループ残高。",
+      description: "従量課金、レンタル、専用キーの上限、出品、提供元の確認、決済について。",
       items: [
         {
           q: "TokenSwitch とは？",
-          a: "TokenSwitch は、使い切れない AI トークン枠を共有するオープンネットワークです。2 つのプログラム——Provider が自分のマシンで走らせる Linux ランタイム tokenswitch-client と、リージョンが署名検証・ルーティング・計量に使う tokenswitch-router——に加え、2 つのマーケット（シート単位でサブスクリプション枠を貸し出す Share Market と、オンライン Client ホストを月貸しする Client Market）で構成されています。",
+          a: "TokenSwitch は AI 利用枠の提供者と利用者をつなぎます。Token Market では従量制でモデルを利用し、Share Market では席を、Client Market では作業環境を借りられます。",
+        },
+        {
+          q: "Token Market の費用を抑えるには？",
+          a: "ブラウザーでの試用も有料です。API キーには提供元、モデル、価格倍率、利用額の上限を設定できます。すべてを選ぶと今後追加される確認済みの提供元も含みます。低価格の枠が空いていない場合、上限内で高い提供元に切り替わることがあります。",
+        },
+        {
+          q: "確認済みの表示は誰が審査したものですか？",
+          a: "各 Router の運営者が Share と対象モデルを確認します。バッジを開くと説明が読めます。モデル開発元の認証は含みません。",
+        },
+        {
+          q: "夜間だけ販売できますか？",
+          a: "はい。再販売の許可を確認し、Token Market で受付時間と上限を設定します。市場用メールへの権限付与も可能です。標準の組み合わせは公開後に自動で対象になります。カスタム Responses は個別審査が必要です。",
         },
         {
           q: "転売 API キーを買うのと何が違うの？",
-          a: "ここでは API キーは一切転売されません。転売サービスは見えないインフラへのキーを渡しますが、TokenSwitch は標準プロトコルのリクエストを Provider 自身のサブスクリプションへルーティングし、Provider の認証情報はそのマシンから出ません。Claude Code・Codex CLI・Gemini CLI から Router の Share URL へ直接呼び出し、確認済みの健全なサービス時間だけが計量され、不健全な時間は課金されません。",
+          a: "上流の認証情報は販売者の端末に残ります。Share への接続には Router のユーザートークン、従量課金の Responses には残高を使える専用キー tm_live_… を使います。",
         },
         {
           q: "代行チャージやアカウント共有サービスとの違いは？",
-          a: "代行チャージはあなたのアカウントを操作し、アカウント共有は他人のログインを売るものです。TokenSwitch は上流アカウントに一切触れません。購入者は月額・用量上限・同時実行上限が独立したシートを借り、Provider の認証情報は自分のノードに残ります。支払いはクローズドループの Router 残高からの前払いで、外部出金はできません。",
+          a: "自分の Router アカウントでモデルの利用や席を購入します。販売者が上流アカウントを管理し、支払いは地域の残高から行います。",
         },
         {
           q: "公式 Claude / Codex API との違いは？",
@@ -1552,7 +1630,7 @@ const dict = {
         },
         {
           q: "対応プロバイダーは？",
-          a: "Claude、Codex、Gemini が 3 つの第一級アプリ Surface です。その中で tokenswitch-client は OpenRouter、Kimi、DeepSeek、NVIDIA、Ollama などの追加プリセットも提供します。正確な対応はプロトコルと認証タイプ依存なので、案内前に Client のカバレッジ文書を確認してください。",
+          a: "Client は Claude、Codex、Gemini のプロトコルと複数のプロバイダー設定に対応します。Token Market は標準の HTTP Responses テキスト API に対応し、対象モデルと提供元は地域ごとに異なります。",
         },
         {
           q: "共有で BAN される？",
@@ -1560,7 +1638,7 @@ const dict = {
         },
         {
           q: "Free Share とは？",
-          a: "freeAccess を有効にした Share で、Router にサインインした誰もが利用できます。Share は freeAccess か Share Market 出品かのどちらか一方のみです。",
+          a: "freeAccess を有効にした Share は条件を満たすログインユーザーが無料で利用できます。公開中は席の出品や Token Market の新規受注はできません。",
         },
         {
           q: "お金はどうやって受け取る？",

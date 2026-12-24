@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "TokenSwitch Router Public API",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "Selected anonymous, read-only public endpoints exposed by regional tokenswitch-router instances. Endpoint availability and CORS behavior vary by route: the network telemetry endpoints are intended for cross-origin public reads, while market catalog reads are public but may not permit browser cross-origin access. Each region is operated independently. Write operations, authenticated Model Hub calls, market orders and account management are outside this document.",
     "contact": {
       "url": "https://tokenswitch.org/en/contact/"
@@ -161,6 +161,86 @@
                   "listings": [],
                   "trialHours": 12,
                   "recommendationMode": "shadow"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/token-market/models": {
+      "get": {
+        "operationId": "listTokenMarketOffers",
+        "summary": "Public Token Market offers by model and source",
+        "description": "Anonymous catalog on the regional Router. One row per enabled model and source. Availability can change before dispatch. The dedicated token host uses an authenticated /v1/models endpoint scoped to the buyer’s key.",
+        "externalDocs": {
+          "url": "https://docs.tokenswitch.org/token-market/api/"
+        },
+        "responses": {
+          "200": {
+            "description": "Catalog policy and offers. An empty catalog or a paused market is valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "open": {
+                      "type": "boolean",
+                      "description": "Whether the site is open for orders."
+                    },
+                    "enabled": {
+                      "type": "boolean"
+                    },
+                    "baseUrl": {
+                      "type": "string",
+                      "description": "Base URL for dedicated market API keys."
+                    },
+                    "models": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "model": {
+                            "type": "string"
+                          },
+                          "supplier": {
+                            "type": "string"
+                          },
+                          "coefficientPpm": {
+                            "type": "integer",
+                            "description": "Multiplier on official rates in millionths. 100000 means 0.1×."
+                          },
+                          "price": {
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          },
+                          "available": {
+                            "type": "integer"
+                          },
+                          "busy": {
+                            "type": "integer"
+                          },
+                          "sampleMinutes": {
+                            "type": "integer"
+                          },
+                          "readyMinutes": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "model",
+                          "supplier",
+                          "coefficientPpm"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "open",
+                    "models"
+                  ]
                 }
               }
             }

@@ -16,10 +16,7 @@ export const X_URL = "https://x.com/TokenSwitch";
 /** Provider runtime (server). The desktop client is discontinued and must not be linked from the site. */
 export const CLIENT_REPO = "https://github.com/Xiechengqi/tokenswitch-client";
 export const ROUTER_REPO = "https://github.com/Xiechengqi/tokenswitch-router";
-/* Neither market has a repo of its own — both live in tokenswitch-router
- * (`src/online_client_market.rs`, `src/share_market.rs`). The former
- * standalone market repos are retired; do not link
- * them from the site. */
+// Token, Share and Client markets run inside the regional Router.
 export const DOCS_URL = "https://docs.tokenswitch.org";
 
 export const SERVER_WEB_PORT = 15721;
